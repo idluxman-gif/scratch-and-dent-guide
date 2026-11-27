@@ -35,6 +35,7 @@ export function generateMetadata({ params }) {
   return {
     title: `${store.n} - ${listing.categoryLabel} in ${store.c}, ${stateName}`,
     description: `${listing.metaSavings} at ${store.n} in ${store.c}, ${stateName}. Rated ${store.r}/5 from ${store.v.toLocaleString()} reviews.`,
+    alternates: { canonical: `/${siteConfig.listingsRoute}/${params.state}/${params.city}/${params.slug}` },
     openGraph: {
       title: `${store.n} - ${listing.categoryLabel}`,
       description: `${store.n} in ${store.c}, ${stateName}. ${store.r}★ rating.`,

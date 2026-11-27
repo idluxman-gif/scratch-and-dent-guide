@@ -32,7 +32,7 @@ async function activatePremium(kvPrefix, shopId, { paymentId, email }) {
   await store.set(`${kvPrefix}:${shopId}`, {
     paymentId,
     email,
-    ownerEmail: null,
+    ownerEmail: email || null,
     since,
     expiresAt,
     active: true,
