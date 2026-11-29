@@ -35,6 +35,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 style={{fontSize:22,fontWeight:800,color:"#0F172A",margin:"32px 0 12px"}}>Third-Party Services</h2>
           <p>We use Google AdSense to display advertisements and Google Analytics to understand how visitors interact with our website. You can opt out of personalized advertising by visiting Google&rsquo;s Ads Settings.</p>
+          <p>We use Microsoft Clarity to see how visitors use our pages (clicks, scrolling, and anonymous session recordings). Clarity hides text you type into forms. Microsoft processes this data under its own <a href="https://privacy.microsoft.com/privacystatement" style={{color:"#10B981"}}>privacy statement</a>.</p>
 
           <h2 style={{fontSize:22,fontWeight:800,color:"#0F172A",margin:"32px 0 12px"}}>Cookies</h2>
           <p>We use essential cookies for basic functionality, analytics cookies via Google Analytics, and advertising cookies used by Google AdSense. Most web browsers allow you to control cookies through their settings.</p>

@@ -6,6 +6,7 @@ import dynamicImport from 'next/dynamic';
 import QuoteForm from './QuoteForm';
 import { siteConfig } from '@/config/site';
 import PageNav from '@/components/PageNav';
+import PartnerOffer from '@/components/PartnerOffer';
 import { isPremium, getClaim } from '@/lib/premium';
 import { PhoneLink, OutboundLink, TrackedLink, StoreViewBeacon } from '@/components/TrackingLinks';
 
@@ -241,6 +242,8 @@ export default async function StorePage({ params }) {
               )}
             </div>
           </div>
+
+          <PartnerOffer place="store" state={store.s} city={store.c} />
 
           {/* Other stores in city */}
           {otherStores.length > 0 && (

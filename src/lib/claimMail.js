@@ -1,0 +1,211 @@
+import { stores, stateNames } from '@/data/stores';
+import { getKvClient } from '@/lib/kv';
+import { getPremiumIds } from '@/lib/premium';
+import { esc, sendEmail, addStop, unsubscribeUrl, unsubscribeHeaders, SITE_DOMAIN } from '@/lib/mail';
+import { storeUrl } from '@/lib/storeLookup';
+
+/**
+ * "Claim your free listing" email to stores (growth plan G15). SAD only.
+ *
+ * Env:
+ *   CLAIM_EMAIL=on            master switch for the daily job (default OFF)
+ *   CLAIM_EMAIL_START=YYYY-MM-DD  first day the job may send (New York date)
+ *   CLAIM_FROM                sender on a sub-domain, e.g. "Scratch & Dent Guide <hello@team.scratchanddentguide.com>"
+ *   CLAIM_REPLY_TO            where replies go (default info@scratchanddentguide.com)
+ *   MAIL_POSTAL_ADDRESS       required (US CAN-SPAM)
+ *
+ * KV keys:
+ *   claimmail:paused            {at, reason}  -> job does nothing until "resume"
+ *   claimmail:stats             {sent, bounced, complained}
+ *   claimmail:pending           [{id, email, store, at}]  sends still being checked for bounces
+ *   claimmail:sent:{email}      {id, store, at}  each address once
+ *   claimmail:store:{storeId}   {email, at}      store was emailed (to count claims later)
+ *   claimmail:run:{YYYY-MM-DD}  {count, states}  one run per day
+ */
+
+export const DAILY_MAX = 30;
+export const STATE_ORDER = ['MN', 'MI', 'WI', 'MO', 'KY', 'CA', 'OH', 'GA'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function nyDate(d = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(d); // YYYY-MM-DD
+}
+export function nyWeekday(d = new Date()) {
+  return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(d);
+}
+
+export function claimSender() {
+  const from = process.env.CLAIM_FROM || '';
+  if (!from || /leads@/i.test(from)) return null;
+  return from;
+}
+
+export function claimUrl(store) {
+  return `${SITE_DOMAIN}/claim?shopId=${store.i}`;
+}
+
+/** Subject + bodies. Plain and short on purpose. */
+export function claimEmail(store, toEmail, { test = false } = {}) {
+  const address = process.env.MAIL_POSTAL_ADDRESS || (test ? '[POSTAL ADDRESS: set MAIL_POSTAL_ADDRESS]' : '');
+  if (!address) return null;
+  const state = stateNames[store.s] || store.s;
+  const listing = storeUrl(store);
+  const claim = claimUrl(store);
+  const stop = unsubscribeUrl(toEmail);
+  const subject = `${store.n} is listed on Scratch & Dent Guide`;
+  const text = [
+    'Hi,',
+    '',
+    `${store.n} in ${store.c} is listed on Scratch & Dent Guide, a free directory of scratch and dent appliance stores. Shoppers in ${state} use it to find stores like yours and call them.`,
+    '',
+    'You can claim your listing for free. Then you can correct your details, show "Owner verified" on your page, and get customer requests sent straight to you.',
+    '',
+    `Your listing: ${listing}`,
+    `Claim it free: ${claim}`,
+    '',
+    'Thank you,',
+    'Scratch & Dent Guide',
+    '',
+    '--',
+    'Scratch & Dent Guide',
+    address,
+    `Reply STOP to get no more email, or unsubscribe here: ${stop}`,
+  ].join('\n');
+  const html = `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;color:#0F172A;font-size:15px;line-height:1.6">
+    <p>Hi,</p>
+    <p>${esc(store.n)} in ${esc(store.c)} is listed on Scratch &amp; Dent Guide, a free directory of scratch and dent appliance stores. Shoppers in ${esc(state)} use it to find stores like yours and call them.</p>
+    <p>You can claim your listing for free. Then you can correct your details, show &ldquo;Owner verified&rdquo; on your page, and get customer requests sent straight to you.</p>
+    <p>Your listing: <a href="${listing}">${esc(listing.replace('https://', ''))}</a><br>
+    Claim it free: <a href="${claim}">${esc(claim.replace('https://', ''))}</a></p>
+    <p>Thank you,<br>Scratch &amp; Dent Guide</p>
+    <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">
+    <p style="font-size:12px;color:#6b7280;line-height:1.5;margin:0">Scratch &amp; Dent Guide<br>${esc(address)}<br>
+    Reply STOP to get no more email, or <a href="${stop}" style="color:#6b7280">unsubscribe here</a>.</p>
+  </div>`;
+  return { subject, text, html };
+}
+
+export async function sendClaimEmail(store, toEmail, { test = false, testTo = '' } = {}) {
+  const from = claimSender();
+  if (!from) return { ok: false, error: 'CLAIM_FROM not set (or uses leads@)' };
+  const mail = claimEmail(store, toEmail, { test });
+  if (!mail) return { ok: false, error: 'no MAIL_POSTAL_ADDRESS' };
+  return sendEmail({
+    from,
+    to: test ? testTo : toEmail,
+    replyTo: process.env.CLAIM_REPLY_TO || 'info@scratchanddentguide.com',
+    subject: `${test ? '[TEST] ' : ''}${mail.subject}`,
+    html: mail.html,
+    text: mail.text,
+    headers: unsubscribeHeaders(toEmail),
+  });
+}
+
+/** Stores to email next, in G15 order. Each address once; skips stop list, claimed and premium stores. */
+export async function nextCandidates(limit = DAILY_MAX) {
+  const kv = getKvClient();
+  const ids = stores.map(s => s.i);
+  const contacts = await kv.mget(...ids.map(i => `contact:sad:${i}`));
+  let pool = [];
+  stores.forEach((s, k) => {
+    const rec = contacts[k];
+    const email = String((typeof rec === 'string' ? rec : rec?.email) || '').toLowerCase();
+    if (!EMAIL_RE.test(email)) return;
+    if (rec && typeof rec === 'object' && rec.source === 'claim') return;
+    pool.push({ store: s, email });
+  });
+  if (!pool.length) return [];
+  const premium = new Set((await getPremiumIds()).map(String));
+  const [claims, emailed, sentTo, stopped] = await Promise.all([
+    kv.mget(...pool.map(p => `claim:sad:${p.store.i}`)),
+    kv.mget(...pool.map(p => `claimmail:store:${p.store.i}`)),
+    kv.mget(...pool.map(p => `claimmail:sent:${p.email}`)),
+    kv.mget(...pool.map(p => `stop:${p.email}`)),
+  ]);
+  pool = pool.filter((p, k) => !claims[k] && !emailed[k] && !sentTo[k] && !stopped[k] && !premium.has(String(p.store.i)));
+
+  const perState = {};
+  pool.forEach(p => { perState[p.store.s] = (perState[p.store.s] || 0) + 1; });
+  const rank = s => {
+    const k = STATE_ORDER.indexOf(s);
+    return k >= 0 ? k : STATE_ORDER.length + 1000 - (perState[s] || 0);
+  };
+  pool.sort((a, b) => rank(a.store.s) - rank(b.store.s) || b.store.v - a.store.v);
+
+  const seen = new Set();
+  const out = [];
+  for (const p of pool) {
+    if (seen.has(p.email)) continue; // chains share one address: email it once
+    seen.add(p.email);
+    out.push(p);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+const FINAL_AGE_MS = 3 * 24 * 3600 * 1000;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/** Check recent sends for bounces / complaints (Resend email status). Returns updated stats. */
+export async function checkHealth({ maxChecks = 90 } = {}) {
+  const kv = getKvClient();
+  const key = process.env.RESEND_API_KEY;
+  const stats = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
+  const pending = (await kv.get('claimmail:pending')) || [];
+  const keep = [];
+  let checks = 0;
+  for (const p of pending) {
+    if (checks >= maxChecks) { keep.push(p); continue; }
+    checks += 1;
+    let ev = '';
+    try {
+      const res = await fetch(`https://api.resend.com/emails/${p.id}`, { headers: { Authorization: `Bearer ${key}` } });
+      if (res.status === 429) { keep.push(p); checks = maxChecks; continue; }
+      ev = (await res.json().catch(() => ({})))?.last_event || '';
+    } catch { keep.push(p); continue; }
+    if (ev === 'bounced') { stats.bounced += 1; await addStop(p.email, 'bounce'); continue; }
+    if (ev === 'complained') { stats.complained += 1; await addStop(p.email, 'complaint'); continue; }
+    if (Date.now() - Date.parse(p.at) < FINAL_AGE_MS) keep.push(p);
+    await sleep(600); // Resend rate limit is shared with other projects
+  }
+  await kv.set('claimmail:pending', keep);
+  await kv.set('claimmail:stats', stats);
+  return stats;
+}
+
+/** The stop rule from G15. */
+export function shouldPause(stats) {
+  if (stats.complained > 0) return `complaint (${stats.complained})`;
+  if (stats.bounced >= 2 && stats.bounced * 100 > 5 * Math.max(stats.sent, 1)) return `bounces ${stats.bounced} of ${stats.sent} (over 5 in 100)`;
+  return null;
+}
+
+export async function pause(reason) {
+  const kv = getKvClient();
+  await kv.set('claimmail:paused', { at: new Date().toISOString(), reason });
+  const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
+  if (to) {
+    await sendEmail({
+      from: 'Scratch & Dent Guide Alerts <alerts@scratchanddentguide.com>',
+      to,
+      subject: 'Claim emails PAUSED: ' + reason,
+      html: `<p>The daily "claim your free listing" email job paused itself.</p><p><strong>Reason:</strong> ${esc(reason)}</p>
+        <p>Nothing more is sent until you resume it:</p>
+        <pre style="background:#f1f5f9;padding:10px;border-radius:6px">curl -X POST ${SITE_DOMAIN}/api/cron/claim-emails -H "Content-Type: application/json" -d '{"secret":"YOUR_ADMIN_SECRET","action":"resume"}'</pre>`,
+    });
+  }
+}
+
+/** Record one real send. */
+export async function recordSend(p, id) {
+  const kv = getKvClient();
+  const at = new Date().toISOString();
+  await kv.set(`claimmail:sent:${p.email}`, { id, store: p.store.i, at });
+  await kv.set(`claimmail:store:${p.store.i}`, { email: p.email, at });
+  const pending = (await kv.get('claimmail:pending')) || [];
+  pending.push({ id, email: p.email, store: p.store.i, at });
+  await kv.set('claimmail:pending', pending);
+  const stats = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
+  stats.sent += 1;
+  await kv.set('claimmail:stats', stats);
+}

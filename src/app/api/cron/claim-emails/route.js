@@ -1,0 +1,121 @@
+import { NextResponse } from 'next/server';
+import { getKvClient } from '@/lib/kv';
+import { esc, flagOn, sendEmail } from '@/lib/mail';
+import {
+  DAILY_MAX, nyDate, nyWeekday, claimSender, nextCandidates, sendClaimEmail,
+  checkHealth, shouldPause, pause, recordSend,
+} from '@/lib/claimMail';
+
+/**
+ * Daily "claim your free listing" email job (growth plan G15). Runs without the PC.
+ * GET  = Vercel cron (Authorization: Bearer CRON_SECRET), weekdays, see vercel.json.
+ * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "pause" | "resume" | "check" }
+ *        "test" sends ONE example to LEAD_NOTIFICATION_EMAIL_SAD only.
+ */
+export const dynamic = 'force-dynamic';
+export const maxDuration = 120;
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function summary(kv) {
+  const [paused, stats] = await Promise.all([kv.get('claimmail:paused'), kv.get('claimmail:stats')]);
+  return {
+    on: flagOn('CLAIM_EMAIL'),
+    start: process.env.CLAIM_EMAIL_START || null,
+    sender: claimSender() ? 'set' : 'MISSING',
+    postalAddress: process.env.MAIL_POSTAL_ADDRESS ? 'set' : 'MISSING',
+    paused: paused || null,
+    stats: stats || { sent: 0, bounced: 0, complained: 0 },
+  };
+}
+
+export async function GET(request) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || request.headers.get('authorization') !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  }
+  const kv = getKvClient();
+  const today = nyDate();
+  const day = nyWeekday();
+  const skip = reason => NextResponse.json({ ran: false, reason });
+
+  if (!flagOn('CLAIM_EMAIL')) return skip('CLAIM_EMAIL is off');
+  if (process.env.CLAIM_EMAIL_START && today < process.env.CLAIM_EMAIL_START) return skip(`starts ${process.env.CLAIM_EMAIL_START}`);
+  if (day === 'Sat' || day === 'Sun') return skip('weekend');
+  if (!claimSender()) return skip('CLAIM_FROM not set');
+  if (!process.env.MAIL_POSTAL_ADDRESS) return skip('MAIL_POSTAL_ADDRESS not set');
+  if (await kv.get('claimmail:paused')) return skip('paused');
+  if (await kv.get(`claimmail:run:${today}`)) return skip('already ran today');
+  await kv.set(`claimmail:run:${today}`, { startedAt: new Date().toISOString(), count: 0 });
+
+  // 1. Stop rule first: look at earlier sends.
+  let stats = await checkHealth();
+  let why = shouldPause(stats);
+  if (why) { await pause(why); return skip('paused: ' + why); }
+
+  // 2. Send today's batch.
+  const batch = await nextCandidates(DAILY_MAX);
+  let sent = 0;
+  const errors = [];
+  const states = {};
+  for (const p of batch) {
+    const r = await sendClaimEmail(p.store, p.email);
+    if (r.ok) {
+      await recordSend(p, r.id);
+      sent += 1;
+      states[p.store.s] = (states[p.store.s] || 0) + 1;
+    } else {
+      errors.push(`${p.store.i}: ${r.error}`);
+      if (errors.length >= 3) { await pause(`send errors: ${errors.join('; ')}`); break; }
+    }
+    await sleep(600);
+  }
+  await kv.set(`claimmail:run:${today}`, { at: new Date().toISOString(), count: sent, states });
+
+  // 3. Short report to Ido.
+  stats = (await kv.get('claimmail:stats')) || stats;
+  const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
+  if (to) {
+    await sendEmail({
+      from: 'Scratch & Dent Guide Alerts <alerts@scratchanddentguide.com>',
+      to,
+      subject: `Claim emails ${today}: ${sent} sent`,
+      html: `<p>Sent today: <strong>${sent}</strong> (${esc(Object.entries(states).map(([s, n]) => `${s} ${n}`).join(', ') || 'none')}).</p>
+        <p>All time: sent ${stats.sent}, bounced ${stats.bounced}, complaints ${stats.complained}.</p>
+        ${batch.length === 0 ? '<p>No stores left to email.</p>' : ''}
+        ${errors.length ? `<p>Errors: ${esc(errors.join('; '))}</p>` : ''}`,
+    });
+  }
+  return NextResponse.json({ ran: true, sent, states, errors: errors.length });
+}
+
+export async function POST(request) {
+  let body;
+  try { body = await request.json(); } catch { return NextResponse.json({ error: 'bad json' }, { status: 400 }); }
+  if (!process.env.ADMIN_SECRET || body.secret !== process.env.ADMIN_SECRET) {
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  }
+  const kv = getKvClient();
+  const action = body.action || 'status';
+
+  if (action === 'status') {
+    const next = await nextCandidates(DAILY_MAX);
+    const states = {};
+    next.forEach(p => { states[p.store.s] = (states[p.store.s] || 0) + 1; });
+    return NextResponse.json({ ...(await summary(kv)), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
+  }
+  if (action === 'test') {
+    const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
+    const [p] = await nextCandidates(1);
+    if (!p || !to) return NextResponse.json({ error: 'no candidate or no notify email' }, { status: 400 });
+    const r = await sendClaimEmail(p.store, p.email, { test: true, testTo: to });
+    return NextResponse.json({ test: r.ok ? 'sent to Ido only' : 'FAILED ' + r.error, store: p.store.i });
+  }
+  if (action === 'pause') { await kv.set('claimmail:paused', { at: new Date().toISOString(), reason: 'manual' }); return NextResponse.json({ paused: true }); }
+  if (action === 'resume') { await kv.del('claimmail:paused'); return NextResponse.json({ paused: false }); }
+  if (action === 'check') {
+    const stats = await checkHealth();
+    return NextResponse.json({ stats, pauseReason: shouldPause(stats) });
+  }
+  return NextResponse.json({ error: 'unknown action' }, { status: 400 });
+}

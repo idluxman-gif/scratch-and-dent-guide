@@ -7,6 +7,7 @@ import PageNav from '@/components/PageNav';
 import { cityEditorial } from '@/data/cityEditorial';
 import { getPremiumIds } from '@/lib/premium';
 import RequestForm from '@/components/RequestForm';
+import PartnerOffer from '@/components/PartnerOffer';
 import { flagOn } from '@/lib/mail';
 
 export const dynamic = 'force-dynamic';
@@ -161,6 +162,8 @@ export default async function CityPage({ params }) {
           </div>
 
           <RequestForm stateCode={stateCode} stateName={stateName} city={cityName} forwardOn={flagOn('LEAD_FORWARD')} autoreplyOn={flagOn('LEAD_AUTOREPLY')} />
+
+          {cityStores.length <= 2 && <PartnerOffer place="city" state={stateCode} city={cityName} />}
 
           {/* Back links */}
           <div style={{ textAlign: 'center', padding: '24px 0 48px', display: 'flex', justifyContent: 'center', gap: 24 }}>
