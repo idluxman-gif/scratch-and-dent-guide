@@ -48,7 +48,8 @@ export function customerAnswerHtml(lead, store, alternatives) {
 }
 
 export function shopForwardHtml(lead, store, toEmail, { test = false, originalDate = '' } = {}) {
-  const footer = shopFooter(toEmail, { test });
+  // Replies go to the customer (reply_to), so do not ask the shop to reply STOP.
+  const footer = shopFooter(toEmail, { test, replyStop: false });
   if (!footer) return null;
   const when = originalDate
     ? `<p style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:10px 14px;font-size:14px">The customer sent this request on <strong>${esc(originalDate)}</strong>. We did not send requests to stores before, so it reaches you late. The customer may still need help.</p>`

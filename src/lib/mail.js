@@ -78,7 +78,7 @@ export async function addStop(email, reason = 'unsubscribe') {
 }
 
 /** Footer for emails to shops. Returns null when no postal address is set (then do not send). */
-export function shopFooter(email, { test = false } = {}) {
+export function shopFooter(email, { test = false, replyStop = true } = {}) {
   const address = process.env.MAIL_POSTAL_ADDRESS || (test ? '[POSTAL ADDRESS: set MAIL_POSTAL_ADDRESS before going live]' : '');
   if (!address) return null;
   return `
@@ -86,7 +86,7 @@ export function shopFooter(email, { test = false } = {}) {
     <p style="font-size:12px;color:#6b7280;line-height:1.5;margin:0">
       Scratch &amp; Dent Guide<br>
       ${esc(address)}<br>
-      Reply STOP to get no more email, or <a href="${unsubscribeUrl(email)}" style="color:#6b7280">unsubscribe here</a>.
+      ${replyStop ? 'Reply STOP to get no more email, or ' : 'To get no more email from us, '}<a href="${unsubscribeUrl(email)}" style="color:#6b7280">${replyStop ? 'unsubscribe here' : 'click here to unsubscribe'}</a>.
     </p>`;
 }
 
