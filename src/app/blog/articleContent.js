@@ -1025,4 +1025,70 @@ export const articleContent = {
 
 <h2>Find S&amp;D Washers and Dryers Near You</h2>
 <p>Browse our <a href="/">directory of 728+ verified scratch and dent stores</a> to find dealers in your area. For full inspection guidance on any appliance purchase, see our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a>.</p>`,
+  "scratch-and-dent-appliances-kansas-city": `<p>Kansas City sits on the line between Missouri and Kansas. Our directory lists stores by state, so the Kansas City stores are split over two state pages and four towns. This page puts all 6 of them in one list.</p>
+<p>Each store below is a real listing in our directory. The ratings and review counts come from Google.</p>
+
+<h2>Kansas City area stores, most reviewed first</h2>
+<ul>
+<li><a href="/stores/missouri/belton/the-appliance-care-company"><strong>The Appliance Care Company</strong></a> &mdash; Belton, MO (south of Kansas City). 4.5 stars from 964 Google reviews. 706 N Scott Ave, Belton, MO 64012. Phone: <a href="tel:+18163311515">(816) 331-1515</a>.</li>
+<li><a href="/stores/missouri/raytown/surplus-sales-outlet"><strong>Surplus Sales Outlet</strong></a> &mdash; Raytown, MO. 4.2 stars from 548 Google reviews. 6731 Blue Ridge Blvd, Raytown, MO 64133. Phone: <a href="tel:+18162311153">(816) 231-1153</a>.</li>
+<li><a href="/stores/kansas/kansas-city/glenn-s-pre-owned-appliances"><strong>Glenn&rsquo;s Pre-Owned Appliances</strong></a> &mdash; Kansas City, KS. 3.4 stars from 398 Google reviews. 749 Minnesota Ave, Kansas City, KS 66101. Phone: <a href="tel:+19133217462">(913) 321-7462</a>. This store sells pre-owned (used) appliances. Ask what warranty comes with each unit.</li>
+<li><a href="/stores/kansas/overland-park/appliance-shark"><strong>Appliance Shark</strong></a> &mdash; Overland Park, KS. 4.9 stars from 324 Google reviews. 7755 Shawnee Mission Pkwy, Overland Park, KS 66202. Phone: <a href="tel:+19133365400">(913) 336-5400</a>.</li>
+<li><a href="/stores/missouri/kansas-city/appliances-less"><strong>Appliances Less</strong></a> &mdash; Kansas City, MO. 4.3 stars from 102 Google reviews. 3801 E 75th St, Kansas City, MO 64132. Phone: <a href="tel:+18168868989">(816) 886-8989</a>.</li>
+<li><a href="/stores/missouri/raytown/clarks-appliances"><strong>Clarks Appliances</strong></a> &mdash; Raytown, MO. 4.0 stars from 51 Google reviews. 9715 E 63rd St, Raytown, MO 64133. Phone: <a href="tel:+18163560505">(816) 356-0505</a>.</li>
+</ul>
+
+<h2>Missouri side or Kansas side?</h2>
+<p>Four of the six stores are on the Missouri side: two in Raytown, one in Kansas City, MO, and one in Belton. The two Kansas stores are in Kansas City, KS and Overland Park. If you live in Johnson County, start with Overland Park. If you live south or east of the city, Raytown and Belton are closer.</p>
+<p>Sales tax is different in each state and city. Ask each store for the full price with tax and delivery before you compare.</p>
+
+<h2>How to shop these stores</h2>
+<ul>
+<li><strong>Call first.</strong> Scratch and dent stock changes every day. Tell the store the appliance, the size and your budget. Ask if it is in stock today.</li>
+<li><strong>Ask four questions:</strong> Is there a manufacturer warranty or a store warranty? What does delivery cost to my zip code? Do you take the old appliance away? Can I return it if it does not work?</li>
+<li><strong>Measure at home.</strong> Bring the width, height and depth of the space, and the width of your doors.</li>
+<li><strong>Look at the damage yourself.</strong> A dent on a side that sits against a cabinet does not matter. A dent on the door or a bent hinge does. Our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">inspection checklist</a> shows what to check.</li>
+</ul>
+
+<h2>More stores nearby</h2>
+<p>See all stores in <a href="/stores/missouri">Missouri</a> and <a href="/stores/kansas">Kansas</a>. If no store has what you need, use the request form on a state page and tell us the appliance and your zip code.</p>`,
+  "scratch-and-dent-appliances-pennsylvania": `<p>Our directory lists 12 scratch and dent and discount appliance stores in Pennsylvania. They are in three areas: Philadelphia and Bucks County, Lancaster County, and the Pittsburgh area. This page groups them by area, so you can see which stores are near you.</p>
+<p>Each store below is a real listing in our directory. The ratings and review counts come from Google.</p>
+
+<h2>Philadelphia and Bucks County (6 stores)</h2>
+<ul>
+<li><a href="/stores/pennsylvania/doylestown/gerhard-s-appliances"><strong>Gerhard&rsquo;s Appliances</strong></a> &mdash; Doylestown. 4.7 stars from 1,820 Google reviews. 1745 S Easton Rd, Doylestown, PA 18901. Phone: <a href="tel:+12153432190">(215) 343-2190</a>.</li>
+<li><a href="/stores/pennsylvania/philadelphia/robert-stevens-new-and-scratch-and-dent-appliance-outlets"><strong>Robert Stevens New and Scratch and Dent Appliance Outlets</strong></a> &mdash; Philadelphia. 4.1 stars from 360 Google reviews. 2536 Castor Ave, Philadelphia, PA 19134. Phone: <a href="tel:+12157427444">(215) 742-7444</a>.</li>
+<li><a href="/stores/pennsylvania/bensalem/h-r-scratch-and-dent-appliances"><strong>H&amp;R Scratch And Dent Appliances</strong></a> &mdash; Bensalem. 4.9 stars from 176 Google reviews. 3580 Progress Dr, Bensalem, PA 19020. Phone: <a href="tel:+12672581854">(267) 258-1854</a>.</li>
+<li><a href="/stores/pennsylvania/bensalem/robert-stevens-new-and-scratch-and-dent-appliance-outlets"><strong>Robert Stevens New and Scratch and Dent Appliance Outlets</strong></a> &mdash; Bensalem. 4.2 stars from 53 Google reviews. 2828 Street Rd, Bensalem, PA 19020. Phone: <a href="tel:+12156389494">(215) 638-9494</a>.</li>
+<li><a href="/stores/pennsylvania/bensalem/scratch-dent-appliances"><strong>Scratch &amp; Dent Appliances</strong></a> &mdash; Bensalem. 4.2 stars from 35 Google reviews. 2832 Street Rd, Bensalem, PA 19020. Phone: <a href="tel:+12156322222">(215) 632-2222</a>.</li>
+</ul>
+<p>Three of these stores are in Bensalem, two of them on Street Rd. You can visit them in one trip and compare prices.</p>
+
+<h2>Lancaster County (1 store)</h2>
+<ul>
+<li><a href="/stores/pennsylvania/brownstown/martin-appliance"><strong>Martin Appliance</strong></a> &mdash; Brownstown. 4.9 stars from 1,052 Google reviews. 4216 Oregon Pike, Brownstown, PA 17508. Phone: <a href="tel:+17178593131">(717) 859-3131</a>.</li>
+</ul>
+
+<h2>Pittsburgh area (6 stores)</h2>
+<ul>
+<li><a href="/stores/pennsylvania/canonsburg/don-s-appliances"><strong>Don&rsquo;s Appliances</strong></a> &mdash; Canonsburg. 4.8 stars from 1,205 Google reviews. 2335 Washington Rd, Canonsburg, PA 15317. Phone: <a href="tel:+17249160100">(724) 916-0100</a>.</li>
+<li><a href="/stores/pennsylvania/washington/beck-s-appliances"><strong>Beck&rsquo;s Appliances</strong></a> &mdash; Washington. 4.4 stars from 125 Google reviews. 720 W Chestnut St, Washington, PA 15301. Phone: <a href="tel:+17242288788">(724) 228-8788</a>.</li>
+<li><a href="/stores/pennsylvania/bridgeville/bridgeville-appliance"><strong>Bridgeville Appliance</strong></a> &mdash; Bridgeville. 3.3 stars from 110 Google reviews. 532 Washington Ave, Bridgeville, PA 15017. Phone: <a href="tel:+14122217313">(412) 221-7313</a>.</li>
+<li><a href="/stores/pennsylvania/gibsonia/doug-s-scratch-n-dent-appliance-outlet"><strong>Doug&rsquo;s Scratch n Dent Appliance Outlet</strong></a> &mdash; Gibsonia. 5.0 stars from 61 Google reviews. 4116 Grandview Dr, Gibsonia, PA 15044. Phone: <a href="tel:+17244444223">(724) 444-4223</a>.</li>
+<li><a href="/stores/pennsylvania/pittsburgh/appliance-warehouse"><strong>Appliance Warehouse</strong></a> &mdash; Pittsburgh (South Side). 4.3 stars from 50 Google reviews. 84 S 6th St, Pittsburgh, PA 15203. Phone: <a href="tel:+14122283659">(412) 228-3659</a>.</li>
+<li><a href="/stores/pennsylvania/donora/buy-sale-trade-appliances"><strong>Buy, Sale, Trade appliances</strong></a> &mdash; Donora. 5.0 stars from 3 Google reviews. 535 McKean Ave, Donora, PA 15033. Phone: <a href="tel:+14126890463">(412) 689-0463</a>. Only 3 reviews so far, so call and ask questions first.</li>
+</ul>
+<p>Most Pittsburgh-area stores are south of the city, along the I-79 corridor (Bridgeville, Canonsburg, Washington). Gibsonia is north of the city.</p>
+
+<h2>How to shop these stores</h2>
+<ul>
+<li><strong>Call first.</strong> Scratch and dent stock changes every day. Tell the store the appliance, the size and your budget. Ask if it is in stock today.</li>
+<li><strong>Ask four questions:</strong> Is there a manufacturer warranty or a store warranty? What does delivery cost to my zip code? Do you take the old appliance away? Can I return it if it does not work?</li>
+<li><strong>Measure at home.</strong> Older Pennsylvania row homes often have narrow doors and stairs. Measure the doors and the path to the kitchen, not only the space for the appliance.</li>
+<li><strong>Look at the damage yourself.</strong> Our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">inspection checklist</a> shows what to check.</li>
+</ul>
+
+<h2>More stores</h2>
+<p>See every store on our <a href="/stores/pennsylvania">Pennsylvania page</a>, or nearby states: <a href="/stores/new-jersey">New Jersey</a>, <a href="/stores/ohio">Ohio</a>, <a href="/stores/maryland">Maryland</a>, <a href="/stores/new-york">New York</a>.</p>`,
 };

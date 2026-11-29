@@ -255,4 +255,20 @@ export const blogArticles = [
     publishDate: "2026-04-02",
     keywords: "scratch and dent washer dryer, discount washer dryer, scratch and dent washing machine, dented appliances washer",
   },
+  {
+    slug: "scratch-and-dent-appliances-kansas-city",
+    title: "Scratch and Dent Appliances in Kansas City (MO and KS): 6 Stores",
+    metaTitle: "Scratch and Dent Appliances Kansas City: 6 Stores (MO + KS)",
+    metaDescription: "6 scratch and dent and discount appliance stores in the Kansas City area, on both sides of the state line: Kansas City MO and KS, Raytown, Belton, Overland Park. Ratings, phones, tips.",
+    publishDate: "2026-11-29",
+    keywords: "scratch and dent appliances kansas city, scratch and dent appliances kansas city mo, discount appliances kansas city, appliance outlet kansas city",
+  },
+  {
+    slug: "scratch-and-dent-appliances-pennsylvania",
+    title: "Scratch and Dent Appliances in Pennsylvania: 12 Stores Near Philadelphia and Pittsburgh",
+    metaTitle: "Scratch and Dent Appliances in PA: 12 Stores (Philly + Pittsburgh)",
+    metaDescription: "12 scratch and dent and discount appliance stores in Pennsylvania, grouped by area: Philadelphia and Bucks County, Lancaster County, and the Pittsburgh area. Ratings, phones, tips.",
+    publishDate: "2026-11-29",
+    keywords: "scratch and dent appliances pennsylvania, scratch and dent appliances pa, appliance outlet pa, scratch and dent appliances philadelphia, scratch and dent appliances pittsburgh",
+  },
 ];
