@@ -1,177 +1,140 @@
-'use client';
-
-import { useState, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { trackEvent, PageEvent } from '@/components/TrackingLinks';
+import { stores, stateNames, getStorePath } from '@/data/stores';
+import { getStats, getStateViews, monthKey, previousMonthKey } from '@/lib/stats';
+import CheckoutButton from './CheckoutButton';
 
-function UpgradeForm() {
-  const params = useSearchParams();
-  const shopId = params.get('shopId');
-  const shopName = params.get('shopName') || '';
-  const cancelled = params.get('cancelled');
-  const success = params.get('success');
+/**
+ * Upgrade page (growth plan G14): numbers first, then the offer, then what
+ * happens after payment, then 4 short questions.
+ */
+export const dynamic = 'force-dynamic';
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+export const metadata = {
+  title: 'Premium Listing for Store Owners | Scratch & Dent Guide',
+  description: 'Put your store first in your city on Scratch & Dent Guide. $29 a month, cancel any time.',
+  alternates: { canonical: '/upgrade' },
+};
 
-  async function handleCheckout() {
-    if (!shopId) {
-      setError('No shop selected. Please use the upgrade link from your listing page.');
-      return;
-    }
-    setLoading(true);
-    setError('');
-    trackEvent('checkout_click', { store_id: String(shopId) });
+const MIN_STATE_VIEWS = 50;
+
+function monthName(key) {
+  const d = new Date(Date.UTC(Number(key.slice(0, 4)), Number(key.slice(4)) - 1, 1));
+  return d.toLocaleString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+const FAQ = [
+  ['Do I have to pay to be listed?', 'No. Your listing stays free. You can also claim it for free and get customer requests by email.'],
+  ['What does $29 get me that the free listing does not?', 'Your store is shown first in your city and on your state page, with a featured badge and a highlighted request form.'],
+  ['How do I cancel?', 'Use the "manage membership" link in your Gumroad receipt email, or reply to any of our emails. Your listing goes back to free at the end of the paid month.'],
+  ['Do you promise more customers?', 'No. We show you the real numbers each month (people who opened your listing, phone taps, website clicks, requests) so you can decide for yourself.'],
+];
+
+export default async function UpgradePage({ searchParams }) {
+  const id = Number(searchParams?.shopId);
+  const store = Number.isInteger(id) ? stores.find(s => s.i === id) : null;
+  const cancelled = searchParams?.cancelled;
+  const stateName = store ? stateNames[store.s] : '';
+
+  const thisMonth = monthKey();
+  const lastMonth = previousMonthKey();
+  let storeStats = null;
+  let stateViews = 0;
+  if (store) {
     try {
-      const res = await fetch('/api/create-checkout-session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ shopId, shopName }),
-      });
-      const data = await res.json();
-      if (data.success && data.checkoutUrl) {
-        window.location.href = data.checkoutUrl;
-      } else {
-        setError(data.error || 'Failed to start checkout. Please try again.');
-        setLoading(false);
-      }
+      const [stats, sv] = await Promise.all([getStats([store.i], [lastMonth, thisMonth]), getStateViews(store.s, lastMonth)]);
+      storeStats = stats[store.i];
+      stateViews = sv;
     } catch {
-      setError('Network error. Please try again.');
-      setLoading(false);
+      // numbers are optional
     }
   }
-
-  if (success) {
-    return (
-      <div style={{ maxWidth: 520, margin: '60px auto', padding: '0 24px', textAlign: 'center' }}>
-        <div style={{ fontSize: 56, marginBottom: 12 }}>🎉</div>
-        <h2 style={{ fontSize: 26, fontWeight: 800, color: '#0F172A', margin: '0 0 12px' }}>Payment successful!</h2>
-        <p style={{ fontSize: 16, color: '#475569', margin: '0 0 24px', lineHeight: 1.6 }}>
-          Your premium listing for <strong>{decodeURIComponent(shopName)}</strong> is now active.
-          It may take up to a few minutes to appear on the site.
-        </p>
-        <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 10, padding: 20, textAlign: 'left' }}>
-          <p style={{ margin: 0, fontSize: 14, color: '#166534', fontWeight: 600 }}>Your Premium benefits:</p>
-          <ul style={{ margin: '8px 0 0', paddingLeft: 20, color: '#166534', fontSize: 14, lineHeight: 2 }}>
-            <li>Featured badge on your listing</li>
-            <li>Top placement in city search results</li>
-            <li>&quot;Verified Business&quot; callout</li>
-            <li>Prominent direct contact form</li>
-            <li>Enhanced listing with more details</li>
-          </ul>
-        </div>
-        <Link href="/" style={{ display: 'inline-block', marginTop: 24, color: '#10B981', fontWeight: 600, textDecoration: 'none' }}>
-          Back to directory
-        </Link>
-      </div>
-    );
-  }
+  const sum = m => (m ? m.view + m.call + m.web + m.lead : 0);
+  const showMonth = storeStats && sum(storeStats[lastMonth]) > 0 ? lastMonth : (storeStats && sum(storeStats[thisMonth]) > 0 ? thisMonth : null);
+  const shown = showMonth ? storeStats[showMonth] : null;
 
   return (
-    <div style={{ maxWidth: 560, margin: '0 auto', padding: '40px 24px' }}>
-      <PageEvent name="upgrade_page_view" storeId={shopId || undefined} />
-      <div style={{ textAlign: 'center', marginBottom: 36 }}>
-        <div style={{ fontSize: 40, marginBottom: 12 }}>🏷️</div>
-        <h1 style={{ fontSize: 30, fontWeight: 800, color: '#0F172A', margin: '0 0 10px' }}>
-          Premium Listing
-        </h1>
-        <p style={{ fontSize: 16, color: '#64748B', margin: 0 }}>
-          Stand out from the competition on Scratch & Dent Guide
-        </p>
+    <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: '#F9FAFB', minHeight: '100vh' }}>
+      <div style={{ background: '#0F172A', padding: '12px 24px' }}>
+        <Link href="/" style={{ color: '#fff', textDecoration: 'none', fontWeight: 700, fontSize: 18 }}>🏷️ Scratch & Dent Guide</Link>
       </div>
 
-      {cancelled && (
-        <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, padding: 14, marginBottom: 20, color: '#DC2626', fontSize: 14 }}>
-          Checkout was cancelled — no charge was made.
-        </div>
-      )}
+      <div style={{ maxWidth: 600, margin: '0 auto', padding: '36px 20px 56px' }}>
+        <h1 style={{ fontSize: 28, fontWeight: 900, color: '#0F172A', margin: '0 0 8px' }}>
+          {store ? `Put ${store.n} first in ${store.c}` : 'Premium listing for store owners'}
+        </h1>
+        {store && (
+          <p style={{ fontSize: 14, color: '#64748B', margin: '0 0 22px' }}>
+            {store.a} &middot; <Link href={getStorePath(store)} style={{ color: '#047857' }}>see your listing</Link>
+          </p>
+        )}
 
-      {shopName && (
-        <div style={{ background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: 8, padding: 14, marginBottom: 20, fontSize: 15, color: '#166534' }}>
-          Upgrading: <strong>{decodeURIComponent(shopName)}</strong>
-        </div>
-      )}
-
-      <div style={{ background: '#fff', border: '2px solid #10B981', borderRadius: 14, padding: 28, marginBottom: 28, boxShadow: '0 4px 20px rgba(16,185,129,0.1)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 20 }}>
-          <div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: '#10B981', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 4 }}>Premium Plan</div>
-            <div style={{ fontSize: 34, fontWeight: 800, color: '#0F172A' }}>$29<span style={{ fontSize: 15, fontWeight: 500, color: '#64748B' }}>/month</span></div>
-          </div>
-          <span style={{ background: '#10B981', color: '#fff', padding: '4px 12px', borderRadius: 20, fontSize: 12, fontWeight: 700 }}>
-            ✓ Most Popular
-          </span>
-        </div>
-
-        <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 22px' }}>
-          {[
-            '⭐ Featured badge on your listing',
-            '📌 Top placement in city search results',
-            '✅ "Verified Business" callout',
-            '📞 Prominent direct contact form',
-            '📊 Enhanced listing with more details',
-          ].map((item, i) => (
-            <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 0', fontSize: 14, color: '#334155', borderBottom: i < 4 ? '1px solid #F1F5F9' : 'none' }}>
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        {error && (
-          <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 6, padding: 10, marginBottom: 14, color: '#DC2626', fontSize: 13 }}>
-            {error}
+        {cancelled && (
+          <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: 8, padding: 14, marginBottom: 20, color: '#DC2626', fontSize: 14 }}>
+            Checkout was cancelled. No charge was made.
           </div>
         )}
 
-        <button
-          onClick={handleCheckout}
-          disabled={loading || !shopId}
-          style={{
-            width: '100%',
-            background: loading ? '#9CA3AF' : '#10B981',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 10,
-            padding: '14px 24px',
-            fontSize: 16,
-            fontWeight: 700,
-            cursor: loading || !shopId ? 'not-allowed' : 'pointer',
-          }}
-        >
-          {loading ? 'Redirecting to checkout...' : 'Upgrade to Premium — $29/mo →'}
-        </button>
+        {(shown || stateViews > MIN_STATE_VIEWS) && (
+          <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '18px 20px', marginBottom: 22 }}>
+            <h2 style={{ fontSize: 16, fontWeight: 800, color: '#0F172A', margin: '0 0 10px' }}>The numbers</h2>
+            {stateViews > MIN_STATE_VIEWS && (
+              <p style={{ fontSize: 15, color: '#334155', margin: '0 0 10px' }}>
+                <strong>{stateViews.toLocaleString('en-US')} people</strong> looked at {stateName} stores on this site in {monthName(lastMonth)}.
+              </p>
+            )}
+            {shown && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
+                {[[shown.view, 'opened your listing'], [shown.call, 'tapped to call'], [shown.web, 'clicked to your website'], [shown.lead, 'sent a request']].map(([n, l]) => (
+                  <div key={l}><div style={{ fontSize: 22, fontWeight: 800, color: '#0F172A' }}>{n}</div><div style={{ fontSize: 12, color: '#64748B' }}>{l}</div></div>
+                ))}
+                <div style={{ width: '100%', fontSize: 12, color: '#94A3B8' }}>{monthName(showMonth)}{showMonth === thisMonth ? ' (so far)' : ''}. Real people only; we do not count search robots.</div>
+              </div>
+            )}
+          </div>
+        )}
 
-        <p style={{ fontSize: 12, color: '#9CA3AF', textAlign: 'center', margin: '10px 0 0' }}>
-          Secure payment via Gumroad · Cancel anytime
-        </p>
-      </div>
-
-      {!shopId && (
-        <div style={{ textAlign: 'center' }}>
-          <p style={{ fontSize: 14, color: '#64748B', marginBottom: 14 }}>
-            To upgrade, visit your store page and click the upgrade button.
-          </p>
-          <Link href="/" style={{ color: '#10B981', fontWeight: 600, textDecoration: 'none' }}>
-            Browse directory →
-          </Link>
+        <div style={{ background: '#fff', border: '2px solid #10B981', borderRadius: 14, padding: 24, marginBottom: 26 }}>
+          <div style={{ fontSize: 32, fontWeight: 800, color: '#0F172A' }}>$29<span style={{ fontSize: 15, fontWeight: 500, color: '#64748B' }}> a month</span></div>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '14px 0 20px' }}>
+            {[
+              `First place in ${store ? store.c : 'your city'} and on the ${stateName || 'state'} page`,
+              'Featured badge and a green highlighted listing',
+              'Highlighted request form; requests go straight to your email',
+              'Cancel any time',
+            ].map((item, i) => (
+              <li key={i} style={{ padding: '7px 0', fontSize: 15, color: '#334155', borderBottom: i < 3 ? '1px solid #F1F5F9' : 'none' }}>✓ {item}</li>
+            ))}
+          </ul>
+          <CheckoutButton shopId={store ? store.i : null} shopName={store ? store.n : ''} state={store ? store.s : ''} />
+          {!store && (
+            <p style={{ fontSize: 14, color: '#64748B', marginTop: 14 }}>
+              To upgrade, open your store page in the <Link href="/" style={{ color: '#047857' }}>directory</Link> and use the link there.
+            </p>
+          )}
         </div>
-      )}
-    </div>
-  );
-}
 
-export default function UpgradePage() {
-  return (
-    <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: '#F9FAFB', minHeight: '100vh' }}>
-      <div style={{ background: '#0F172A', padding: '12px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link href="/" style={{ color: '#fff', textDecoration: 'none', fontWeight: 700, fontSize: 18 }}>
-          🏷️ Scratch & Dent Guide
-        </Link>
+        <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0F172A', margin: '0 0 10px' }}>What happens after you pay</h2>
+        <ol style={{ fontSize: 15, color: '#334155', lineHeight: 1.7, paddingLeft: 20, margin: '0 0 26px' }}>
+          <li>Gumroad takes the payment and emails you a receipt.</li>
+          <li>Your listing switches to Premium within minutes. If it does not, we switch it by hand the same day.</li>
+          <li>Customer requests for your store go to the email you paid with.</li>
+          <li>Gumroad charges $29 each month until you cancel.</li>
+        </ol>
+
+        <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0F172A', margin: '0 0 10px' }}>Questions</h2>
+        {FAQ.map(([q, a]) => (
+          <div key={q} style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '12px 16px', marginBottom: 10 }}>
+            <h3 style={{ fontSize: 15, fontWeight: 700, color: '#0F172A', margin: '0 0 4px' }}>{q}</h3>
+            <p style={{ fontSize: 14, color: '#475569', margin: 0, lineHeight: 1.6 }}>{a}</p>
+          </div>
+        ))}
+
+        {store && (
+          <p style={{ fontSize: 14, color: '#64748B', marginTop: 22 }}>
+            Not ready? <Link href={`/claim?shopId=${store.i}`} style={{ color: '#047857', fontWeight: 600 }}>Claim your listing free</Link> first.
+          </p>
+        )}
       </div>
-      <Suspense fallback={<div style={{ textAlign: 'center', padding: 40, color: '#64748B' }}>Loading...</div>}>
-        <UpgradeForm />
-      </Suspense>
     </div>
   );
 }

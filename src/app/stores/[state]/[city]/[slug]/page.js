@@ -6,7 +6,7 @@ import dynamicImport from 'next/dynamic';
 import QuoteForm from './QuoteForm';
 import { siteConfig } from '@/config/site';
 import PageNav from '@/components/PageNav';
-import { isPremium } from '@/lib/premium';
+import { isPremium, getClaim } from '@/lib/premium';
 import { PhoneLink, OutboundLink, TrackedLink, StoreViewBeacon } from '@/components/TrackingLinks';
 
 export const dynamic = 'force-dynamic';
@@ -50,7 +50,8 @@ export default async function StorePage({ params }) {
   );
   if (!store) notFound();
 
-  const premium = await isPremium(store.i);
+  const [premium, claim] = await Promise.all([isPremium(store.i), getClaim(store.i)]);
+  const ownerVerified = claim?.status === 'approved';
 
   const stateName = stateNames[store.s];
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.n + ' ' + store.a)}`;
@@ -121,6 +122,13 @@ export default async function StorePage({ params }) {
                   </span>
                   <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', padding: '3px 12px', borderRadius: 20, fontSize: 12, fontWeight: 700 }}>
                     ✓ Verified Business
+                  </span>
+                </div>
+              )}
+              {ownerVerified && !premium && (
+                <div style={{ marginBottom: 12 }}>
+                  <span style={{ background: 'rgba(16,185,129,0.2)', color: '#A7F3D0', padding: '3px 12px', borderRadius: 20, fontSize: 12, fontWeight: 700 }}>
+                    ✓ Owner verified
                   </span>
                 </div>
               )}
@@ -221,24 +229,15 @@ export default async function StorePage({ params }) {
                 <QuoteForm storeName={store.n} storeCity={store.c} storeState={stateName} storeId={store.i} />
               )}
 
-              {/* Premium upgrade CTA — only shown for non-premium listings */}
-              {!premium && (
-                <div style={{ marginTop: 24, background: 'linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%)', border: '1px solid #86EFAC', borderRadius: 12, padding: 20, textAlign: 'center' }}>
-                  <div style={{ fontSize: 20, marginBottom: 6 }}>⭐</div>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, color: '#064E3B', margin: '0 0 6px' }}>
-                    Own {store.n}?
-                  </h3>
-                  <p style={{ fontSize: 13, color: '#166534', margin: '0 0 14px', lineHeight: 1.5 }}>
-                    Upgrade to a Premium Listing — get a featured badge, top placement, and more leads for just $29/month.
-                  </p>
-                  <TrackedLink
-                    event="upgrade_cta_click" storeId={store.i} city={store.c} state={store.s}
-                    href={`/upgrade?shopId=${store.i}&shopName=${encodeURIComponent(store.n)}`}
-                    style={{ display: 'inline-block', background: '#10B981', color: '#fff', padding: '10px 22px', borderRadius: 8, textDecoration: 'none', fontWeight: 700, fontSize: 14 }}
-                  >
-                    Upgrade this listing →
+              {/* Growth plan G11: one quiet line for owners instead of a $29 box for every visitor */}
+              {!premium && !ownerVerified && (
+                <p style={{ marginTop: 20, fontSize: 13, color: '#64748B', textAlign: 'center' }}>
+                  Is this your business?{' '}
+                  <TrackedLink event="claim_click" storeId={store.i} city={store.c} state={store.s}
+                    href={`/claim?shopId=${store.i}`} style={{ color: '#047857', fontWeight: 600 }}>
+                    Claim it free
                   </TrackedLink>
-                </div>
+                </p>
               )}
             </div>
           </div>

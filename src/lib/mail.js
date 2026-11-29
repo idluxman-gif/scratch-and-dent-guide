@@ -77,8 +77,8 @@ export async function addStop(email, reason = 'unsubscribe') {
 }
 
 /** Footer for emails to shops. Returns null when no postal address is set (then do not send). */
-export function shopFooter(email) {
-  const address = process.env.MAIL_POSTAL_ADDRESS;
+export function shopFooter(email, { test = false } = {}) {
+  const address = process.env.MAIL_POSTAL_ADDRESS || (test ? '[POSTAL ADDRESS: set MAIL_POSTAL_ADDRESS before going live]' : '');
   if (!address) return null;
   return `
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">

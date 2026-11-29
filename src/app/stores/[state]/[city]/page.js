@@ -5,7 +5,9 @@ import { notFound } from 'next/navigation';
 import { siteConfig } from '@/config/site';
 import PageNav from '@/components/PageNav';
 import { cityEditorial } from '@/data/cityEditorial';
-import { isPremium } from '@/lib/premium';
+import { getPremiumIds } from '@/lib/premium';
+import RequestForm from '@/components/RequestForm';
+import { flagOn } from '@/lib/mail';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,8 +57,8 @@ export default async function CityPage({ params }) {
   const cityName = cityStores[0].c;
 
   // Premium-aware sort: premium first, then by review count
-  const premiumChecks = await Promise.all(cityStores.map(s => isPremium(s.i)));
-  const premiumSet = new Set(cityStores.filter((s, idx) => premiumChecks[idx]).map(s => s.i));
+  const premiumIdSet = new Set(await getPremiumIds());
+  const premiumSet = new Set(cityStores.filter(s => premiumIdSet.has(String(s.i))).map(s => s.i));
   cityStores = [...cityStores].sort((a, b) => {
     const aPrem = premiumSet.has(a.i) ? 1 : 0;
     const bPrem = premiumSet.has(b.i) ? 1 : 0;
@@ -157,6 +159,8 @@ export default async function CityPage({ params }) {
               );
             })}
           </div>
+
+          <RequestForm stateCode={stateCode} stateName={stateName} city={cityName} forwardOn={flagOn('LEAD_FORWARD')} autoreplyOn={flagOn('LEAD_AUTOREPLY')} />
 
           {/* Back links */}
           <div style={{ textAlign: 'center', padding: '24px 0 48px', display: 'flex', justifyContent: 'center', gap: 24 }}>

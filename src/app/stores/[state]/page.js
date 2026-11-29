@@ -5,7 +5,10 @@ import { notFound } from 'next/navigation';
 import { siteConfig } from '@/config/site';
 import PageNav from '@/components/PageNav';
 import { stateEditorial } from '@/data/stateEditorial';
-import { isPremium } from '@/lib/premium';
+import { getPremiumIds } from '@/lib/premium';
+import { getStateFacts, getStateQuestions } from '@/lib/stateFacts';
+import RequestForm from '@/components/RequestForm';
+import { flagOn } from '@/lib/mail';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,9 +16,6 @@ const { listing, domain, displayName, icon } = siteConfig;
 
 // G16 title test half: state names starting with A-M.
 const TITLE_TEST_START = /^[A-M]/;
-
-// Top 20 states by store count — FAQ schema applied only to these
-const FAQ_STATES = new Set(['GA','FL','NY','AL','CA','NJ','MO','LA','TX','AZ','MI','KY','OH','MA','WI','AR','UT','NE','CT','ND']);
 
 export function generateStaticParams() {
   const states = [...new Set(stores.map(s => s.s))];
@@ -62,8 +62,8 @@ export default async function StatePage({ params }) {
 
   // Premium-aware sort: premium first, then by review count
   let stateStores = stores.filter(s => s.s === stateCode);
-  const premiumChecks = await Promise.all(stateStores.map(s => isPremium(s.i)));
-  const premiumSet = new Set(stateStores.filter((s, idx) => premiumChecks[idx]).map(s => s.i));
+  const premiumIdSet = new Set(await getPremiumIds());
+  const premiumSet = new Set(stateStores.filter(s => premiumIdSet.has(String(s.i))).map(s => s.i));
   stateStores = [...stateStores].sort((a, b) => {
     const aPrem = premiumSet.has(a.i) ? 1 : 0;
     const bPrem = premiumSet.has(b.i) ? 1 : 0;
@@ -84,57 +84,25 @@ export default async function StatePage({ params }) {
     })),
   };
 
-  const faqJsonLd = FAQ_STATES.has(stateCode) ? {
+  // Growth plan G17: facts and questions built from this state's own data.
+  const facts = getStateFacts(stateCode);
+  const forwardOn = flagOn('LEAD_FORWARD');
+  const autoreplyOn = flagOn('LEAD_AUTOREPLY');
+  const questions = getStateQuestions(facts, { forwardOn });
+  const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": `Where can I find scratch and dent appliance stores in ${stateName}?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `There are ${totalStores} verified scratch and dent appliance stores in ${stateName}. Browse our directory to find locations near you across ${cityEntries.length} cities.`
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much can I save at scratch and dent appliance stores?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Scratch and dent appliance stores typically offer savings of 30–70% off retail prices. Appliances may have minor cosmetic imperfections like small dents or scratches but are otherwise fully functional with manufacturer warranties."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What appliances do scratch and dent stores carry?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Scratch and dent stores carry refrigerators, washers, dryers, dishwashers, ranges, and ovens from top brands like Samsung, LG, Whirlpool, GE, and Bosch at deeply discounted prices."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": `Do scratch and dent stores in ${stateName} offer warranties?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `Many scratch and dent stores in ${stateName} offer manufacturer warranties or store warranties on their appliances. Always confirm warranty coverage with the individual store before purchasing.`
-        }
-      },
-      {
-        "@type": "Question",
-        "name": `Do scratch and dent stores in ${stateName} offer delivery and installation?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `Many scratch and dent appliance stores in ${stateName} offer local delivery and installation services. Contact individual stores to confirm availability and pricing in your area.`
-        }
-      }
-    ]
-  } : null;
+    "mainEntity": questions.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a },
+    })),
+  };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: '#F9FAFB', minHeight: '100vh' }}>
         <PageNav />
 
@@ -152,6 +120,35 @@ export default async function StatePage({ params }) {
           <p style={{ color: '#666', fontSize: 16, margin: '0 0 32px' }}>
             {totalStores} verified {listing.plural} across {cityEntries.length} cities. {listing.metaSavings}
           </p>
+
+          {/* G17: answer block from our own data */}
+          <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '20px 24px', marginBottom: 28 }}>
+            <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0F172A', margin: '0 0 12px' }}>Scratch and dent appliances in {stateName} at a glance</h2>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginBottom: 14 }}>
+              {[
+                [facts.total, facts.total === 1 ? 'store' : 'stores'],
+                [facts.cities.length, facts.cities.length === 1 ? 'city' : 'cities'],
+                [facts.budget, 'budget ($)'],
+                [facts.mid, 'mid-range ($$)'],
+                [facts.withPhone, 'with phone'],
+              ].map(([n, label]) => (
+                <div key={label}><div style={{ fontSize: 22, fontWeight: 800, color: '#0F172A' }}>{n}</div><div style={{ fontSize: 12, color: '#64748B' }}>{label}</div></div>
+              ))}
+            </div>
+            <p style={{ fontSize: 15, color: '#374151', margin: '0 0 8px', lineHeight: 1.6 }}>
+              <strong>Cities with the most stores:</strong>{' '}
+              {facts.topCities.map((c, i) => (
+                <span key={c.city}>{i > 0 ? ', ' : ''}<Link href={getCityPath(stateCode, c.city)} style={{ color: '#047857', textDecoration: 'none', fontWeight: 600 }}>{c.city}</Link> ({c.count})</span>
+              ))}
+            </p>
+            {facts.best && (
+              <p style={{ fontSize: 15, color: '#374151', margin: 0, lineHeight: 1.6 }}>
+                <strong>Highest rated:</strong>{' '}
+                <Link href={getStorePath(facts.best)} style={{ color: '#047857', textDecoration: 'none', fontWeight: 600 }}>{facts.best.n}</Link>
+                {' '}in {facts.best.c}, {facts.best.r} stars from {facts.best.v.toLocaleString('en-US')} reviews.
+              </p>
+            )}
+          </div>
 
           {/* Editorial intro block */}
           {stateEditorial[stateCode] && (
@@ -220,6 +217,19 @@ export default async function StatePage({ params }) {
                 </Link>
               );
             })}
+          </div>
+
+          <RequestForm stateCode={stateCode} stateName={stateName} cities={cityEntries.map(([c]) => c)} forwardOn={forwardOn} autoreplyOn={autoreplyOn} />
+
+          {/* G17: questions and answers (same text as the FAQ data above) */}
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: '#0F172A', marginBottom: 12 }}>{stateName} scratch and dent questions</h2>
+          <div style={{ marginBottom: 36 }}>
+            {questions.map(item => (
+              <div key={item.q} style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '14px 18px', marginBottom: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 700, color: '#0F172A', margin: '0 0 6px' }}>{item.q}</h3>
+                <p style={{ fontSize: 15, color: '#374151', margin: 0, lineHeight: 1.6 }}>{item.a}</p>
+              </div>
+            ))}
           </div>
 
           {/* Back link */}

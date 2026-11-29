@@ -215,7 +215,7 @@ export async function POST(request) {
         const to = await getContactEmail(target.i);
         if (!to) { actions.push(`forward ${target.i}: no email`); continue; }
         if (await isStopped(to)) { actions.push(`forward ${target.i}: on stop list`); continue; }
-        const html = shopForwardHtml(lead, target, to);
+        const html = shopForwardHtml(lead, target, to, testMode);
         if (!html) { actions.push('forward: OFF (no MAIL_POSTAL_ADDRESS)'); break; }
         const r = await sendEmail({
           from: LEADS_FROM,
