@@ -57,8 +57,8 @@ export function unsubscribeUrl(email) {
 }
 
 async function getKv() {
-  const { kv } = await import('@vercel/kv');
-  return kv;
+  const { getKvClient } = await import('@/lib/kv');
+  return getKvClient();
 }
 
 export async function isStopped(email) {

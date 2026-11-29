@@ -27,8 +27,8 @@ const ADMIN_URL = {
 };
 
 async function getKv() {
-  const { kv } = await import('@vercel/kv');
-  return kv;
+  const { getKvClient } = await import('@/lib/kv');
+  return getKvClient();
 }
 
 async function activatePremium(kvPrefix, shopId, { paymentId, email }) {

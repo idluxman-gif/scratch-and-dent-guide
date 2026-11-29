@@ -25,8 +25,8 @@ const MAX_REQUEST_FORWARDS = 3;
 
 async function getContactEmail(storeId) {
   try {
-    const { kv } = await import('@vercel/kv');
-    const rec = await kv.get(`contact:sad:${storeId}`);
+    const { getKvClient } = await import('@/lib/kv');
+    const rec = await getKvClient().get(`contact:sad:${storeId}`);
     const email = typeof rec === 'string' ? rec : rec?.email;
     return email && EMAIL_RE.test(email) ? email.toLowerCase() : null;
   } catch {

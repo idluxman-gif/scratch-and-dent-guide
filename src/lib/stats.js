@@ -25,8 +25,8 @@ export function previousMonthKey(date = new Date()) {
 }
 
 async function getKv() {
-  const { kv } = await import('@vercel/kv');
-  return kv;
+  const { getKvClient } = await import('@/lib/kv');
+  return getKvClient();
 }
 
 export async function addStat(storeId, kind, stateCode) {
