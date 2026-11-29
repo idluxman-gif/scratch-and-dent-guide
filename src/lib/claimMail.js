@@ -11,7 +11,7 @@ import { storeUrl } from '@/lib/storeLookup';
  *   CLAIM_EMAIL=on            master switch for the daily job (default OFF)
  *   CLAIM_EMAIL_START=YYYY-MM-DD  first day the job may send (New York date)
  *   CLAIM_FROM                sender on a sub-domain, e.g. "Scratch & Dent Guide <hello@team.scratchanddentguide.com>"
- *   CLAIM_REPLY_TO            where replies go (default info@scratchanddentguide.com)
+ *   CLAIM_REPLY_TO            where replies go (default LEAD_NOTIFICATION_EMAIL_SAD; info@ bounces today)
  *   MAIL_POSTAL_ADDRESS       required (US CAN-SPAM)
  *
  * KV keys:
@@ -93,7 +93,7 @@ export async function sendClaimEmail(store, toEmail, { test = false, testTo = ''
   return sendEmail({
     from,
     to: test ? testTo : toEmail,
-    replyTo: process.env.CLAIM_REPLY_TO || 'info@scratchanddentguide.com',
+    replyTo: process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || undefined,
     subject: `${test ? '[TEST] ' : ''}${mail.subject}`,
     html: mail.html,
     text: mail.text,

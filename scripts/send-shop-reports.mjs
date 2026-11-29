@@ -117,7 +117,7 @@ async function send(to, subject, html, unsubFor) {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: FROM, to: [to], subject, html, reply_to: 'info@scratchanddentguide.com',
+      from: FROM, to: [to], subject, html, reply_to: process.env.LEAD_NOTIFICATION_EMAIL_SAD,
       headers: { 'List-Unsubscribe': `<${unsubscribeUrl(unsubFor)}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     }),
   });
