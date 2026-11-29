@@ -18,9 +18,10 @@ export const siteConfig = {
 
   // ── SEO ────────────────────────────────────────────────────────────────────
   seo: {
-    title: "Scratch & Dent Appliance Stores Near You | ScratchAndDentGuide.com",
+    // Growth plan G18 (2026-11-29): aim the homepage at "scratch and dent appliances near me".
+    title: "Scratch and Dent Appliances Near You: 728 Stores in 51 States",
     description:
-      "Find 728+ verified scratch and dent appliance stores across 51 states. Save 30-70% on brand-new refrigerators, washers, dryers, and more from Samsung, LG, Whirlpool, GE, and Bosch.",
+      "Find scratch and dent appliances near you. 728 stores in 51 states, by state and city, with phone numbers and maps. Save 30-70% on refrigerators, washers, dryers and ranges.",
     keywords:
       "scratch and dent appliances, discount appliances, appliance outlet, scratch dent refrigerator, cheap appliances near me, appliance warehouse, dented appliances",
     // Google Search Console verification token

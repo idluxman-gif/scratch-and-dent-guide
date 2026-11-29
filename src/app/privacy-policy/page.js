@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           <span style={{color:"#64748B"}}>Privacy Policy</span>
         </nav>
         <h1 style={{margin:"0 0 6px",fontSize:28,fontWeight:900,color:"#0F172A"}}>Privacy Policy</h1>
-        <p style={{fontSize:13,color:"#94A3B8",margin:"0 0 24px"}}><strong>Last Updated:</strong> March 2, 2026</p>
+        <p style={{fontSize:13,color:"#94A3B8",margin:"0 0 24px"}}><strong>Last Updated:</strong> November 29, 2026</p>
 
         <div style={{fontSize:15,color:"#374151",lineHeight:1.8}}>
           <p>ScratchAndDentGuide.com (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) operates the website located at www.scratchanddentguide.com. This Privacy Policy explains how we collect, use, and protect your information when you visit our website.</p>
@@ -25,11 +25,12 @@ export default function PrivacyPolicyPage() {
           <h2 style={{fontSize:22,fontWeight:800,color:"#0F172A",margin:"32px 0 12px"}}>Information We Collect</h2>
           <h3 style={{fontSize:16,fontWeight:700,color:"#0F172A",margin:"16px 0 8px"}}>Information You Provide</h3>
           <p>When you contact us through our website or via email, we may collect your name, email address, and any other information you choose to include in your message.</p>
+          <p>When you send a quote or store request, we collect the details you enter (name, email, phone, zip code, appliance and message). We pass these details to the store or stores you asked about, so they can answer you. We may also send you one email with the store phone number and other stores near you. We do not add you to a mailing list.</p>
           <h3 style={{fontSize:16,fontWeight:700,color:"#0F172A",margin:"16px 0 8px"}}>Information Collected Automatically</h3>
           <p>When you visit our website, we automatically collect certain technical information, including device and browser information, usage data, IP address, and cookies and similar technologies.</p>
 
           <h2 style={{fontSize:22,fontWeight:800,color:"#0F172A",margin:"32px 0 12px"}}>How We Use Your Information</h2>
-          <p>We use the information we collect to operate, maintain, and improve ScratchAndDentGuide.com, respond to your inquiries, analyze website traffic, display relevant advertising through third-party ad networks, detect and prevent fraud, and comply with legal obligations.</p>
+          <p>We use the information we collect to operate, maintain, and improve ScratchAndDentGuide.com, respond to your inquiries, analyze website traffic, display relevant advertising through third-party ad networks, count how many visitors view, call or visit each listed store (as totals, not per person), detect and prevent fraud, and comply with legal obligations.</p>
           <p>We do not sell your personal information to third parties.</p>
 
           <h2 style={{fontSize:22,fontWeight:800,color:"#0F172A",margin:"32px 0 12px"}}>Third-Party Services</h2>

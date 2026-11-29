@@ -7,12 +7,11 @@ import QuoteForm from './QuoteForm';
 import { siteConfig } from '@/config/site';
 import PageNav from '@/components/PageNav';
 import { isPremium } from '@/lib/premium';
+import { PhoneLink, OutboundLink, TrackedLink, StoreViewBeacon } from '@/components/TrackingLinks';
 
 export const dynamic = 'force-dynamic';
 
 const PremiumLeadForm = dynamicImport(() => import('./PremiumLeadForm'), { ssr: false });
-const PhoneLink = dynamicImport(() => import('@/components/TrackingLinks').then(m => m.PhoneLink), { ssr: false });
-const OutboundLink = dynamicImport(() => import('@/components/TrackingLinks').then(m => m.OutboundLink), { ssr: false });
 
 const { listing, domain, displayName, icon } = siteConfig;
 
@@ -98,6 +97,7 @@ export default async function StorePage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <div style={{ fontFamily: "'DM Sans', system-ui, sans-serif", background: '#F9FAFB', minHeight: '100vh' }}>
         <PageNav />
+        <StoreViewBeacon storeId={store.i} />
 
         <div style={{ maxWidth: 900, margin: '0 auto', padding: '16px 24px' }}>
           {/* Breadcrumbs */}
@@ -144,13 +144,13 @@ export default async function StorePage({ params }) {
               {/* CTAs */}
               <div style={{ display: 'flex', gap: 12, marginBottom: 24, flexWrap: 'wrap' }}>
                 {store.p && (
-                  <PhoneLink href={phoneHref}
+                  <PhoneLink href={phoneHref} storeId={store.i} city={store.c} state={store.s}
                     style={{ background: '#10B981', color: '#fff', padding: '12px 24px', borderRadius: 8, textDecoration: 'none', fontWeight: 700, fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                     <Phone size={16} color="#fff"/> Call Now: {store.p}
                   </PhoneLink>
                 )}
                 {store.w && (
-                  <OutboundLink href={store.w}
+                  <OutboundLink href={store.w} storeId={store.i} city={store.c} state={store.s}
                     style={{ background: '#0F172A', color: '#fff', padding: '12px 24px', borderRadius: 8, textDecoration: 'none', fontWeight: 700, fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                     <Globe size={16} color="#fff"/> Visit Website
                   </OutboundLink>
@@ -218,7 +218,7 @@ export default async function StorePage({ params }) {
                   storeSlug={store.i}
                 />
               ) : (
-                <QuoteForm storeName={store.n} storeCity={store.c} storeState={stateName} />
+                <QuoteForm storeName={store.n} storeCity={store.c} storeState={stateName} storeId={store.i} />
               )}
 
               {/* Premium upgrade CTA — only shown for non-premium listings */}
@@ -231,12 +231,13 @@ export default async function StorePage({ params }) {
                   <p style={{ fontSize: 13, color: '#166534', margin: '0 0 14px', lineHeight: 1.5 }}>
                     Upgrade to a Premium Listing — get a featured badge, top placement, and more leads for just $29/month.
                   </p>
-                  <Link
+                  <TrackedLink
+                    event="upgrade_cta_click" storeId={store.i} city={store.c} state={store.s}
                     href={`/upgrade?shopId=${store.i}&shopName=${encodeURIComponent(store.n)}`}
                     style={{ display: 'inline-block', background: '#10B981', color: '#fff', padding: '10px 22px', borderRadius: 8, textDecoration: 'none', fontWeight: 700, fontSize: 14 }}
                   >
                     Upgrade this listing →
-                  </Link>
+                  </TrackedLink>
                 </div>
               )}
             </div>

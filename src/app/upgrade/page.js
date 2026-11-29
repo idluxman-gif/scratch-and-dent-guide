@@ -3,6 +3,7 @@
 import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { trackEvent, PageEvent } from '@/components/TrackingLinks';
 
 function UpgradeForm() {
   const params = useSearchParams();
@@ -21,6 +22,7 @@ function UpgradeForm() {
     }
     setLoading(true);
     setError('');
+    trackEvent('checkout_click', { store_id: String(shopId) });
     try {
       const res = await fetch('/api/create-checkout-session', {
         method: 'POST',
@@ -68,6 +70,7 @@ function UpgradeForm() {
 
   return (
     <div style={{ maxWidth: 560, margin: '0 auto', padding: '40px 24px' }}>
+      <PageEvent name="upgrade_page_view" storeId={shopId || undefined} />
       <div style={{ textAlign: 'center', marginBottom: 36 }}>
         <div style={{ fontSize: 40, marginBottom: 12 }}>🏷️</div>
         <h1 style={{ fontSize: 30, fontWeight: 800, color: '#0F172A', margin: '0 0 10px' }}>

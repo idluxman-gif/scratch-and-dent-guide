@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import { trackEvent } from "@/components/TrackingLinks";
 
-export default function QuoteForm({ storeName, storeCity, storeState }) {
+export default function QuoteForm({ storeName, storeCity, storeState, storeId }) {
   const [fields, setFields] = useState({ name: '', email: '', phone: '', applianceType: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
 
@@ -16,9 +17,10 @@ export default function QuoteForm({ storeName, storeCity, storeState }) {
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, storeName, storeCity, storeState, site: 'scratchanddentguide' }),
+        body: JSON.stringify({ ...fields, storeName, storeCity, storeState, storeId, site: 'scratchanddentguide' }),
       });
       if (res.ok) {
+        trackEvent('quote_submit', { store_id: String(storeId ?? ''), city: storeCity, state: storeState, appliance: fields.applianceType || 'none' });
         setStatus('success');
       } else {
         setStatus('error');
@@ -29,7 +31,7 @@ export default function QuoteForm({ storeName, storeCity, storeState }) {
   }
 
   return (
-    <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 24 }}>
+    <div id="quote" style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 12, padding: 24, scrollMarginTop: 16 }}>
       <h2 style={{ fontSize: 18, fontWeight: 700, color: '#1a2332', marginTop: 0, marginBottom: 8 }}>
         &#x1f4e9; Get a Quote from {storeName}
       </h2>

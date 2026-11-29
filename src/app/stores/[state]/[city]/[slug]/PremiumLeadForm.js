@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { trackEvent } from "@/components/TrackingLinks";
 
 export default function PremiumLeadForm({ storeName, storeCity, storeState, storeSlug }) {
   const [submitting, setSubmitting] = useState(false);
@@ -29,6 +30,7 @@ export default function PremiumLeadForm({ storeName, storeCity, storeState, stor
           submitted_at: new Date().toISOString(),
         }),
       });
+      trackEvent('premium_lead_submit', { store_id: String(storeSlug ?? ''), city: storeCity, state: storeState, appliance: form.applianceType || 'none' });
     } catch (_) {
       // never surface errors to user
     }
@@ -49,7 +51,7 @@ export default function PremiumLeadForm({ storeName, storeCity, storeState, stor
   }
 
   return (
-    <div style={{ background: '#ECFDF5', border: '2px solid #10B981', borderRadius: 16, padding: '24px 28px' }}>
+    <div id="quote" style={{ background: '#ECFDF5', border: '2px solid #10B981', borderRadius: 16, padding: '24px 28px', scrollMarginTop: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
         <span style={{ fontSize: 22 }}>📦</span>
         <h2 style={{ fontSize: 18, fontWeight: 800, color: '#065F46', margin: 0 }}>
