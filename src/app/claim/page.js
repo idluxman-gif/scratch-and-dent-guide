@@ -39,7 +39,7 @@ export default function ClaimPage({ searchParams }) {
               state={stateNames[store.s] || store.s}
               upgradeHref={`/upgrade?shopId=${store.i}&shopName=${encodeURIComponent(store.n)}`}
             />
-            <p style={{ fontSize: 12, color: '#94A3B8', marginTop: 14 }}>No card needed. We check each claim by hand before we send requests to a new email.</p>
+            <p style={{ fontSize: 12, color: '#94A3B8', marginTop: 14 }}>No card needed. We send a confirm link to your email first.</p>
           </>
         ) : (
           <p style={{ fontSize: 16, color: '#334155', lineHeight: 1.6 }}>

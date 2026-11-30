@@ -145,6 +145,13 @@ function extractEmails(html) {
   for (const m of html.matchAll(/data-cfemail="([0-9a-f]+)"/gi)) add(decodeCf(m[1]));
   const text = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
   for (const m of text.matchAll(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}/gi)) add(m[0]);
+  if (args.pass2) {
+    // "name [at] domain [dot] com", "name (at) domain.com", "name AT domain DOT com"
+    const AT = String.raw`\s*(?:\[at\]|\(at\)|\{at\}|\sat\s)\s*`;
+    const DOT = String.raw`\s*(?:\[dot\]|\(dot\)|\{dot\}|\sdot\s|\.)\s*`;
+    const re = new RegExp(String.raw`([a-z0-9._%+-]+)${AT}([a-z0-9-]+(?:${DOT}[a-z0-9-]+)*${DOT}[a-z]{2,24})\b`, 'gi');
+    for (const m of text.matchAll(re)) add(`${m[1]}@${m[2].replace(new RegExp(DOT, 'gi'), '.')}`);
+  }
   return [...found];
 }
 
@@ -158,7 +165,7 @@ function contactLinks(html, origin) {
       if (u.origin === origin && !links.includes(u.href)) links.push(u.href);
     } catch { /* skip */ }
   }
-  return links.sort((a, b) => (/contact/i.test(b) ? 1 : 0) - (/contact/i.test(a) ? 1 : 0)).slice(0, 1);
+  return links.sort((a, b) => (/contact/i.test(b) ? 1 : 0) - (/contact/i.test(a) ? 1 : 0)).slice(0, args.pass2 ? 3 : 1);
 }
 
 function bestEmail(emails, origin) {
@@ -246,6 +253,77 @@ async function collect() {
   console.log(`[${SITE}] CSV: ${out}`);
 }
 
+/**
+ * Second pass (N4): only sites where pass 1 loaded the home page but found no email.
+ * Reads up to 3 contact/about/location links plus common paths, footer mailto and
+ * "name [at] domain" text. Same politeness rules. Writes ONLY new shops to --out.
+ *   node scripts/collect-shop-emails.mjs --site sad --pass2 --from C:/Users/idolu/dev/shop-contacts-sad.csv --out C:/Users/idolu/dev/shop-contacts-sad-pass2.csv
+ */
+async function collectPass2() {
+  const out = args.out;
+  const from = args.from;
+  if (!out || !from) throw new Error('--from <pass 1 csv> and --out <new csv> are required');
+  if (path.resolve(out).startsWith(ROOT)) throw new Error('--out must be outside the repo');
+  const p1 = JSON.parse(fs.readFileSync(from + '.progress.json', 'utf8'));
+  const progressFile = out + '.progress.json';
+  const progress = fs.existsSync(progressFile) ? JSON.parse(fs.readFileSync(progressFile, 'utf8')) : {};
+  const shops = await loadShops();
+  const byOrigin = new Map();
+  for (const s of shops) {
+    const o = siteOrigin(s.w);
+    if (!o) continue;
+    if (!byOrigin.has(o)) byOrigin.set(o, []);
+    byOrigin.get(o).push(s);
+  }
+  // pass 1 never saw these sites (new stores) or saw them without an email
+  const todo = [...byOrigin.keys()].filter(o => !p1[o] || (!p1[o].emails.length && !/robots-block/.test(p1[o].note || '')));
+  console.log(`[${SITE}] pass 2: ${todo.length} sites to check`);
+  let done = 0;
+  for (const origin of todo) {
+    if (progress[origin]) { done++; continue; }
+    let result = { emails: [], source: '', note: '' };
+    if (!(await robotsAllows(origin))) result.note = 'robots-block';
+    else {
+      const home = await politeFetch(origin + '/');
+      const base = home.text ? new URL(home.finalUrl || origin).origin : origin;
+      const pages = [];
+      if (home.text) {
+        result.emails = extractEmails(home.text);
+        result.source = origin + '/';
+        pages.push(...contactLinks(home.text, base));
+      }
+      for (const p of ['/contact', '/contact-us', '/about', '/about-us']) {
+        const u = base + p;
+        if (!pages.some(x => x.replace(/\/$/, '') === u)) pages.push(u);
+      }
+      for (const link of pages.slice(0, 5)) {
+        if (result.emails.length) break;
+        const page = await politeFetch(link);
+        const emails = page.text ? extractEmails(page.text) : [];
+        if (emails.length) { result.emails = emails; result.source = link; }
+      }
+      if (!result.emails.length) result.note = home.text ? 'no-email' : `home-${home.status || home.error}`;
+    }
+    progress[origin] = result;
+    done++;
+    if (done % 10 === 0) {
+      fs.writeFileSync(progressFile, JSON.stringify(progress));
+      console.log(`[${SITE}] pass 2: ${done}/${todo.length} sites, ${Object.values(progress).filter(r => r.emails.length).length} with email`);
+    }
+  }
+  fs.writeFileSync(progressFile, JSON.stringify(progress));
+  const lines = ['id,name,city,state,email,source_page,all_emails'];
+  let n = 0;
+  for (const origin of todo) {
+    const r = progress[origin];
+    if (!r?.emails.length) continue;
+    const email = bestEmail(r.emails, origin);
+    for (const s of byOrigin.get(origin)) { n++; lines.push([s.i, s.n, s.c, s.s, email, r.source, r.emails.join(' ')].map(csvCell).join(',')); }
+  }
+  fs.writeFileSync(out, lines.join('\n') + '\n');
+  console.log(`[${SITE}] pass 2 DONE. sites ${todo.length}, sites with new email ${Object.values(progress).filter(r => r.emails.length).length}, shops with new email ${n}. CSV: ${out}`);
+}
+
 async function load() {
   const csv = args.load;
   if (!args.env) throw new Error('--env <file> is required');
@@ -266,4 +344,4 @@ async function load() {
   console.log(`[${SITE}] loaded ${n} contact keys (contact:${SITE}:{id})`);
 }
 
-(args.load ? load() : collect()).catch(err => { console.error(err.message || err); process.exit(1); });
+(args.load ? load() : args.pass2 ? collectPass2() : collect()).catch(err => { console.error(err.message || err); process.exit(1); });

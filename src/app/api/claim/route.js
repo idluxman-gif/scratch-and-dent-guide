@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server';
-import { esc, sendEmail, ALERTS_FROM } from '@/lib/mail';
-import { findStoreById, storeUrl } from '@/lib/storeLookup';
+import { findStoreById } from '@/lib/storeLookup';
 import { badgeHtml } from '@/lib/badge';
 import { getKvClient } from '@/lib/kv';
-import { stateNames } from '@/data/stores';
+import { confirmAllowed, sendConfirmEmail } from '@/lib/claimFlow';
 
 /**
- * Free claim (growth plan G11). Saves claim:sad:{id} as "pending" and emails Ido.
- * Ido checks it, then approves with POST /api/admin/claim {secret, shopId, action:"approve"}.
+ * Free claim (growth plan G11 + N1).
+ * Saves claim:sad:{id} as "unconfirmed" and sends the claimant ONE confirm link (7 days).
+ * The confirm step decides: auto-approve, or Approve / Reject links to Ido. See src/lib/claimFlow.js.
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -27,7 +27,7 @@ export async function POST(request) {
       role: String(data.role || '').slice(0, 80),
       email,
       phone: String(data.phone || '').slice(0, 40),
-      status: 'pending',
+      status: 'unconfirmed',
       at: new Date().toISOString(),
     };
     const kv = getKvClient();
@@ -36,21 +36,10 @@ export async function POST(request) {
     const second = existing?.status === 'approved';
     await kv.set(second ? `${key}:second` : key, claim);
 
-    const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
-    if (to) {
-      await sendEmail({
-        from: ALERTS_FROM,
-        to,
-        subject: `${second ? 'SECOND claim (already approved)' : 'New claim'}: ${store.n} (${store.c}, ${store.s})`,
-        html: `<p>${second ? 'A second person claims a listing that is already approved.' : 'New free claim on Scratch &amp; Dent Guide.'}</p>
-          <p><strong>${esc(store.n)}</strong>, ${esc(store.c)}, ${esc(stateNames[store.s] || store.s)} (id ${store.i})<br><a href="${storeUrl(store)}">${storeUrl(store)}</a><br>Listing phone: ${esc(store.p || '—')}</p>
-          <p>Name: ${esc(claim.name)}<br>Role: ${esc(claim.role || '—')}<br>Email: ${esc(claim.email)}<br>Phone: ${esc(claim.phone || '—')}</p>
-          <p>Check it (call the listing phone, or check that the email domain matches the store website), then approve:<br>
-          <code>POST https://www.scratchanddentguide.com/api/admin/claim {"secret":"&lt;ADMIN_SECRET&gt;","shopId":"${store.i}","action":"approve"}</code></p>`,
-      });
-    }
-    console.log(`[claim] sad store=${store.i} second=${second}`);
-    return NextResponse.json({ success: true, badge: badgeHtml(store) });
+    let mailed = false;
+    if (await confirmAllowed(email)) mailed = (await sendConfirmEmail(store, claim)).ok;
+    console.log(`[claim] sad store=${store.i} second=${second} confirmMail=${mailed}`);
+    return NextResponse.json({ success: true, confirm: true, badge: badgeHtml(store) });
   } catch (err) {
     console.error('[claim] error:', err?.message || err);
     return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });

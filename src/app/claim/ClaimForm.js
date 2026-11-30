@@ -42,10 +42,11 @@ export default function ClaimForm({ storeId, storeName, city, state, upgradeHref
   if (status === 'done') {
     return (
       <div>
-        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#065F46', margin: '0 0 8px' }}>Thank you. We got your claim.</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#065F46', margin: '0 0 8px' }}>Thank you. Please check your email.</h2>
         <p style={{ fontSize: 15, color: '#334155', lineHeight: 1.6 }}>
-          We check each claim by hand (usually within 2 working days). Then your listing shows <strong>&ldquo;Owner verified&rdquo;</strong>,
-          and customer requests for {storeName} go to {f.email}.
+          We sent a confirm link to <strong>{f.email}</strong>. Open that email and press the link to finish.
+          When your email address uses your store&rsquo;s website domain, your listing shows <strong>&ldquo;Owner verified&rdquo;</strong> at once.
+          Other claims we check by hand (usually within 2 working days). Then customer requests for {storeName} go to {f.email}.
         </p>
 
         <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 12, padding: 18, margin: '20px 0' }}>

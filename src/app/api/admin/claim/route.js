@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getKvClient } from '@/lib/kv';
 import { findStoreById } from '@/lib/storeLookup';
+import { approveClaim } from '@/lib/claimFlow';
 
 /**
  * Approve or remove a free claim (growth plan G11). Protected by ADMIN_SECRET.
@@ -24,9 +25,8 @@ export async function POST(request) {
     if (action === 'get') return NextResponse.json({ claim, contact: await kv.get(contactKey) });
     if (!claim) return NextResponse.json({ error: 'no claim for this shop' }, { status: 404 });
     if (action === 'approve') {
-      await kv.set(claimKey, { ...claim, status: 'approved', approvedAt: new Date().toISOString() });
-      await kv.set(contactKey, { email: claim.email, source: 'claim', at: new Date().toISOString() });
-      return NextResponse.json({ success: true, action: 'approved', shopId: shop.i });
+      const res = await approveClaim(shop, 'main', 'admin route'); // also sends the welcome email
+      return NextResponse.json({ success: res.ok, action: 'approved', shopId: shop.i, welcome: res.welcome });
     }
     if (action === 'reject') {
       await kv.set(claimKey, { ...claim, status: 'rejected', rejectedAt: new Date().toISOString() });

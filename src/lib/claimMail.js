@@ -209,3 +209,107 @@ export async function recordSend(p, id) {
   stats.sent += 1;
   await kv.set('claimmail:stats', stats);
 }
+
+/* ---------- N8: ONE follow-up, 7 days after the claim email (flag CLAIM_FOLLOWUP, default OFF) ---------- */
+
+export const FOLLOWUP_DAYS = 7;
+
+export function followupEmail(store, toEmail, { test = false } = {}) {
+  const address = process.env.MAIL_POSTAL_ADDRESS || (test ? '[POSTAL ADDRESS: set MAIL_POSTAL_ADDRESS]' : '');
+  if (!address) return null;
+  const listing = storeUrl(store);
+  const claim = claimUrl(store);
+  const stop = unsubscribeUrl(toEmail);
+  const subject = `${store.n}: your free listing on Scratch & Dent Guide`;
+  const text = [
+    'Hi,',
+    '',
+    `Last week we wrote to you about the free listing for ${store.n} in ${store.c} on Scratch & Dent Guide. This is our only follow-up.`,
+    '',
+    'Claiming takes one minute and costs nothing. Then customer requests come straight to you, and your page shows "Owner verified".',
+    '',
+    `Claim it free: ${claim}`,
+    `Your listing: ${listing}`,
+    '',
+    'If you do not want this, do nothing. We will not email you about it again.',
+    '',
+    'Thank you,',
+    'Scratch & Dent Guide',
+    '',
+    '--',
+    'Scratch & Dent Guide',
+    address,
+    `Reply STOP to get no more email, or unsubscribe here: ${stop}`,
+  ].join('\n');
+  const html = `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;color:#0F172A;font-size:15px;line-height:1.6">
+    <p>Hi,</p>
+    <p>Last week we wrote to you about the free listing for ${esc(store.n)} in ${esc(store.c)} on Scratch &amp; Dent Guide. This is our only follow-up.</p>
+    <p>Claiming takes one minute and costs nothing. Then customer requests come straight to you, and your page shows &ldquo;Owner verified&rdquo;.</p>
+    <p>Claim it free: <a href="${claim}">${esc(claim.replace('https://', ''))}</a><br>
+    Your listing: <a href="${listing}">${esc(listing.replace('https://', ''))}</a></p>
+    <p>If you do not want this, do nothing. We will not email you about it again.</p>
+    <p>Thank you,<br>Scratch &amp; Dent Guide</p>
+    <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">
+    <p style="font-size:12px;color:#6b7280;line-height:1.5;margin:0">Scratch &amp; Dent Guide<br>${esc(address)}<br>
+    Reply STOP to get no more email, or <a href="${stop}" style="color:#6b7280">unsubscribe here</a>.</p>
+  </div>`;
+  return { subject, text, html };
+}
+
+export async function sendFollowup(store, toEmail, { test = false, testTo = '' } = {}) {
+  const from = claimSender();
+  if (!from) return { ok: false, error: 'CLAIM_FROM not set (or uses leads@)' };
+  const mail = followupEmail(store, toEmail, { test });
+  if (!mail) return { ok: false, error: 'no MAIL_POSTAL_ADDRESS' };
+  return sendEmail({
+    from,
+    to: test ? testTo : toEmail,
+    replyTo: process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || undefined,
+    subject: `${test ? '[TEST] ' : ''}${mail.subject}`,
+    html: mail.html,
+    text: mail.text,
+    headers: unsubscribeHeaders(toEmail),
+  });
+}
+
+/** Stores that got the claim email 7+ days ago and did not claim, bounce or unsubscribe. One follow-up each. */
+export async function followupCandidates(limit = DAILY_MAX) {
+  const kv = getKvClient();
+  const ids = stores.map(s => s.i);
+  const mailed = await kv.mget(...ids.map(i => `claimmail:store:${i}`));
+  const cutoff = Date.now() - FOLLOWUP_DAYS * 24 * 3600 * 1000;
+  let pool = [];
+  stores.forEach((s, k) => {
+    const m = mailed[k];
+    if (m?.email && Date.parse(m.at) <= cutoff) pool.push({ store: s, email: String(m.email).toLowerCase() });
+  });
+  if (!pool.length) return [];
+  const premium = new Set((await getPremiumIds()).map(String));
+  const [done, claims, stopped] = await Promise.all([
+    kv.mget(...pool.map(p => `claimmail:followup:${p.store.i}`)),
+    kv.mget(...pool.map(p => `claim:sad:${p.store.i}`)),
+    kv.mget(...pool.map(p => `stop:${p.email}`)),
+  ]);
+  pool = pool.filter((p, k) => !done[k] && !claims[k] && !stopped[k] && !premium.has(String(p.store.i)));
+  const seen = new Set();
+  const out = [];
+  for (const p of pool) {
+    if (seen.has(p.email)) continue;
+    seen.add(p.email);
+    out.push(p);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+export async function recordFollowup(p, id) {
+  const kv = getKvClient();
+  const at = new Date().toISOString();
+  await kv.set(`claimmail:followup:${p.store.i}`, { id, email: p.email, at });
+  const pending = (await kv.get('claimmail:pending')) || [];
+  pending.push({ id, email: p.email, store: p.store.i, at });
+  await kv.set('claimmail:pending', pending);
+  const stats = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
+  stats.sent += 1;
+  await kv.set('claimmail:stats', stats);
+}

@@ -4,13 +4,15 @@ import { esc, flagOn, sendEmail } from '@/lib/mail';
 import {
   DAILY_MAX, nyDate, nyWeekday, claimSender, nextCandidates, sendClaimEmail,
   checkHealth, shouldPause, pause, recordSend,
+  followupCandidates, sendFollowup, recordFollowup,
 } from '@/lib/claimMail';
 
 /**
  * Daily "claim your free listing" email job (growth plan G15). Runs without the PC.
  * GET  = Vercel cron (Authorization: Bearer CRON_SECRET), weekdays, see vercel.json.
- * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "pause" | "resume" | "check" }
- *        "test" sends ONE example to LEAD_NOTIFICATION_EMAIL_SAD only.
+ * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "testfollowup" | "pause" | "resume" | "check" }
+ *        "test" / "testfollowup" send ONE example to LEAD_NOTIFICATION_EMAIL_SAD only.
+ * CLAIM_FOLLOWUP=on (default OFF) adds ONE follow-up per store, 7 days after the claim email.
  */
 export const dynamic = 'force-dynamic';
 export const maxDuration = 120;
@@ -24,6 +26,7 @@ async function summary(kv) {
     start: process.env.CLAIM_EMAIL_START || null,
     sender: claimSender() ? 'set' : 'MISSING',
     postalAddress: process.env.MAIL_POSTAL_ADDRESS ? 'set' : 'MISSING',
+    followup: flagOn('CLAIM_FOLLOWUP'),
     paused: paused || null,
     stats: stats || { sent: 0, bounced: 0, complained: 0 },
   };
@@ -70,7 +73,20 @@ export async function GET(request) {
     }
     await sleep(600);
   }
-  await kv.set(`claimmail:run:${today}`, { at: new Date().toISOString(), count: sent, states });
+  // 2b. N8 follow-up (OFF unless CLAIM_FOLLOWUP=on). Same sender, footer and stop rule.
+  let followups = 0;
+  if (flagOn('CLAIM_FOLLOWUP') && errors.length < 3) {
+    for (const p of await followupCandidates(DAILY_MAX)) {
+      const r = await sendFollowup(p.store, p.email);
+      if (r.ok) { await recordFollowup(p, r.id); followups += 1; }
+      else {
+        errors.push(`follow-up ${p.store.i}: ${r.error}`);
+        if (errors.length >= 3) { await pause(`send errors: ${errors.join('; ')}`); break; }
+      }
+      await sleep(600);
+    }
+  }
+  await kv.set(`claimmail:run:${today}`, { at: new Date().toISOString(), count: sent, followups, states });
 
   // 3. Short report to Ido.
   stats = (await kv.get('claimmail:stats')) || stats;
@@ -79,14 +95,14 @@ export async function GET(request) {
     await sendEmail({
       from: 'Scratch & Dent Guide Alerts <alerts@scratchanddentguide.com>',
       to,
-      subject: `Claim emails ${today}: ${sent} sent`,
+      subject: `Claim emails ${today}: ${sent} sent${followups ? ` + ${followups} follow-ups` : ''}`,
       html: `<p>Sent today: <strong>${sent}</strong> (${esc(Object.entries(states).map(([s, n]) => `${s} ${n}`).join(', ') || 'none')}).</p>
         <p>All time: sent ${stats.sent}, bounced ${stats.bounced}, complaints ${stats.complained}.</p>
         ${batch.length === 0 ? '<p>No stores left to email.</p>' : ''}
         ${errors.length ? `<p>Errors: ${esc(errors.join('; '))}</p>` : ''}`,
     });
   }
-  return NextResponse.json({ ran: true, sent, states, errors: errors.length });
+  return NextResponse.json({ ran: true, sent, followups, states, errors: errors.length });
 }
 
 export async function POST(request) {
@@ -109,6 +125,13 @@ export async function POST(request) {
     const [p] = await nextCandidates(1);
     if (!p || !to) return NextResponse.json({ error: 'no candidate or no notify email' }, { status: 400 });
     const r = await sendClaimEmail(p.store, p.email, { test: true, testTo: to });
+    return NextResponse.json({ test: r.ok ? 'sent to Ido only' : 'FAILED ' + r.error, store: p.store.i });
+  }
+  if (action === 'testfollowup') {
+    const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
+    const [p] = await nextCandidates(1);
+    if (!p || !to) return NextResponse.json({ error: 'no candidate or no notify email' }, { status: 400 });
+    const r = await sendFollowup(p.store, p.email, { test: true, testTo: to });
     return NextResponse.json({ test: r.ok ? 'sent to Ido only' : 'FAILED ' + r.error, store: p.store.i });
   }
   if (action === 'pause') { await kv.set('claimmail:paused', { at: new Date().toISOString(), reason: 'manual' }); return NextResponse.json({ paused: true }); }
