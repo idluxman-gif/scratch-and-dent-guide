@@ -997,7 +997,45 @@ export const articleContent = {
 <p><strong>Bosch</strong> counter-depth refrigerators are among the best available at any price and appear regularly in S&amp;D inventory at significant discounts from their $2,500&ndash;$4,000 retail prices.</p>
 
 <h2>Where to Find S&amp;D Refrigerators</h2>
-<p>Browse our <a href="/">directory of 728+ verified scratch and dent stores across all 50 states</a> to find dealers near you. For more on buying scratch and dent appliances in general, see our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide to whether S&amp;D is worth it</a>.</p>`,
+<p>Browse our <a href="/">directory of 728+ verified scratch and dent stores across all 50 states</a> to find dealers near you. For more on buying scratch and dent appliances in general, see our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide to whether S&amp;D is worth it</a>.</p>
+<h2>Where to buy scratch and dent refrigerators near you</h2>
+<p>Our directory lists 728 scratch and dent and discount appliance stores in 51 states. Most of them sell refrigerators. Stock changes every day, so call the store before you drive there. These are the 10 states with the most stores in our directory:</p>
+<ul>
+<li><a href="/stores/georgia"><strong>Georgia</strong></a>: 53 stores. Most reviewed: <a href="/stores/georgia/savannah/livingood-s-appliance-and-bedding">Livingood&rsquo;s - Appliance and Bedding</a> (Savannah, 4.7 stars, 807 Google reviews); <a href="/stores/georgia/conyers/appliances-4-less-conyers">Appliances 4 Less Conyers</a> (Conyers, 5 stars, 683 Google reviews).</li>
+<li><a href="/stores/florida"><strong>Florida</strong></a>: 48 stores. Most reviewed: <a href="/stores/florida/fort-myers/good-deals-appliances">Good Deals Appliances</a> (Fort Myers, 4.9 stars, 2,827 Google reviews); <a href="/stores/florida/st-petersburg/american-appliance-inc">American Appliance Inc</a> (St. Petersburg, 4.6 stars, 1,202 Google reviews).</li>
+<li><a href="/stores/new-york"><strong>New York</strong></a>: 44 stores. Most reviewed: <a href="/stores/new-york/brooklyn/aj-madison-home-kitchen-appliances-showroom">AJ Madison Home &amp; Kitchen Appliances Showroom</a> (Brooklyn, 4.4 stars, 6,906 Google reviews); <a href="/stores/new-york/new-york/p-c-richard-son">P.C. Richard &amp; Son</a> (New York, 4.9 stars, 4,822 Google reviews).</li>
+<li><a href="/stores/alabama"><strong>Alabama</strong></a>: 42 stores. Most reviewed: <a href="/stores/alabama/birmingham/lewie-s-appliance-sales-service">Lewie&rsquo;s Appliance Sales &amp; Service</a> (Birmingham, 4.9 stars, 2,331 Google reviews); <a href="/stores/alabama/birmingham/mr-appliance-over-the-mountain">Mr. Appliance Over the Mountain</a> (Birmingham, 4.8 stars, 1,934 Google reviews).</li>
+<li><a href="/stores/california"><strong>California</strong></a>: 42 stores. Most reviewed: <a href="/stores/california/sacramento/appliance-warehouse">Appliance Warehouse</a> (Sacramento, 4.6 stars, 1,627 Google reviews); <a href="/stores/california/los-angeles/kim-s-home-center">Kim&rsquo;s Home Center</a> (Los Angeles, 4.2 stars, 1,620 Google reviews).</li>
+<li><a href="/stores/new-jersey"><strong>New Jersey</strong></a>: 38 stores. Most reviewed: <a href="/stores/new-jersey/paramus/p-c-richard-son">P.C. Richard &amp; Son</a> (Paramus, 4.8 stars, 3,766 Google reviews); <a href="/stores/new-jersey/wayne/handler-appliance-inc">Handler Appliance Inc</a> (Wayne, 4.9 stars, 1,292 Google reviews).</li>
+<li><a href="/stores/missouri"><strong>Missouri</strong></a>: 34 stores. Most reviewed: <a href="/stores/missouri/st-charles/happys-appliances-mattresses-outlet">Happys Appliances &amp; Mattresses Outlet</a> (St Charles, 4.8 stars, 2,632 Google reviews); <a href="/stores/missouri/st-louis/st-louis-appliance-outlet">St. Louis Appliance Outlet</a> (St. Louis, 4.2 stars, 1,879 Google reviews).</li>
+<li><a href="/stores/louisiana"><strong>Louisiana</strong></a>: 30 stores. Most reviewed: <a href="/stores/louisiana/lafayette/appliances-4-less">Appliances 4 Less</a> (Lafayette, 5 stars, 1,001 Google reviews); <a href="/stores/louisiana/baton-rouge/appliances-4-less-baton-rouge-discount-appliances-scratch-and-dent-appliances">Appliances 4 Less Baton Rouge - Discount Appliances &amp; Scratch and Dent Appliances</a> (Baton Rouge, 4.9 stars, 871 Google reviews).</li>
+<li><a href="/stores/texas"><strong>Texas</strong></a>: 29 stores. Most reviewed: <a href="/stores/texas/arlington/texas-appliance">Texas Appliance</a> (Arlington, 4.8 stars, 1,306 Google reviews); <a href="/stores/texas/houston/scratch-n-dent-appliances">Scratch N Dent Appliances</a> (Houston, 4.6 stars, 1,031 Google reviews).</li>
+<li><a href="/stores/arizona"><strong>Arizona</strong></a>: 26 stores. Most reviewed: <a href="/stores/arizona/mesa/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Mesa, 4.8 stars, 7,525 Google reviews); <a href="/stores/arizona/glendale/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Glendale, 4.8 stars, 5,491 Google reviews).</li>
+</ul>
+<p>Not in this list? Pick your state on the <a href="/">home page</a>, or read <a href="/blog/find-scratch-and-dent-stores-near-me">how to find stores near you</a>.</p>
+<h2>Measure before you go</h2>
+<ul>
+<li><strong>The space.</strong> Measure width, height and depth of the opening. Leave about 1 inch above and behind the fridge for air, or the space that the manual asks for.</li>
+<li><strong>Standard or counter-depth.</strong> A standard-depth fridge sticks out past the counter. A counter-depth model is about 24 to 25 inches deep without the doors, so it sits almost flush with the cabinets.</li>
+<li><strong>Doors.</strong> Check that the doors can open fully next to a wall or island, so you can pull out the drawers.</li>
+<li><strong>The way in.</strong> Measure your front door, halls and the kitchen door. Some doors and handles come off for the move.</li>
+<li><strong>Water line.</strong> An ice maker or water dispenser needs a water line behind the fridge. Without one, the ice maker will not work.</li>
+</ul>
+
+<h2>Questions to ask the store</h2>
+<ul>
+<li>Is this unit new (cosmetic damage only), or is it used or refurbished?</li>
+<li>Does the manufacturer warranty apply, including the sealed system (compressor)?</li>
+<li>Can I see it running and cold? Does the ice maker work?</li>
+<li>Where exactly is the damage? Will it show in my kitchen?</li>
+<li>What does delivery cost? Do you take the old fridge away?</li>
+</ul>
+<p><strong>After delivery:</strong> if the fridge was moved on its side, let it stand upright before you plug it in. The manual says how long. Then wait until it is cold before you put food in.</p>
+
+<h2>Short answers</h2>
+<p><strong>Is a scratch and dent fridge a good buy?</strong> Yes, when the damage is only on the outside and the warranty applies. A dent on the side often goes between cabinets, where nobody sees it.</p>
+<p><strong>How much do I save?</strong> Stores often price scratch and dent refrigerators 10 to 50 percent below the normal price. Big dents on the front doors get the biggest discounts.</p>
+<p><strong>Can I return it?</strong> Many scratch and dent sales are final. Ask before you pay, and get the answer on the receipt.</p>`,
 
   "scratch-and-dent-washer-dryer-guide": `<p>Scratch and dent washers and dryers are among the most cost-effective appliances you can buy in the discount market. Front-load washer-dryer sets can run $2,000&ndash;$3,500 new for quality models; at S&amp;D prices, that same equipment regularly sells for $900&ndash;$1,800. Here&rsquo;s what you need to know before buying a scratch and dent washer or dryer.</p>
 
@@ -1024,7 +1062,46 @@ export const articleContent = {
 <p><strong>Speed Queen</strong> is worth specifically seeking out if you encounter it at S&amp;D prices. Legendary commercial-grade durability, typically retails high, and at S&amp;D discount represents exceptional value for buyers who want appliances that last 20+ years.</p>
 
 <h2>Find S&amp;D Washers and Dryers Near You</h2>
-<p>Browse our <a href="/">directory of 728+ verified scratch and dent stores</a> to find dealers in your area. For full inspection guidance on any appliance purchase, see our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a>.</p>`,
+<p>Browse our <a href="/">directory of 728+ verified scratch and dent stores</a> to find dealers in your area. For full inspection guidance on any appliance purchase, see our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a>.</p>
+<h2>Where to buy scratch and dent washers and dryers near you</h2>
+<p>Our directory lists 728 scratch and dent and discount appliance stores in 51 states. Most of them sell washers and dryers. Stock changes every day, so call the store before you drive there. These are the 10 states with the most stores in our directory:</p>
+<ul>
+<li><a href="/stores/georgia"><strong>Georgia</strong></a>: 53 stores. Most reviewed: <a href="/stores/georgia/savannah/livingood-s-appliance-and-bedding">Livingood&rsquo;s - Appliance and Bedding</a> (Savannah, 4.7 stars, 807 Google reviews); <a href="/stores/georgia/conyers/appliances-4-less-conyers">Appliances 4 Less Conyers</a> (Conyers, 5 stars, 683 Google reviews).</li>
+<li><a href="/stores/florida"><strong>Florida</strong></a>: 48 stores. Most reviewed: <a href="/stores/florida/fort-myers/good-deals-appliances">Good Deals Appliances</a> (Fort Myers, 4.9 stars, 2,827 Google reviews); <a href="/stores/florida/st-petersburg/american-appliance-inc">American Appliance Inc</a> (St. Petersburg, 4.6 stars, 1,202 Google reviews).</li>
+<li><a href="/stores/new-york"><strong>New York</strong></a>: 44 stores. Most reviewed: <a href="/stores/new-york/brooklyn/aj-madison-home-kitchen-appliances-showroom">AJ Madison Home &amp; Kitchen Appliances Showroom</a> (Brooklyn, 4.4 stars, 6,906 Google reviews); <a href="/stores/new-york/new-york/p-c-richard-son">P.C. Richard &amp; Son</a> (New York, 4.9 stars, 4,822 Google reviews).</li>
+<li><a href="/stores/alabama"><strong>Alabama</strong></a>: 42 stores. Most reviewed: <a href="/stores/alabama/birmingham/lewie-s-appliance-sales-service">Lewie&rsquo;s Appliance Sales &amp; Service</a> (Birmingham, 4.9 stars, 2,331 Google reviews); <a href="/stores/alabama/birmingham/mr-appliance-over-the-mountain">Mr. Appliance Over the Mountain</a> (Birmingham, 4.8 stars, 1,934 Google reviews).</li>
+<li><a href="/stores/california"><strong>California</strong></a>: 42 stores. Most reviewed: <a href="/stores/california/sacramento/appliance-warehouse">Appliance Warehouse</a> (Sacramento, 4.6 stars, 1,627 Google reviews); <a href="/stores/california/los-angeles/kim-s-home-center">Kim&rsquo;s Home Center</a> (Los Angeles, 4.2 stars, 1,620 Google reviews).</li>
+<li><a href="/stores/new-jersey"><strong>New Jersey</strong></a>: 38 stores. Most reviewed: <a href="/stores/new-jersey/paramus/p-c-richard-son">P.C. Richard &amp; Son</a> (Paramus, 4.8 stars, 3,766 Google reviews); <a href="/stores/new-jersey/wayne/handler-appliance-inc">Handler Appliance Inc</a> (Wayne, 4.9 stars, 1,292 Google reviews).</li>
+<li><a href="/stores/missouri"><strong>Missouri</strong></a>: 34 stores. Most reviewed: <a href="/stores/missouri/st-charles/happys-appliances-mattresses-outlet">Happys Appliances &amp; Mattresses Outlet</a> (St Charles, 4.8 stars, 2,632 Google reviews); <a href="/stores/missouri/st-louis/st-louis-appliance-outlet">St. Louis Appliance Outlet</a> (St. Louis, 4.2 stars, 1,879 Google reviews).</li>
+<li><a href="/stores/louisiana"><strong>Louisiana</strong></a>: 30 stores. Most reviewed: <a href="/stores/louisiana/lafayette/appliances-4-less">Appliances 4 Less</a> (Lafayette, 5 stars, 1,001 Google reviews); <a href="/stores/louisiana/baton-rouge/appliances-4-less-baton-rouge-discount-appliances-scratch-and-dent-appliances">Appliances 4 Less Baton Rouge - Discount Appliances &amp; Scratch and Dent Appliances</a> (Baton Rouge, 4.9 stars, 871 Google reviews).</li>
+<li><a href="/stores/texas"><strong>Texas</strong></a>: 29 stores. Most reviewed: <a href="/stores/texas/arlington/texas-appliance">Texas Appliance</a> (Arlington, 4.8 stars, 1,306 Google reviews); <a href="/stores/texas/houston/scratch-n-dent-appliances">Scratch N Dent Appliances</a> (Houston, 4.6 stars, 1,031 Google reviews).</li>
+<li><a href="/stores/arizona"><strong>Arizona</strong></a>: 26 stores. Most reviewed: <a href="/stores/arizona/mesa/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Mesa, 4.8 stars, 7,525 Google reviews); <a href="/stores/arizona/glendale/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Glendale, 4.8 stars, 5,491 Google reviews).</li>
+</ul>
+<p>Not in this list? Pick your state on the <a href="/">home page</a>, or read <a href="/blog/find-scratch-and-dent-stores-near-me">how to find stores near you</a>.</p>
+<h2>Measure before you go</h2>
+<ul>
+<li><strong>Width.</strong> Most full-size washers and dryers are about 27 inches wide. Compact models are about 24 inches wide. Measure your space and add about 1 inch on each side.</li>
+<li><strong>Depth.</strong> Measure the depth with the door open. Front-load doors need space to swing. Leave about 4 to 6 inches behind the dryer for the vent and hoses.</li>
+<li><strong>Power and gas.</strong> An electric dryer in the US needs a 240-volt outlet. A gas dryer needs a gas line and a standard 120-volt outlet. Check which one your laundry room has before you buy.</li>
+<li><strong>Venting.</strong> Most dryers use a 4-inch vent duct to the outside. A ventless (heat pump) dryer needs no duct, but it costs more.</li>
+<li><strong>Stacking.</strong> You can stack many front-load pairs, but only with the stacking kit that the maker lists for that model. Ask if the store has the kit.</li>
+<li><strong>Doors and stairs.</strong> Measure the doors and halls on the way to the laundry room.</li>
+</ul>
+
+<h2>Questions to ask the store</h2>
+<ul>
+<li>Is this unit new (cosmetic damage only), or is it used or refurbished?</li>
+<li>Does the manufacturer warranty apply? If not, what store warranty do I get?</li>
+<li>Can you run a short cycle for me? (For a dryer: does it heat?)</li>
+<li>Do you sell the matching washer or dryer, and do you give a price for the pair?</li>
+<li>What does delivery and hookup cost? Do you take the old unit away?</li>
+<li>Are the hoses, power cord and shipping bolts included or removed? (A new front-load washer has shipping bolts in the back. They must come out before you use it.)</li>
+</ul>
+
+<h2>Short answers</h2>
+<p><strong>Is a scratch and dent washer a good buy?</strong> Yes, when the damage is only on the outside and the warranty applies. The sides of a washer are usually hidden next to the dryer or a wall.</p>
+<p><strong>How much do I save?</strong> Stores often price scratch and dent laundry units 10 to 50 percent below the normal price. The discount depends on where the damage is and how big it is. Compare with the normal price of the same model number online.</p>
+<p><strong>Can I return it?</strong> Many scratch and dent sales are final. Ask before you pay, and get the answer on the receipt.</p>`,
   "scratch-and-dent-appliances-kansas-city": `<p>Kansas City sits on the line between Missouri and Kansas. Our directory lists stores by state, so the Kansas City stores are split over two state pages and four towns. This page puts all 6 of them in one list.</p>
 <p>Each store below is a real listing in our directory. The ratings and review counts come from Google.</p>
 
