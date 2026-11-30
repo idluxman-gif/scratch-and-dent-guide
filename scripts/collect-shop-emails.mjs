@@ -168,7 +168,16 @@ function contactLinks(html, origin) {
   return links.sort((a, b) => (/contact/i.test(b) ? 1 : 0) - (/contact/i.test(a) ? 1 : 0)).slice(0, args.pass2 ? 3 : 1);
 }
 
+// Pass 2 reads "name [at] domain" text, which can match normal words. Keep real-looking addresses only.
+const REAL_TLD = /\.(com|net|org|us|biz|info|co|store|shop|io|me|pro|services|appliances|repair|email)$/;
+export function plausibleEmail(e) {
+  const [local, domain] = String(e).split('@');
+  if (!local || !domain || /^www\./.test(domain) || !REAL_TLD.test(domain)) return false;
+  return domain.split('.').every(l => l && !/^\d+(-\d+)*$/.test(l));
+}
+
 function bestEmail(emails, origin) {
+  emails = emails.filter(plausibleEmail);
   const host = new URL(origin).hostname.replace(/^www\./, '');
   const base = host.split('.').slice(-2).join('.');
   const score = e => {
@@ -318,6 +327,7 @@ async function collectPass2() {
     const r = progress[origin];
     if (!r?.emails.length) continue;
     const email = bestEmail(r.emails, origin);
+    if (!email) continue;
     for (const s of byOrigin.get(origin)) { n++; lines.push([s.i, s.n, s.c, s.s, email, r.source, r.emails.join(' ')].map(csvCell).join(',')); }
   }
   fs.writeFileSync(out, lines.join('\n') + '\n');
