@@ -6,6 +6,7 @@ import {
   checkHealth, shouldPause, pause, recordSend,
   followupCandidates, sendFollowup, recordFollowup, checkAddress, markBad,
 } from '@/lib/claimMail';
+import { inboundToday } from '@/lib/inboundMail';
 
 /**
  * Daily "claim your free listing" email job (growth plan G15). Runs without the PC.
@@ -127,7 +128,7 @@ export async function POST(request) {
     const states = {};
     next.forEach(p => { states[p.store.s] = (states[p.store.s] || 0) + 1; });
     const st = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
-    return NextResponse.json({ ...(await summary(kv)), bounceRule: process.env.CLAIM_BOUNCE_RULE || 'as built', nextRunWouldPause: shouldPause(st), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
+    return NextResponse.json({ ...(await summary(kv)), bounceRule: process.env.CLAIM_BOUNCE_RULE || 'as built', nextRunWouldPause: shouldPause(st), inboundToday: await inboundToday().catch(() => null), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
   }
   if (action === 'test') {
     const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
