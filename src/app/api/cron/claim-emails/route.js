@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getKvClient } from '@/lib/kv';
-import { esc, flagOn, sendEmail } from '@/lib/mail';
+import { esc, flagOn, sendEmail, addStop } from '@/lib/mail';
 import {
   DAILY_MAX, nyDate, nyWeekday, claimSender, nextCandidates, sendClaimEmail,
   checkHealth, shouldPause, pause, recordSend,
@@ -10,7 +10,8 @@ import {
 /**
  * Daily "claim your free listing" email job (growth plan G15). Runs without the PC.
  * GET  = Vercel cron (Authorization: Bearer CRON_SECRET), weekdays, see vercel.json.
- * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "testfollowup" | "pause" | "resume" | "check" }
+ * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "testfollowup" | "pause" | "resume" | "check" | "stop" }
+ *        "stop" + emails: [..] puts addresses on the stop list (STOP replies found in the lead mailbox).
  *        "test" / "testfollowup" send ONE example to LEAD_NOTIFICATION_EMAIL_SAD only.
  * CLAIM_FOLLOWUP=on (default OFF) adds ONE follow-up per store, 7 days after the claim email.
  */
@@ -133,6 +134,11 @@ export async function POST(request) {
     if (!p || !to) return NextResponse.json({ error: 'no candidate or no notify email' }, { status: 400 });
     const r = await sendFollowup(p.store, p.email, { test: true, testTo: to });
     return NextResponse.json({ test: r.ok ? 'sent to Ido only' : 'FAILED ' + r.error, store: p.store.i });
+  }
+  if (action === 'stop') {
+    const list = (Array.isArray(body.emails) ? body.emails : [body.email]).map(e => String(e || '').trim().toLowerCase()).filter(e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+    for (const e of list) await addStop(e, 'reply STOP');
+    return NextResponse.json({ stopped: list.length });
   }
   if (action === 'pause') { await kv.set('claimmail:paused', { at: new Date().toISOString(), reason: 'manual' }); return NextResponse.json({ paused: true }); }
   if (action === 'resume') { await kv.del('claimmail:paused'); return NextResponse.json({ paused: false }); }

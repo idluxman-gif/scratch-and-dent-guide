@@ -239,7 +239,7 @@ export function followupEmail(store, toEmail, { test = false } = {}) {
     '--',
     'Scratch & Dent Guide',
     address,
-    `Reply STOP to get no more email, or unsubscribe here: ${stop}`,
+    `To get no more email from us, unsubscribe here: ${stop}`,
   ].join('\n');
   const html = `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;color:#0F172A;font-size:15px;line-height:1.6">
     <p>Hi,</p>
@@ -251,7 +251,7 @@ export function followupEmail(store, toEmail, { test = false } = {}) {
     <p>Thank you,<br>Scratch &amp; Dent Guide</p>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">
     <p style="font-size:12px;color:#6b7280;line-height:1.5;margin:0">Scratch &amp; Dent Guide<br>${esc(address)}<br>
-    Reply STOP to get no more email, or <a href="${stop}" style="color:#6b7280">unsubscribe here</a>.</p>
+    To get no more email from us, <a href="${stop}" style="color:#6b7280">click here to unsubscribe</a>.</p>
   </div>`;
   return { subject, text, html };
 }
