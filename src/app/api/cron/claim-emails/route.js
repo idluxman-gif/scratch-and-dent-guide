@@ -4,13 +4,14 @@ import { esc, flagOn, sendEmail, addStop } from '@/lib/mail';
 import {
   DAILY_MAX, nyDate, nyWeekday, claimSender, nextCandidates, sendClaimEmail,
   checkHealth, shouldPause, pause, recordSend,
-  followupCandidates, sendFollowup, recordFollowup,
+  followupCandidates, sendFollowup, recordFollowup, checkAddress, markBad,
 } from '@/lib/claimMail';
 
 /**
  * Daily "claim your free listing" email job (growth plan G15). Runs without the PC.
  * GET  = Vercel cron (Authorization: Bearer CRON_SECRET), weekdays, see vercel.json.
- * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "testfollowup" | "pause" | "resume" | "check" | "stop" }
+ * POST = admin: { secret: ADMIN_SECRET, action: "status" | "test" | "testfollowup" | "pause" | "resume" | "check" | "stop" | "validate" }
+ *        "validate" checks every queued address (MX / A record, placeholders) and marks failures. Sends nothing.
  *        "stop" + emails: [..] puts addresses on the stop list (STOP replies found in the lead mailbox).
  *        "test" / "testfollowup" send ONE example to LEAD_NOTIFICATION_EMAIL_SAD only.
  * CLAIM_FOLLOWUP=on (default OFF) adds ONE follow-up per store, 7 days after the claim email.
@@ -58,11 +59,15 @@ export async function GET(request) {
   if (why) { await pause(why); return skip('paused: ' + why); }
 
   // 2. Send today's batch.
-  const batch = await nextCandidates(DAILY_MAX);
+  const batch = await nextCandidates(DAILY_MAX * 3);
   let sent = 0;
+  let skipped = 0;
   const errors = [];
   const states = {};
   for (const p of batch) {
+    if (sent >= DAILY_MAX) break;
+    const chk = await checkAddress(p.email);
+    if (!chk.ok) { await markBad(p.email, chk.reason); skipped += 1; continue; } // not a send
     const r = await sendClaimEmail(p.store, p.email);
     if (r.ok) {
       await recordSend(p, r.id);
@@ -78,6 +83,8 @@ export async function GET(request) {
   let followups = 0;
   if (flagOn('CLAIM_FOLLOWUP') && errors.length < 3) {
     for (const p of await followupCandidates(DAILY_MAX)) {
+      const chk = await checkAddress(p.email);
+      if (!chk.ok) { await markBad(p.email, chk.reason); skipped += 1; continue; }
       const r = await sendFollowup(p.store, p.email);
       if (r.ok) { await recordFollowup(p, r.id); followups += 1; }
       else {
@@ -87,7 +94,7 @@ export async function GET(request) {
       await sleep(600);
     }
   }
-  await kv.set(`claimmail:run:${today}`, { at: new Date().toISOString(), count: sent, followups, states });
+  await kv.set(`claimmail:run:${today}`, { at: new Date().toISOString(), count: sent, followups, skipped, states });
 
   // 3. Short report to Ido.
   stats = (await kv.get('claimmail:stats')) || stats;
@@ -119,7 +126,8 @@ export async function POST(request) {
     const next = await nextCandidates(DAILY_MAX);
     const states = {};
     next.forEach(p => { states[p.store.s] = (states[p.store.s] || 0) + 1; });
-    return NextResponse.json({ ...(await summary(kv)), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
+    const st = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
+    return NextResponse.json({ ...(await summary(kv)), bounceRule: process.env.CLAIM_BOUNCE_RULE || 'as built', nextRunWouldPause: shouldPause(st), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
   }
   if (action === 'test') {
     const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
@@ -134,6 +142,17 @@ export async function POST(request) {
     if (!p || !to) return NextResponse.json({ error: 'no candidate or no notify email' }, { status: 400 });
     const r = await sendFollowup(p.store, p.email, { test: true, testTo: to });
     return NextResponse.json({ test: r.ok ? 'sent to Ido only' : 'FAILED ' + r.error, store: p.store.i });
+  }
+  if (action === 'validate') {
+    const all = await nextCandidates(10000);
+    let passed = 0, failed = 0, off = 0;
+    const reasons = {};
+    for (const p of all) {
+      const chk = await checkAddress(p.email);
+      if (chk.ok) { passed += 1; if (p.offDomain) off += 1; }
+      else { failed += 1; reasons[chk.reason] = (reasons[chk.reason] || 0) + 1; await markBad(p.email, chk.reason); }
+    }
+    return NextResponse.json({ checked: all.length, passed, failed, reasons, offDomainFlagged: off, left: (await nextCandidates(10000)).length });
   }
   if (action === 'stop') {
     const list = (Array.isArray(body.emails) ? body.emails : [body.email]).map(e => String(e || '').trim().toLowerCase()).filter(e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));

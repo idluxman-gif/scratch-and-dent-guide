@@ -3,6 +3,8 @@ import { getKvClient } from '@/lib/kv';
 import { getPremiumIds } from '@/lib/premium';
 import { esc, sendEmail, addStop, unsubscribeUrl, unsubscribeHeaders, SITE_DOMAIN } from '@/lib/mail';
 import { storeUrl } from '@/lib/storeLookup';
+import { siteHost } from '@/lib/claimFlow';
+import dns from 'dns';
 
 /**
  * "Claim your free listing" email to stores (growth plan G15). SAD only.
@@ -21,6 +23,9 @@ import { storeUrl } from '@/lib/storeLookup';
  *   claimmail:sent:{email}      {id, store, at}  each address once
  *   claimmail:store:{storeId}   {email, at}      store was emailed (to count claims later)
  *   claimmail:run:{YYYY-MM-DD}  {count, states}  one run per day
+ *   claimmail:bad:{email}       {reason, at}     address failed the check (no mail server / placeholder): never sent
+ *
+ * CLAIM_BOUNCE_RULE=literal (default OFF): pause at the 6th bounce while under 100 sent, then over 5 in 100.
  */
 
 export const DAILY_MAX = 30;
@@ -116,13 +121,15 @@ export async function nextCandidates(limit = DAILY_MAX) {
   });
   if (!pool.length) return [];
   const premium = new Set((await getPremiumIds()).map(String));
-  const [claims, emailed, sentTo, stopped] = await Promise.all([
+  const [claims, emailed, sentTo, stopped, bad] = await Promise.all([
     kv.mget(...pool.map(p => `claim:sad:${p.store.i}`)),
     kv.mget(...pool.map(p => `claimmail:store:${p.store.i}`)),
     kv.mget(...pool.map(p => `claimmail:sent:${p.email}`)),
     kv.mget(...pool.map(p => `stop:${p.email}`)),
+    kv.mget(...pool.map(p => `claimmail:bad:${p.email}`)),
   ]);
-  pool = pool.filter((p, k) => !claims[k] && !emailed[k] && !sentTo[k] && !stopped[k] && !premium.has(String(p.store.i)));
+  pool = pool.filter((p, k) => !claims[k] && !emailed[k] && !sentTo[k] && !stopped[k] && !bad[k] && !premium.has(String(p.store.i)));
+  pool.forEach(p => { p.offDomain = offDomain(p.store, p.email); });
 
   const perState = {};
   pool.forEach(p => { perState[p.store.s] = (perState[p.store.s] || 0) + 1; });
@@ -130,7 +137,8 @@ export async function nextCandidates(limit = DAILY_MAX) {
     const k = STATE_ORDER.indexOf(s);
     return k >= 0 ? k : STATE_ORDER.length + 1000 - (perState[s] || 0);
   };
-  pool.sort((a, b) => rank(a.store.s) - rank(b.store.s) || b.store.v - a.store.v);
+  // Addresses on another domain than the store website go last (one of the first two bounces).
+  pool.sort((a, b) => (a.offDomain - b.offDomain) || rank(a.store.s) - rank(b.store.s) || b.store.v - a.store.v);
 
   const seen = new Set();
   const out = [];
@@ -173,11 +181,57 @@ export async function checkHealth({ maxChecks = 90 } = {}) {
   return stats;
 }
 
-/** The stop rule from G15. */
+/** The stop rule from G15. CLAIM_BOUNCE_RULE=literal = option B (OFF until Ido says yes). */
 export function shouldPause(stats) {
   if (stats.complained > 0) return `complaint (${stats.complained})`;
+  if (String(process.env.CLAIM_BOUNCE_RULE || '').toLowerCase() === 'literal') {
+    if (stats.sent < 100) return stats.bounced >= 6 ? `bounces ${stats.bounced} of ${stats.sent} (6 or more before 100 sent)` : null;
+    return stats.bounced * 100 > 5 * stats.sent ? `bounces ${stats.bounced} of ${stats.sent} (over 5 in 100)` : null;
+  }
   if (stats.bounced >= 2 && stats.bounced * 100 > 5 * Math.max(stats.sent, 1)) return `bounces ${stats.bounced} of ${stats.sent} (over 5 in 100)`;
   return null;
+}
+
+/* ---------- Address check before send (no email is sent by these) ---------- */
+
+const PUBLIC_MAIL = /(^|\.)(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|aol|icloud|me|mac|comcast|att|sbcglobal|verizon|charter|spectrum|cox|earthlink|bellsouth|frontier|windstream|centurylink|protonmail|proton|gmx|mail|zoho|yandex|juno|netzero|optonline|roadrunner|rr|twc|mchsi|embarqmail|q|suddenlink|ptd|tds|midco|hughes|wowway)\.(com|net|org|me)$/i;
+const PLACEHOLDER = /(^|\.)(example\.(com|org|net)|domain\.com|yourdomain\.com|email\.com|sentry\.io|sentry-next\.wixpress\.com|wixpress\.com|wix\.com|wixsite\.com|squarespace\.com|weebly\.com|godaddy\.com|godaddysites\.com|mysite\.com|company\.com|website\.com|site\.com|test\.com)$|\.(png|jpe?g|gif|webp|svg|css|js)$/i;
+
+/** 1 when the address is on another domain than the store website (public mail services do not count). */
+export function offDomain(store, email) {
+  const domain = String(email).split('@')[1] || '';
+  const host = siteHost(store);
+  if (!host || PUBLIC_MAIL.test(domain)) return 0;
+  const base = h => h.split('.').slice(-2).join('.');
+  return base(domain) === base(host) ? 0 : 1;
+}
+
+const domainCache = new Map();
+/** Does the domain accept mail? MX record, or an A record as fallback. Placeholders fail. */
+export async function checkAddress(email) {
+  const domain = String(email).split('@')[1]?.toLowerCase() || '';
+  if (!domain || PLACEHOLDER.test(domain)) return { ok: false, reason: 'placeholder domain' };
+  if (domainCache.has(domain)) return domainCache.get(domain);
+  let res;
+  try {
+    const mx = await dns.promises.resolveMx(domain);
+    res = mx.some(m => m.exchange && m.exchange !== '.') ? { ok: true } : { ok: false, reason: 'null MX' };
+  } catch (err) {
+    if (err?.code === 'ENOTFOUND' || err?.code === 'ENODATA') {
+      try {
+        const a = await dns.promises.resolve4(domain);
+        res = a.length ? { ok: true, note: 'A record only' } : { ok: false, reason: 'no MX, no A' };
+      } catch { res = { ok: false, reason: 'no MX, no A' }; }
+    } else {
+      res = { ok: true, note: 'dns error ' + (err?.code || '') }; // temporary DNS trouble: do not mark bad
+    }
+  }
+  domainCache.set(domain, res);
+  return res;
+}
+
+export async function markBad(email, reason) {
+  await getKvClient().set(`claimmail:bad:${String(email).toLowerCase()}`, { reason, at: new Date().toISOString() });
 }
 
 export async function pause(reason) {
