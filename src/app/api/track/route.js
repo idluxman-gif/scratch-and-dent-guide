@@ -5,9 +5,9 @@ import { findStoreById } from '@/lib/storeLookup';
 /**
  * Own counters (growth plan G3). Called with navigator.sendBeacon from the
  * store page (view) and from TrackingLinks (call, web).
- * Body: {"id": 12, "k": "view" | "call" | "web"}
+ * Body: {"id": 12, "k": "view" | "call" | "web" | "ownerview" | "ownerclick"}
  */
-const ALLOWED = new Set(['view', 'call', 'web']);
+const ALLOWED = new Set(['view', 'call', 'web', 'ownerview', 'ownerclick']);
 
 export async function POST(request) {
   try {

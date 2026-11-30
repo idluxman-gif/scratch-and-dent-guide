@@ -80,7 +80,7 @@ export function claimEmail(store, toEmail, { test = false } = {}) {
     <p>Hi,</p>
     <p>${esc(store.n)} in ${esc(store.c)} is listed on Scratch &amp; Dent Guide, a free directory of scratch and dent appliance stores. Shoppers in ${esc(state)} use it to find stores like yours and call them.</p>
     <p>You can claim your listing for free. Then you can correct your details, show &ldquo;Owner verified&rdquo; on your page, and get customer requests sent straight to you.</p>
-    <p>Your listing: <a href="${listing}">${esc(listing.replace('https://', ''))}</a><br>
+    <p>Your listing: <a href="${listing}?ref=claim-email">${esc(listing.replace('https://', ''))}</a><br>
     Claim it free: <a href="${claim}">${esc(claim.replace('https://', ''))}</a></p>
     <p>Thank you,<br>Scratch &amp; Dent Guide</p>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">
@@ -300,7 +300,7 @@ export function followupEmail(store, toEmail, { test = false } = {}) {
     <p>Last week we wrote to you about the free listing for ${esc(store.n)} in ${esc(store.c)} on Scratch &amp; Dent Guide. This is our only follow-up.</p>
     <p>Claiming takes one minute and costs nothing. Then customer requests come straight to you, and your page shows &ldquo;Owner verified&rdquo;.</p>
     <p>Claim it free: <a href="${claim}">${esc(claim.replace('https://', ''))}</a><br>
-    Your listing: <a href="${listing}">${esc(listing.replace('https://', ''))}</a></p>
+    Your listing: <a href="${listing}?ref=claim-followup">${esc(listing.replace('https://', ''))}</a></p>
     <p>If you do not want this, do nothing. We will not email you about it again.</p>
     <p>Thank you,<br>Scratch &amp; Dent Guide</p>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">

@@ -3,10 +3,12 @@
  * Key: stat:sad:{storeId}:{YYYYMM}:{kind}
  * State total: stat:sad:state:{ST}:{YYYYMM}:{kind}
  * kind: view | call | web | lead | fwd | request
+ * Owner kinds (claim-email visitors): ownerview | ownerclick, also summed in stat:sad:all:{YYYYMM}:{kind}
  */
 
 export const SITE_KEY = 'sad';
 export const STAT_KINDS = ['view', 'call', 'web', 'lead', 'fwd', 'request'];
+export const OWNER_KINDS = ['ownerview', 'ownerclick'];
 
 const BOT_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link|preview|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl|wget|python|node-fetch|axios|go-http|java\//i;
 
@@ -30,13 +32,15 @@ async function getKv() {
 }
 
 export async function addStat(storeId, kind, stateCode) {
-  if (!STAT_KINDS.includes(kind)) return;
+  const owner = OWNER_KINDS.includes(kind);
+  if (!STAT_KINDS.includes(kind) && !owner) return;
   try {
     const store = await getKv();
     const m = monthKey();
     const ops = [];
     if (storeId != null && storeId !== '') ops.push(store.incr(`stat:${SITE_KEY}:${storeId}:${m}:${kind}`));
     if (stateCode) ops.push(store.incr(`stat:${SITE_KEY}:state:${stateCode}:${m}:${kind}`));
+    if (owner) ops.push(store.incr(`stat:${SITE_KEY}:all:${m}:${kind}`));
     await Promise.all(ops);
   } catch (err) {
     console.error('[stats] incr error:', err?.message || err);
@@ -65,4 +69,11 @@ export async function getStateViews(stateCode, month) {
   } catch {
     return 0;
   }
+}
+
+/** Owner box totals for one month: owners who opened the page / clicked claim. */
+export async function getOwnerTotals(month = monthKey()) {
+  const store = await getKv();
+  const [views, clicks] = await store.mget(`stat:${SITE_KEY}:all:${month}:ownerview`, `stat:${SITE_KEY}:all:${month}:ownerclick`);
+  return { month, opened: Number(views || 0), clickedClaim: Number(clicks || 0) };
 }

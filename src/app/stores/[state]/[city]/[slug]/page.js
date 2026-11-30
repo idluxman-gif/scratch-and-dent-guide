@@ -7,6 +7,7 @@ import QuoteForm from './QuoteForm';
 import { siteConfig } from '@/config/site';
 import PageNav from '@/components/PageNav';
 import PartnerOffer from '@/components/PartnerOffer';
+import OwnerClaimBox from '@/components/OwnerClaimBox';
 import { isPremium, getClaim } from '@/lib/premium';
 import { PhoneLink, OutboundLink, TrackedLink, StoreViewBeacon } from '@/components/TrackingLinks';
 
@@ -114,6 +115,9 @@ export default async function StorePage({ params }) {
             <span style={{ margin: '0 8px' }}>/</span>
             <span style={{ color: '#333' }}>{store.n}</span>
           </div>
+
+          {/* Owners from our claim emails (?ref=claim-email / claim-followup) see a claim box first */}
+          {!premium && !ownerVerified && <OwnerClaimBox storeId={store.i} storeName={store.n} />}
 
           {/* Store Hero */}
           <div style={{ background: '#fff', borderRadius: 16, overflow: 'hidden', border: premium ? '2px solid #10B981' : '1px solid #e5e7eb', marginBottom: 24 }}>
