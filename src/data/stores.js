@@ -726,7 +726,19 @@ export const stores = [
 {n:'Bingham & Sons Furniture & Appliance',c:'Rexburg',s:'ID',a:'11 W Main St, Rexburg, ID 83440',p:'+1 208-356-5851',w:'http://www.binghamandsons.com/',r:4.5,v:1,pr:'$$',i:725},
 {n:'Inland Appliance',c:'Sagle',s:'ID',a:'466220 US-95, Sagle, ID 83860',p:'+1 208-627-4114',w:'https://inlandappliance.com/',r:3.7,v:1,pr:'$$',i:726},
 {n:'Nampa Appliance TV & Mattress',c:'Nampa',s:'ID',a:'278 Caldwell Blvd, Nampa, ID 83651',p:'+1 208-465-0551',w:'http://www.nampabrandsource.com/',r:4.7,v:1,pr:'$$',i:727},
-{n:'Deranleau\'s Appliance, TV, and Mattress',c:'Lewiston',s:'ID',a:'1901 19th Ave, Lewiston, ID 83501',p:'+1 208-743-8432',w:'http://deranleaus.com/',r:4.8,v:1,pr:'$$',i:728}
+{n:'Deranleau\'s Appliance, TV, and Mattress',c:'Lewiston',s:'ID',a:'1901 19th Ave, Lewiston, ID 83501',p:'+1 208-743-8432',w:'http://deranleaus.com/',r:4.8,v:1,pr:'$$',i:728},
+{n:'Warners\' Stellian NE MPLS Outlet',c:'Minneapolis',s:'MN',a:'2605 Broadway St NE, Minneapolis, MN 55413',p:'+1 612-540-5444',w:'https://www.warnersstellian.com/',r:0,v:0,pr:'$$',i:729},
+{n:'A1 Appliance Sales + Delivery',c:'Anoka',s:'MN',a:'2740 Ferry St, Anoka, MN 55303',p:'+1 763-712-1344',w:'https://www.a1appl.com/',r:0,v:0,pr:'$$',i:730},
+{n:'Appliance Depot',c:'Inver Grove Heights',s:'MN',a:'8980 Jefferson Trail W, Inver Grove Heights, MN 55077',p:'+1 651-454-5995',w:'https://appliancedepot.com/',r:0,v:0,pr:'$$',i:731},
+{n:'Best Buy Eden Prairie Outlet',c:'Eden Prairie',s:'MN',a:'14675 Martin Dr, Eden Prairie, MN 55344',p:'+1 651-286-2335',w:'https://stores.bestbuy.com/mn/eden-prairie/14675-martin-dr-2644.html',r:0,v:0,pr:'$$',i:732},
+{n:'Appliance Solutions',c:'Ham Lake',s:'MN',a:'16345 Minnesota 65 NE, Ham Lake, MN 55304',p:'+1 651-300-1410',w:'https://appliancesolutionsmn.com/',r:0,v:0,pr:'$$',i:733},
+{n:'White Bear Wholesale Outlet',c:'White Bear Township',s:'MN',a:'5350 Hwy 61 N Suite #4, White Bear Township, MN 55110',p:'+1 651-418-2841',w:'https://whitebearwholesale.com/',r:0,v:0,pr:'$$',i:734},
+{n:'Appliances 4 Less Flint',c:'Flint Township',s:'MI',a:'4415 Corunna Rd, Flint Township, MI 48532',p:'+1 855-254-5377',w:'https://appliances4lessflint.com/',r:0,v:0,pr:'$$',i:735},
+{n:'Jackson\'s Quality Used Appliances',c:'Twin Lake',s:'MI',a:'7090 Holton Rd, Twin Lake, MI 49457',p:'+1 231-828-4568',w:'https://www.jacksonsqualityusedappliances.com/',r:0,v:0,pr:'$$',i:736},
+{n:'Best Buy Outlet - Brookfield',c:'Brookfield',s:'WI',a:'12575 W Capitol Dr, Brookfield, WI 53005',p:'+1 262-693-4180',w:'https://stores.bestbuy.com/wi/brookfield/12575-w-capitol-dr-2691.html',r:0,v:0,pr:'$$',i:737},
+{n:'Sheboygan Discount Warehouse',c:'Sheboygan',s:'WI',a:'2836 S Business Dr, Sheboygan, WI 53081',p:'+1 920-453-0363',w:'https://www.sheboygandiscountwarehouse.com/',r:0,v:0,pr:'$$',i:738},
+{n:'Kirch Appliance Inc',c:'Madison',s:'WI',a:'2302 Mustang Way, Madison, WI 53718',p:'+1 608-246-4246',w:'https://kirchappliance.com/',r:0,v:0,pr:'$$',i:739},
+{n:'KC Services',c:'Independence',s:'MO',a:'911 N Noland Rd, Independence, MO 64050',p:'+1 816-307-8205',w:'https://kcsrvcs.com/',r:0,v:0,pr:'$$',i:740},
 ];
 
 export const stateNames = {

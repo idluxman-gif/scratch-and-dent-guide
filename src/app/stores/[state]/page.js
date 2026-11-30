@@ -209,8 +209,10 @@ export default async function StatePage({ params }) {
                     <h3 style={{ fontSize: 16, fontWeight: 700, margin: '0 0 4px', color: '#0F172A' }}>{store.n}</h3>
                     <p style={{ fontSize: 13, color: '#64748B', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 4 }}><MapPin size={12} color="#64748B"/>{store.c}, {store.s}</p>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, marginBottom: 6 }}>
+                      {store.v > 0 ? (<>
                       <span style={{ color: '#F59E0B' }}>{'★'.repeat(Math.round(store.r))}</span>
                       <span style={{ color: '#64748B' }}>{store.r} ({store.v.toLocaleString()})</span>
+                      </>) : <span style={{ color: '#64748B' }}>No rating yet</span>}
                     </div>
                     {store.p && <p style={{ fontSize: 13, color: '#64748B', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}><Phone size={12} color="#64748B"/>{store.p}</p>}
                   </div>

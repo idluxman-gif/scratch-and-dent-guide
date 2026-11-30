@@ -11,13 +11,14 @@ export function getStateFacts(stateCode) {
     .map(([city, cityStores]) => ({ city, count: cityStores.length }))
     .sort((a, b) => b.count - a.count || a.city.localeCompare(b.city));
   const rated = list.filter(s => s.v >= 20);
-  const best = [...(rated.length ? rated : list)].sort((a, b) => b.r - a.r || b.v - a.v)[0] || null;
-  const mostReviewed = [...list].sort((a, b) => b.v - a.v)[0] || null;
+  const withRating = list.filter(s => s.v > 0);
+  const best = [...(rated.length ? rated : withRating)].sort((a, b) => b.r - a.r || b.v - a.v)[0] || null;
+  const mostReviewed = [...withRating].sort((a, b) => b.v - a.v)[0] || null;
   const budget = list.filter(s => s.pr === '$').length;
   const mid = list.length - budget;
   const withPhone = list.filter(s => s.p).length;
   const withWeb = list.filter(s => s.w).length;
-  const avgRating = list.length ? (list.reduce((t, s) => t + (s.r || 0), 0) / list.length) : 0;
+  const avgRating = withRating.length ? (withRating.reduce((t, s) => t + (s.r || 0), 0) / withRating.length) : 0;
   return { stateName, total: list.length, cities, topCities: cities.slice(0, 5), best, mostReviewed, budget, mid, withPhone, withWeb, avgRating };
 }
 

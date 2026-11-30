@@ -34,11 +34,11 @@ export function generateMetadata({ params }) {
   const stateName = stateNames[store.s];
   return {
     title: `${store.n} - ${listing.categoryLabel} in ${store.c}, ${stateName}`,
-    description: `${listing.metaSavings} at ${store.n} in ${store.c}, ${stateName}. Rated ${store.r}/5 from ${store.v.toLocaleString()} reviews.`,
+    description: `${listing.metaSavings} at ${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` Rated ${store.r}/5 from ${store.v.toLocaleString()} reviews.` : ` Address, phone and website.`}`,
     alternates: { canonical: `/${siteConfig.listingsRoute}/${params.state}/${params.city}/${params.slug}` },
     openGraph: {
       title: `${store.n} - ${listing.categoryLabel}`,
-      description: `${store.n} in ${store.c}, ${stateName}. ${store.r}★ rating.`,
+      description: `${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` ${store.r}★ rating.` : ''}`,
     },
   };
 }
@@ -72,11 +72,13 @@ export default async function StorePage({ params }) {
     },
     "telephone": store.p,
     "url": store.w || `${domain}${getStorePath(store)}`,
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": store.r,
-      "reviewCount": store.v,
-    },
+    ...(store.v > 0 ? {
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": store.r,
+        "reviewCount": store.v,
+      },
+    } : {}),
     "priceRange": store.pr,
     "image": "",
     "description": `${listing.categoryLabel} ${listing.singular} in ${store.c}, ${stateName}. ${listing.metaSavings}`,
@@ -138,9 +140,11 @@ export default async function StorePage({ params }) {
                   <h1 style={{ fontSize: 28, fontWeight: 800, margin: '0 0 8px' }}>{store.n}</h1>
                   <p style={{ margin: '0 0 4px', opacity: 0.9, fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}><MapPin size={14} color="rgba(255,255,255,0.9)"/> {store.a}</p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+                    {store.v > 0 && (<>
                     <span style={{ color: '#f59e0b', fontSize: 16 }}>{'★'.repeat(Math.round(store.r))}</span>
                     <span style={{ fontWeight: 600 }}>{store.r}</span>
                     <span style={{ opacity: 0.7 }}>({store.v.toLocaleString()} reviews)</span>
+                    </>)}
                     <span style={{ background: store.pr === '$' ? '#16a34a' : '#10B981', padding: '2px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600, marginLeft: 8 }}>
                       {store.pr === '$' ? '$ Budget' : '$$ Mid-Range'}
                     </span>
@@ -182,7 +186,7 @@ export default async function StorePage({ params }) {
                 </div>
                 <div style={{ background: '#f8f9fa', padding: 16, borderRadius: 8 }}>
                   <div style={{ fontSize: 12, color: '#666', fontWeight: 600, textTransform: 'uppercase', marginBottom: 4 }}>Rating</div>
-                  <div style={{ fontSize: 14, color: '#0F172A' }}>{store.r}/5 ({store.v.toLocaleString()} reviews)</div>
+                  <div style={{ fontSize: 14, color: '#0F172A' }}>{store.v > 0 ? `${store.r}/5 (${store.v.toLocaleString()} reviews)` : 'No rating yet'}</div>
                 </div>
                 <div style={{ background: '#f8f9fa', padding: 16, borderRadius: 8 }}>
                   <div style={{ fontSize: 12, color: '#666', fontWeight: 600, textTransform: 'uppercase', marginBottom: 4 }}>Price Range</div>
@@ -212,9 +216,12 @@ export default async function StorePage({ params }) {
                 <h2 style={{ fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 12 }}>About {store.n}</h2>
                 <p style={{ fontSize: 15, color: '#444', lineHeight: 1.6 }}>
                   {store.n} is a {listing.categoryLabel.toLowerCase()} {listing.singular} located in {store.c}, {stateName}.
-                  {listing.metaSavings} With a {store.r}-star rating from {store.v.toLocaleString()} reviews,
+                  {listing.metaSavings}{' '}
+                  {store.v > 0
+                    ? <>With a {store.r}-star rating from {store.v.toLocaleString()} reviews,
                   this {listing.singular} is {store.r >= 4.5 ? 'one of the highest-rated' : 'a well-reviewed'}
-                  {store.pr === '$' ? ' budget' : ''} {listing.singular} in the {store.c} area.
+                  {store.pr === '$' ? ' budget' : ''} {listing.singular} in the {store.c} area.</>
+                    : <>Call the store to ask what is in stock today, and ask about the warranty and delivery.</>}
                 </p>
               </div>
 
@@ -258,8 +265,10 @@ export default async function StorePage({ params }) {
                     <div style={{ padding: 16 }}>
                       <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0F172A' }}>{other.n}</h3>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, marginBottom: 4 }}>
+                        {other.v > 0 ? (<>
                         <span style={{ color: '#f59e0b' }}>{'★'.repeat(Math.round(other.r))}</span>
                         <span style={{ color: '#666' }}>{other.r} ({other.v.toLocaleString()})</span>
+                        </>) : <span style={{ color: '#666' }}>{other.c}</span>}
                       </div>
                       {other.p && <p style={{ fontSize: 13, color: '#64748B', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}><Phone size={12} color="#64748B"/>{other.p}</p>}
                     </div>
