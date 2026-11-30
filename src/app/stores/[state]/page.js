@@ -9,6 +9,7 @@ import { getPremiumIds } from '@/lib/premium';
 import { getStateFacts, getStateQuestions } from '@/lib/stateFacts';
 import RequestForm from '@/components/RequestForm';
 import { flagOn } from '@/lib/mail';
+import { stateGuides } from '@/lib/localGuides';
 
 export const dynamic = 'force-dynamic';
 
@@ -149,6 +150,15 @@ export default async function StatePage({ params }) {
               </p>
             )}
           </div>
+
+          {stateGuides(stateCode).length > 0 && (
+            <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 24px', marginBottom: 28 }}>
+              <strong style={{ fontSize: 15, color: '#0F172A' }}>Local guides:</strong>{' '}
+              {stateGuides(stateCode).map((g, i) => (
+                <span key={g.href}>{i > 0 ? ' · ' : ''}<Link href={g.href} style={{ color: '#047857', textDecoration: 'none', fontWeight: 600, fontSize: 15 }}>{g.title}</Link></span>
+              ))}
+            </div>
+          )}
 
           {/* Editorial intro block */}
           {stateEditorial[stateCode] && (

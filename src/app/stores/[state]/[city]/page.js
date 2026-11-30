@@ -9,6 +9,7 @@ import { getPremiumIds } from '@/lib/premium';
 import RequestForm from '@/components/RequestForm';
 import PartnerOffer from '@/components/PartnerOffer';
 import { flagOn } from '@/lib/mail';
+import { cityGuides } from '@/lib/localGuides';
 
 export const dynamic = 'force-dynamic';
 
@@ -102,6 +103,13 @@ export default async function CityPage({ params }) {
           <p style={{ color: '#666', fontSize: 16, margin: '0 0 32px' }}>
             {cityStores.length} verified {cityStores.length === 1 ? listing.singular : listing.plural}. {listing.metaSavings}
           </p>
+
+          {cityGuides(stateCode, cityName).map(g => (
+            <p key={g.href} style={{ fontSize: 15, color: '#374151', margin: '-16px 0 28px' }}>
+              <strong>Local guide:</strong>{' '}
+              <Link href={g.href} style={{ color: '#047857', textDecoration: 'none', fontWeight: 600 }}>{g.title}</Link>
+            </p>
+          ))}
 
           {/* Editorial intro block */}
           {cityEditorial[`${stateCode}-${cityName}`] && (

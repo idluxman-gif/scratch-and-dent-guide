@@ -43,7 +43,7 @@ export default function BlogArticlePage({ params }) {
     headline: article.title,
     description: article.metaDescription,
     datePublished: article.publishDate,
-    dateModified: article.publishDate,
+    dateModified: article.updatedDate || article.publishDate,
     author: { "@type": "Organization", name: "ScratchAndDentGuide.com" },
     publisher: {
       "@type": "Organization",

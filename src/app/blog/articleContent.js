@@ -205,7 +205,10 @@ export const articleContent = {
 <p><strong>Bring measurements.</strong> Know the exact dimensions of the space where the appliance will go, including door clearances and hookup locations. Nothing kills a deal faster than buying a unit that doesn&rsquo;t fit. For a full walkthrough of what to check in-store, see our guide on <a href="/blog/how-to-save-on-refrigerators-washers-dryers">how to save 30-70% on appliances</a>.</p>
 
 <h2>Start Your Search</h2>
-<p>The easiest way to find verified scratch and dent stores in your area is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve done the legwork of identifying and verifying 728+ stores across 51 states so you don&rsquo;t have to guess which Google result is worth your time. Search by state, drill down to your city, and start saving.</p>`,
+<p>The easiest way to find verified scratch and dent stores in your area is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve done the legwork of identifying and verifying 728+ stores across 51 states so you don&rsquo;t have to guess which Google result is worth your time. Search by state, drill down to your city, and start saving.</p>
+
+<h2>Looking for Sears Outlet?</h2>
+<p>Sears Outlet stores are closed. They became American Freight stores in 2020, and American Freight closed all of its stores after its 2024 bankruptcy. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a> and where to shop now.</p>`,
   "how-to-inspect-scratch-and-dent-appliances": `<p>Buying a scratch and dent appliance is one of the smartest ways to save money on brand-new refrigerators, washers, dryers, and dishwashers. But unlike buying a sealed box off a shelf, you&rsquo;re purchasing a specific physical unit &mdash; which means inspecting it properly is essential.</p>
 <p>This is your complete in-store checklist. Follow these seven steps before handing over your money, and you&rsquo;ll walk out confident that you&rsquo;re getting a great deal on a fully functional appliance.</p>
 
@@ -417,6 +420,35 @@ export const articleContent = {
 
   "best-scratch-and-dent-stores-houston": `<p>Houston&rsquo;s sheer size works in your favor when you&rsquo;re shopping for appliances on a budget. The nation&rsquo;s fourth-largest city has a sprawling metro area with millions of households, relentless new construction, and a high rate of housing turnover &mdash; all of which feed a healthy supply of scratch and dent appliances into the local market.</p>
 <p>If you know where to look and how to shop, you can save 30% to 70% on brand-new refrigerators, washers, dryers, dishwashers, and ranges from top brands. Here&rsquo;s your guide to the Houston scratch and dent scene.</p>
+<h2>Houston appliance outlets in our directory (13 stores)</h2>
+<p>Each store below is a real listing in our directory. The ratings and review counts come from Google. Each group is sorted with the most reviewed store first.</p>
+
+<h3>Inside Houston (7 stores)</h3>
+<ul>
+<li><a href="/stores/texas/houston/scratch-n-dent-appliances"><strong>Scratch N Dent Appliances</strong></a> &mdash; Houston. 4.6 stars from 1,031 Google reviews. 6340 North Fwy, Houston, TX 77076. Phone: <a href="tel:+17139029691">(713) 902-9691</a>.</li>
+<li><a href="/stores/texas/houston/acceptance-appliance-centers-inc"><strong>Acceptance Appliance Centers, Inc.</strong></a> &mdash; Houston. 4.8 stars from 630 Google reviews. 6765 North Sam Houston Pkwy W #200, Houston, TX 77064. Phone: <a href="tel:+12819550861">(281) 955-0861</a>.</li>
+<li><a href="/stores/texas/houston/katy-discounted-appliances"><strong>Katy Discounted Appliances</strong></a> &mdash; Houston. 5.0 stars from 474 Google reviews. 19700 Saums Rd, Houston, TX 77084. Phone: <a href="tel:+12817174315">(281) 717-4315</a>.</li>
+<li><a href="/stores/texas/houston/appliance-outlet-texas"><strong>Appliance Outlet Texas</strong></a> &mdash; Houston. 4.2 stars from 287 Google reviews. 11612 Hempstead Rd, Houston, TX 77092. Phone: <a href="tel:+12815012776">(281) 501-2776</a>.</li>
+<li><a href="/stores/texas/houston/appliance-houston-discount-center"><strong>Appliance Houston Discount Center</strong></a> &mdash; Houston. 4.8 stars from 237 Google reviews. 7700 Pinemont Dr Suite I, Houston, TX 77040. Phone: <a href="tel:+13464209540">(346) 420-9540</a>.</li>
+<li><a href="/stores/texas/houston/scratch-and-dent-appliances-new-refurbished"><strong>Scratch and Dent Appliances New, &amp; Refurbished</strong></a> &mdash; Houston. 3.2 stars from 166 Google reviews. 6650 Hoover St, Houston, TX 77092. Phone: <a href="tel:+17136881201">(713) 688-1201</a>.</li>
+<li><a href="/stores/texas/houston/appliance-barn-north-houston"><strong>Appliance Barn - North Houston</strong></a> &mdash; Houston. 4.8 stars from 104 Google reviews. 7000 North Fwy #650, Houston, TX 77076. Phone: <a href="tel:+13463143970">(346) 314-3970</a>.</li>
+</ul>
+<p>Six of these seven stores are on the north and northwest side, near I-45 (North Freeway), US-290 and the Beltway. Katy Discounted Appliances is on the west side, near Katy. Scratch N Dent Appliances and Appliance Barn are both on the North Freeway, so you can visit both in one trip.</p>
+
+<h3>North: Spring, Conroe and Humble (4 stores)</h3>
+<ul>
+<li><a href="/stores/texas/conroe/william-s-appliances-outlet-conroe"><strong>William&rsquo;s Appliances Outlet Conroe</strong></a> &mdash; Conroe. 5.0 stars from 549 Google reviews. 3570 FM 1488 Suite 100, Conroe, TX 77384. Phone: <a href="tel:+12816207275">(281) 620-7275</a>.</li>
+<li><a href="/stores/texas/conroe/appliance-outlet-texas"><strong>Appliance Outlet Texas</strong></a> &mdash; Conroe. 4.5 stars from 351 Google reviews. 904 Wilson Rd, Conroe, TX 77301. Phone: <a href="tel:+19362618943">(936) 261-8943</a>.</li>
+<li><a href="/stores/texas/spring/appliance-outlet-texas-spring"><strong>Appliance Outlet Texas Spring</strong></a> &mdash; Spring. 4.4 stars from 96 Google reviews. 19075 N Fwy Service Rd, Spring, TX 77388. Phone: <a href="tel:+13465404144">(346) 540-4144</a>.</li>
+<li><a href="/stores/texas/humble/appliances-factory-center"><strong>Appliances Factory CENTER</strong></a> &mdash; Humble. 4.8 stars from 83 Google reviews. 232 Farm to Market 1960 Bypass Rd E, Humble, TX 77338. Phone: <a href="tel:+13467308022">(346) 730-8022</a>.</li>
+</ul>
+
+<h3>Southeast: Pasadena (2 stores)</h3>
+<ul>
+<li><a href="/stores/texas/pasadena/appliance-outlet-texas"><strong>Appliance Outlet Texas</strong></a> &mdash; Pasadena. 4.6 stars from 611 Google reviews. 3309 Preston Ave, Pasadena, TX 77505. Phone: <a href="tel:+18322301455">(832) 230-1455</a>.</li>
+<li><a href="/stores/texas/pasadena/appliances-center-texas"><strong>Appliances Center Texas</strong></a> &mdash; Pasadena. 4.9 stars from 117 Google reviews. 4417 Spencer Hwy, Pasadena, TX 77504. Phone: <a href="tel:+18326930807">(832) 693-0807</a>.</li>
+</ul>
+<p>Appliance Outlet Texas has 4 stores in this list: Houston (Hempstead Rd), Pasadena, Spring and Conroe. If one store does not have the model you need, call another one.</p>
 
 <h2>Why Houston Is Great for S&amp;D Shopping</h2>
 <p>Houston&rsquo;s appliance discount market benefits from several factors that most shoppers don&rsquo;t think about.</p>
@@ -448,9 +480,14 @@ export const articleContent = {
 <p>The good news is that most scratch and dent appliances are new and qualify for the full manufacturer&rsquo;s warranty. Samsung, LG, Whirlpool, and GE all honor their standard warranties on cosmetically imperfect units sold through authorized channels. The key is confirming with the retailer that the warranty applies to the specific unit you&rsquo;re buying, and getting that in writing.</p>
 <p>If the manufacturer warranty doesn&rsquo;t apply, look for stores that offer their own warranty &mdash; 30, 60, or 90 days is common among reputable Houston dealers. Our guide to <a href="/blog/scratch-and-dent-appliances-near-me">finding S&amp;D stores near you</a> walks through the questions to ask and the red flags to watch for.</p>
 
-<h2>Find Verified Stores in Houston</h2>
-<p>We&rsquo;ve identified and verified scratch and dent appliance stores throughout Texas, including the greater Houston metro. Browse the full list on our <a href="/stores/texas">Texas stores page</a> &mdash; you&rsquo;ll find addresses, phone numbers, and details for stores across the Houston area.</p>
-<p>Houston&rsquo;s combination of huge population, constant construction, and strong distribution infrastructure makes it one of the top cities in the country for scratch and dent deals. Start by browsing our <a href="/">directory of 728+ verified stores across 51 states</a> and find the savings waiting in your part of town.</p>`,
+<h2>Short answers</h2>
+<p><strong>Where are the scratch and dent appliance outlets in Houston?</strong> Most are on the north and northwest side, along I-45 and US-290. There are more in Spring, Conroe, Humble and Pasadena. The list above has all 13 stores in our directory.</p>
+<p><strong>Are these appliances new?</strong> Scratch and dent units are new units with a cosmetic mark. Some stores also sell refurbished or used units. Ask the store which type each unit is, and what warranty it has.</p>
+<p><strong>Do the stores deliver?</strong> Ask each store if it delivers to your zip code, what it costs, and if it takes the old appliance away.</p>
+<p><strong>What about Sears Outlet or American Freight in Houston?</strong> Both chains closed. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a>.</p>
+
+<h2>More stores</h2>
+<p>See all stores on our <a href="/stores/texas">Texas page</a> and the <a href="/stores/texas/houston">Houston city page</a>. For North Texas, read our <a href="/blog/best-scratch-and-dent-stores-dallas">Dallas guide</a> and <a href="/blog/best-scratch-and-dent-stores-fort-worth">Fort Worth guide</a>.</p>`,
 
   "best-scratch-and-dent-stores-phoenix": `<p>Phoenix has been one of the fastest-growing cities in America for the better part of a decade, and that growth has created something most residents don&rsquo;t realize: an excellent market for scratch and dent appliances. All those new homes, apartment complexes, and renovation projects generate massive appliance demand &mdash; and with demand comes a steady supply of discounted, cosmetically imperfect units flowing into Phoenix-area stores.</p>
 <p>If you&rsquo;re buying a refrigerator, washer, dryer, dishwasher, or range in the Phoenix metro, scratch and dent stores can save you 30% to 70% compared to big-box retail. Here&rsquo;s how to find the best deals in the Valley.</p>
@@ -577,7 +614,10 @@ export const articleContent = {
 <p>For broader tips on evaluating stores, spotting red flags, and getting the best possible deal, our <a href="/blog/scratch-and-dent-appliances-near-me">guide to finding scratch and dent stores near you</a> covers additional strategies.</p>
 
 <h2>Start Your Search</h2>
-<p>The best deal on your next appliance is probably closer than you think &mdash; you just need to know where to look. Start with our <a href="/">directory of 728+ verified stores across all 50 states</a>, expand with Google Maps, and use the evaluation steps above to narrow your list to the stores worth visiting. Five minutes of research can save you hundreds or thousands of dollars.</p>`,
+<p>The best deal on your next appliance is probably closer than you think &mdash; you just need to know where to look. Start with our <a href="/">directory of 728+ verified stores across all 50 states</a>, expand with Google Maps, and use the evaluation steps above to narrow your list to the stores worth visiting. Five minutes of research can save you hundreds or thousands of dollars.</p>
+
+<h2>Looking for Sears Outlet?</h2>
+<p>Sears Outlet stores are closed. They became American Freight stores in 2020, and American Freight closed all of its stores after its 2024 bankruptcy. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a> and where to shop now.</p>`,
   "best-scratch-and-dent-stores-dallas": `<p>Dallas is one of the most appliance-hungry cities in America, and that creates a robust market for scratch and dent deals. The DFW metroplex&rsquo;s relentless population growth, massive construction activity, and status as a major freight hub all combine to keep local S&amp;D stores stocked with discounted brand-new appliances. If you know where to look, you can save 30% to 70% on the same refrigerators, washers, dryers, and ranges you&rsquo;d pay full price for at a big-box retailer down the street.</p>
 <p>Here&rsquo;s your guide to shopping scratch and dent appliances in Dallas.</p>
 
@@ -641,6 +681,30 @@ export const articleContent = {
 
   "best-scratch-and-dent-stores-miami": `<p>Miami&rsquo;s real estate market never stops, and that constant churn of condos, renovations, and new construction creates one of the most active scratch and dent appliance markets in Florida. Whether you&rsquo;re outfitting a Brickell high-rise unit, renovating a Coral Gables home, or equipping a rental property in Hialeah, S&amp;D dealers in the Miami metro can save you 30% to 70% on brand-new appliances from top brands.</p>
 <p>Here&rsquo;s what to know before you start shopping.</p>
+<h2>Miami appliance outlets in our directory (7 stores)</h2>
+<p>Each store below is a real listing in our directory. The ratings and review counts come from Google. Each group is sorted with the most reviewed store first.</p>
+
+<h3>Miami-Dade (5 stores)</h3>
+<ul>
+<li><a href="/stores/florida/miami/the-appliances-outlet"><strong>The Appliances Outlet</strong></a> &mdash; Miami. 4.7 stars from 324 Google reviews. 7285 NW 87th Ave, Miami, FL 33166. Phone: <a href="tel:+17865187900">(786) 518-7900</a>.</li>
+<li><a href="/stores/florida/miami-gardens/appliances-store-miami-gardens"><strong>Appliances Store - Miami Gardens</strong></a> &mdash; Miami Gardens. 4.7 stars from 130 Google reviews. 18340 NW 7th Ave, Miami Gardens, FL 33169. Phone: <a href="tel:+17862887208">(786) 288-7208</a>.</li>
+<li><a href="/stores/florida/miami/the-appliances-outlet-south"><strong>The Appliances Outlet South</strong></a> &mdash; Miami. 4.5 stars from 76 Google reviews. 8593 SW 24th St, Coral Wy, Miami, FL 33155. Phone: <a href="tel:+17863299451">(786) 329-9451</a>.</li>
+<li><a href="/stores/florida/miami/appliance-warehouse"><strong>Appliance Warehouse</strong></a> &mdash; Miami. 4.8 stars from 41 Google reviews. 6806 NW 84th Ave, Miami, FL 33166. Phone: <a href="tel:+17868204134">(786) 820-4134</a>.</li>
+<li><a href="/stores/florida/hialeah/south-florida-appliance-inc-appliance-showroom"><strong>South Florida Appliance, Inc. (Appliance Showroom)</strong></a> &mdash; Hialeah. 4.1 stars from 20 Google reviews. 285 W 29th St, Hialeah, FL 33012. Phone: <a href="tel:+17864339080">(786) 433-9080</a>.</li>
+</ul>
+<p>The Appliances Outlet and Appliance Warehouse are both in zip code 33166, near Doral and Medley, so you can visit both in one trip. The Appliances Outlet also has a second store on SW 24th St (Coral Way).</p>
+
+<h3>Broward (2 stores)</h3>
+<ul>
+<li><a href="/stores/florida/miramar/appliances-store-miramar"><strong>Appliances Store Miramar</strong></a> &mdash; Miramar. 4.8 stars from 86 Google reviews. 3151 SW 160th Ave, Miramar, FL 33027. Phone: <a href="tel:+17544655281">(754) 465-5281</a>.</li>
+<li><a href="/stores/florida/sunrise/new-scratch-and-dent-liquidators-inc"><strong>New scratch and dent liquidators inc</strong></a> &mdash; Sunrise. 5.0 stars from 12 Google reviews. 10301 NW 50th St Suite #106, Sunrise, FL 33351. Phone: <a href="tel:+19545992282">(954) 599-2282</a>.</li>
+</ul>
+
+<h3>Farther north: Treasure Coast (2 stores, about 100 miles north)</h3>
+<ul>
+<li><a href="/stores/florida/stuart/wl-appliances"><strong>WL Appliances</strong></a> &mdash; Stuart. 4.7 stars from 54 Google reviews. 2375 SE Federal Hwy, Stuart, FL 34994. Phone: <a href="tel:+17726661595">(772) 666-1595</a>.</li>
+<li><a href="/stores/florida/port-st-lucie/homeoutlet"><strong>HOMEOUTLET</strong></a> &mdash; Port St. Lucie. 4.5 stars from 36 Google reviews. 7137 S US Hwy 1, Port St. Lucie, FL 34952. Phone: <a href="tel:+17726661150">(772) 666-1150</a>.</li>
+</ul>
 
 <h2>Why Miami&rsquo;s S&amp;D Market Stands Out</h2>
 <p><strong>Non-stop real estate activity.</strong> The Miami metro &mdash; Miami-Dade, Broward, and Palm Beach counties &mdash; has one of the most active real estate markets in the country. Pre-construction condo sales, luxury renovations, Airbnb conversions, and a constant stream of relocations from the Northeast and Latin America all drive appliance demand that keeps S&amp;D channels well-fed.</p>
@@ -665,9 +729,14 @@ export const articleContent = {
 <h2>Florida Warranty Considerations</h2>
 <p>Florida has strong consumer protection laws, including provisions against deceptive trade practices, but appliance warranty coverage still depends primarily on the manufacturer and retailer. Most scratch and dent units are new and qualify for the full manufacturer warranty. Confirm this in writing before purchasing &mdash; reputable South Florida dealers will have no hesitation providing warranty documentation.</p>
 
-<h2>Find Verified Stores in Miami</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Florida, including the Miami metro area. Browse the complete list on our <a href="/stores/florida">Florida stores page</a>.</p>
-<p>Miami&rsquo;s real estate activity, import infrastructure, and investment property culture make it one of the top scratch and dent markets in the Southeast. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers near you.</p>`,
+<h2>Short answers</h2>
+<p><strong>Where is there an appliance outlet in Miami?</strong> Our directory lists 5 in Miami-Dade: three in Miami, one in Miami Gardens and one in Hialeah. There are 2 more in Broward, in Miramar and Sunrise.</p>
+<p><strong>Are these appliances new?</strong> Scratch and dent units are new units with a cosmetic mark. Some stores also sell open-box or used units. Ask the store which type each unit is, and what warranty it has.</p>
+<p><strong>Do the stores deliver to condos?</strong> Ask before you buy. Tell the store your building has an elevator and delivery rules, and ask what it costs.</p>
+<p><strong>What about Sears Outlet or American Freight in Miami?</strong> Both chains closed. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a>.</p>
+
+<h2>More stores</h2>
+<p>See all stores on our <a href="/stores/florida">Florida page</a> and the <a href="/stores/florida/miami">Miami city page</a>. Florida has more stores in Fort Myers, Tampa, Orlando and Lakeland. For North Florida, read our <a href="/blog/best-scratch-and-dent-stores-jacksonville">Jacksonville guide</a>.</p>`,
 
   "best-scratch-and-dent-stores-seattle": `<p>Seattle&rsquo;s booming tech economy and relentless housing demand have created a surprisingly strong scratch and dent appliance market in the Pacific Northwest. The Puget Sound region&rsquo;s high household incomes, active renovation culture, and steady stream of tech-worker relocations all drive appliance purchasing &mdash; and a healthy portion of that volume ends up flowing into discount channels. If you&rsquo;re buying a refrigerator, washer, dryer, or range in Greater Seattle, S&amp;D stores can save you 30% to 70% off retail.</p>
 
@@ -1128,7 +1197,8 @@ export const articleContent = {
 </ul>
 
 <h2>More stores nearby</h2>
-<p>See all stores in <a href="/stores/missouri">Missouri</a> and <a href="/stores/kansas">Kansas</a>. If no store has what you need, use the request form on a state page and tell us the appliance and your zip code.</p>`,
+<p>See all stores in <a href="/stores/missouri">Missouri</a> and <a href="/stores/kansas">Kansas</a>. If no store has what you need, use the request form on a state page and tell us the appliance and your zip code.</p>
+<p>Driving from Omaha? See our <a href="/blog/scratch-and-dent-appliances-omaha">Omaha appliance outlet guide</a>.</p>`,
   "scratch-and-dent-appliances-pennsylvania": `<p>Our directory lists 12 scratch and dent and discount appliance stores in Pennsylvania. They are in three areas: Philadelphia and Bucks County, Lancaster County, and the Pittsburgh area. This page groups them by area, so you can see which stores are near you.</p>
 <p>Each store below is a real listing in our directory. The ratings and review counts come from Google.</p>
 
@@ -1168,4 +1238,94 @@ export const articleContent = {
 
 <h2>More stores</h2>
 <p>See every store on our <a href="/stores/pennsylvania">Pennsylvania page</a>, or nearby states: <a href="/stores/new-jersey">New Jersey</a>, <a href="/stores/ohio">Ohio</a>, <a href="/stores/maryland">Maryland</a>, <a href="/stores/new-york">New York</a>.</p>`,
+  "sears-scratch-and-dent-outlet": `<p>Many people still search for &ldquo;Sears scratch and dent&rdquo; or &ldquo;Sears Outlet&rdquo;. For years, Sears Outlet stores sold new appliances with scratches and dents, floor models, returns and overstock at a discount. Those stores are gone now. This page explains what happened, and where you can buy scratch and dent appliances today.</p>
+
+<h2>Short answer</h2>
+<ul>
+<li><strong>Sears Outlet stores no longer exist.</strong> In October 2019, Sears Hometown and Outlet Stores sold its Outlet business to Liberty Tax, Inc., which renamed itself Franchise Group. In 2020, Franchise Group bought American Freight and moved the former Sears Outlet stores under the American Freight name.</li>
+<li><strong>American Freight is closed too.</strong> Franchise Group filed for Chapter 11 bankruptcy on November 3, 2024. American Freight then closed all of its stores after going-out-of-business sales.</li>
+<li><strong>Sears Hometown stores closed.</strong> Sears Hometown filed for Chapter 11 bankruptcy in December 2022, and its remaining stores were closed. An old map listing or sign can still show the Sears name. Call before you drive to it.</li>
+<li><strong>Scratch and dent appliances are still easy to find.</strong> Independent local stores sell them in every state. Our directory lists more than 740 of these stores in 51 states (50 states and Washington, DC).</li>
+</ul>
+
+<h2>What Sears Outlet used to sell</h2>
+<p>Sears Outlet sold new appliances that a normal store could not sell at full price:</p>
+<ul>
+<li><strong>Scratch and dent:</strong> new units with a mark from shipping or the warehouse.</li>
+<li><strong>Floor models:</strong> units that stood in a showroom.</li>
+<li><strong>Returns and open box:</strong> units a customer sent back, often unused.</li>
+<li><strong>Overstock and closeouts:</strong> last year&rsquo;s models and extra stock.</li>
+</ul>
+<p>Independent scratch and dent stores sell the same kinds of units today. Many of them get stock from the same sources: manufacturers, freight companies and big retailers. Read <a href="/blog/what-are-scratch-and-dent-appliances">what scratch and dent appliances are</a> for the full explanation.</p>
+
+<h2>Where to buy scratch and dent appliances now</h2>
+<p><strong>1. A local scratch and dent store.</strong> This is the closest thing to the old Sears Outlet. Find one on your state page. The states with the most stores in our directory are <a href="/stores/georgia">Georgia</a>, <a href="/stores/florida">Florida</a>, <a href="/stores/new-york">New York</a>, <a href="/stores/alabama">Alabama</a>, <a href="/stores/california">California</a>, <a href="/stores/new-jersey">New Jersey</a>, <a href="/stores/missouri">Missouri</a>, <a href="/stores/louisiana">Louisiana</a>, <a href="/stores/texas">Texas</a> and <a href="/stores/arizona">Arizona</a>. All other states are on the <a href="/">home page</a>.</p>
+<p><strong>2. A regional outlet chain.</strong> Some chains run several discount stores. In our directory, Appliances 4 Less has more than 60 stores in more than 25 states. Appliance Direct has stores in Florida. Best Buy runs Best Buy Outlet stores; we list the ones in <a href="/stores/minnesota">Minnesota</a> and <a href="/stores/wisconsin">Wisconsin</a>.</p>
+<p><strong>3. A big-box store.</strong> Lowe&rsquo;s, Home Depot and Best Buy also mark down damaged, open-box and display units in some stores. Ask the appliance department what they have. Stock is small and changes every day.</p>
+<p>Not sure which type of discount is right for you? Read <a href="/blog/scratch-and-dent-vs-open-box-vs-refurbished">scratch and dent vs open box vs refurbished</a>.</p>
+
+<h2>Before you buy</h2>
+<ul>
+<li><strong>Ask about the warranty.</strong> Many scratch and dent units still have the manufacturer warranty. Some stores add their own warranty. Get it in writing. Our <a href="/blog/scratch-and-dent-appliance-warranty-guide">warranty guide</a> explains what to ask.</li>
+<li><strong>Look at the damage yourself.</strong> A dent on a side that sits against a cabinet does not matter. A dent on the door, a bent hinge or a cracked panel does. Use our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">inspection checklist</a>.</li>
+<li><strong>Compare the price.</strong> Look up the same model new at a normal store. Then compare the full price with tax and delivery.</li>
+<li><strong>Ask about returns.</strong> Many scratch and dent sales are final. Ask before you pay.</li>
+</ul>
+
+<h2>Short answers</h2>
+<p><strong>Is Sears Outlet still open?</strong> No. The Sears Outlet stores became American Freight stores in 2020, and American Freight closed all of its stores after the November 2024 bankruptcy.</p>
+<p><strong>Is there a Sears scratch and dent store near me?</strong> Probably not under the Sears name. Look for a local scratch and dent store on your <a href="/">state page</a> instead.</p>
+<p><strong>Who sells scratch and dent appliances now?</strong> Mostly independent local stores, a few regional chains, and big-box stores that mark down damaged units.</p>
+<p><em>Sources: the 2019 press releases from Liberty Tax, Inc. and Sears Hometown and Outlet Stores about the Outlet sale; news reports on the Franchise Group bankruptcy (November 2024) and the Sears Hometown bankruptcy (December 2022).</em></p>`,
+  "scratch-and-dent-appliances-omaha": `<p>People in Omaha search for an &ldquo;appliance outlet&rdquo; when they want a new appliance for less: scratch and dent units, floor models, open-box returns and closeouts. Our directory lists 3 of these stores in Omaha. There is 1 more in Fremont and 5 more in Lincoln, all about an hour&rsquo;s drive or less.</p>
+<p>Each store below is a real listing in our directory. The ratings and review counts come from Google.</p>
+
+<h2>Omaha (3 stores)</h2>
+<ul>
+<li><a href="/stores/nebraska/omaha/scratch-and-dent-appliances-of-nebraska"><strong>Scratch and Dent appliances of Nebraska</strong></a> &mdash; Omaha. 4.2 stars from 95 Google reviews. 8909 H St STE 3, Omaha, NE 68127. Phone: <a href="tel:+15313598637">(531) 359-8637</a>.</li>
+<li><a href="/stores/nebraska/omaha/a-1-appliance"><strong>A-1 Appliance</strong></a> &mdash; Omaha. 4.4 stars from 91 Google reviews. 3902 Q St, Omaha, NE 68107. Phone: <a href="tel:+14025041860">(402) 504-1860</a>.</li>
+<li><a href="/stores/nebraska/omaha/arps-appliance-sales-service"><strong>Arps Appliance Sales &amp; Service</strong></a> &mdash; Omaha. 5.0 stars from 1 Google review. 1110 N 85th St, Omaha, NE 68114. Phone: <a href="tel:+14023975380">(402) 397-5380</a>. Only a few reviews so far, so call and ask questions first.</li>
+</ul>
+<p>Two of the stores are on the west side, near 85th and 90th Street. A-1 Appliance is in South Omaha, on Q Street.</p>
+
+<h2>Fremont (1 store, about 35 miles northwest)</h2>
+<ul>
+<li><a href="/stores/nebraska/fremont/scratch-and-dent-appliances-of-fremont"><strong>Scratch and Dent Appliances Of Fremont</strong></a> &mdash; Fremont. 4.8 stars from 48 Google reviews. 1580 Proctor St, Fremont, NE 68025. Phone: <a href="tel:+14027203239">(402) 720-3239</a>.</li>
+</ul>
+
+<h2>Lincoln (5 stores, about 55 miles southwest)</h2>
+<ul>
+<li><a href="/stores/nebraska/lincoln/salvage-warehouse"><strong>Salvage Warehouse</strong></a> &mdash; Lincoln. 4.1 stars from 475 Google reviews. 4333 N 61st St, Lincoln, NE 68507. Phone: <a href="tel:+14024668294">(402) 466-8294</a>.</li>
+<li><a href="/stores/nebraska/lincoln/imperius-appliance-outlet"><strong>Imperius Appliance Outlet</strong></a> &mdash; Lincoln. 4.7 stars from 60 Google reviews. 5900 S 58th St Suite H, Lincoln, NE 68516. Phone: <a href="tel:+14024131266">(402) 413-1266</a>.</li>
+<li><a href="/stores/nebraska/lincoln/todd-s-appliance"><strong>Todd&rsquo;s Appliance</strong></a> &mdash; Lincoln. 4.3 stars from 55 Google reviews. 1001 Garfield St, Lincoln, NE 68502. Phone: <a href="tel:+14024742051">(402) 474-2051</a>.</li>
+<li><a href="/stores/nebraska/lincoln/hoffman-s-used-appliances"><strong>Hoffman&rsquo;s Used Appliances</strong></a> &mdash; Lincoln. 4.5 stars from 31 Google reviews. 4734 Adams St, Lincoln, NE 68504. Phone: <a href="tel:+14024666252">(402) 466-6252</a>.</li>
+<li><a href="/stores/nebraska/lincoln/schaefer-s-tv-appliance"><strong>Schaefer&rsquo;s TV &amp; Appliance</strong></a> &mdash; Lincoln. 4.8 stars from 22 Google reviews. 601 N 66th St, Lincoln, NE 68505. Phone: <a href="tel:+14024648277">(402) 464-8277</a>.</li>
+</ul>
+<p>Hoffman&rsquo;s Used Appliances sells used appliances. Ask what warranty comes with each unit.</p>
+
+<h2>Outlet, scratch and dent, or used?</h2>
+<ul>
+<li><strong>Appliance outlet:</strong> a store that sells new appliances below the normal price. The stock is often a mix of the types below.</li>
+<li><strong>Scratch and dent:</strong> a new appliance with a mark from shipping or the warehouse. It usually works like any new unit.</li>
+<li><strong>Open box or floor model:</strong> a unit that was returned or stood in a showroom.</li>
+<li><strong>Used or reconditioned:</strong> a unit that somebody owned before. The warranty is usually shorter.</li>
+</ul>
+<p>Read <a href="/blog/scratch-and-dent-vs-open-box-vs-refurbished">scratch and dent vs open box vs refurbished</a> for the details.</p>
+
+<h2>How to shop these stores</h2>
+<ul>
+<li><strong>Call first.</strong> Outlet stock changes every day. Tell the store the appliance, the size and your budget. Ask if it is in stock today.</li>
+<li><strong>Ask four questions:</strong> Is there a manufacturer warranty or a store warranty? What does delivery cost to my zip code? Do you take the old appliance away? Can I return it if it does not work?</li>
+<li><strong>Compare the full price.</strong> Ask for the price with sales tax and delivery. A store in Lincoln can be the better deal even with the drive, or it can be worse. Only the full price tells you.</li>
+<li><strong>Measure at home.</strong> Bring the width, height and depth of the space, and the width of your doors and stairs.</li>
+<li><strong>Look at the damage yourself.</strong> A dent on a side that sits against a cabinet does not matter. A dent on the door or a bent hinge does. Our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">inspection checklist</a> shows what to check.</li>
+</ul>
+
+<h2>Short answers</h2>
+<p><strong>Is there an appliance outlet in Omaha?</strong> Yes. Our directory lists 3 in Omaha: Scratch and Dent Appliances of Nebraska, A-1 Appliance and Arps Appliance Sales &amp; Service.</p>
+<p><strong>Is there a store in Council Bluffs?</strong> We do not list one in Council Bluffs yet. The closest Iowa stores in our directory are in <a href="/stores/iowa">Des Moines</a>, about two hours east.</p>
+<p><strong>What about Sears Outlet or American Freight in Omaha?</strong> Both chains closed. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a>.</p>
+
+<h2>More stores nearby</h2>
+<p>See all stores on our <a href="/stores/nebraska">Nebraska page</a> and the <a href="/stores/nebraska/omaha">Omaha city page</a>. Nearby states: <a href="/stores/iowa">Iowa</a>, <a href="/stores/kansas">Kansas</a> and <a href="/stores/missouri">Missouri</a>. Our <a href="/blog/scratch-and-dent-appliances-kansas-city">Kansas City guide</a> lists 6 stores about three hours south. If no store has what you need, use the request form on a state page and tell us the appliance and your zip code.</p>`,
 };
