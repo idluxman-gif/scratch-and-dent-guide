@@ -3,7 +3,7 @@ import { getKvClient } from '@/lib/kv';
 import { esc, flagOn, sendEmail, addStop } from '@/lib/mail';
 import {
   DAILY_MAX, nyDate, nyWeekday, claimSender, nextCandidates, sendClaimEmail,
-  checkHealth, shouldPause, pause, recordSend,
+  checkHealth, shouldPause, shouldPauseFollowup, pause, recordSend,
   followupCandidates, sendFollowup, recordFollowup, checkAddress, markBad,
 } from '@/lib/claimMail';
 import { inboundToday } from '@/lib/inboundMail';
@@ -23,8 +23,25 @@ export const maxDuration = 120;
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/** Where shop replies go: only the kind of address, never the address itself. */
+function replyToKind() {
+  const r = String(process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || '').toLowerCase();
+  const m = r.match(/@([^\s>]+)/);
+  if (!m) return 'not set';
+  return m[1] === 'scratchanddentguide.com' ? `${r.match(/([^\s<]+)@/)?.[1]}@scratchanddentguide.com (inbound webhook sees STOP)` : 'outside mailbox (inbound webhook does NOT see STOP)';
+}
+
+/** Which phase the next run would send, and whether its stop rule would pause it. */
+async function nextPhase(stats, fstats) {
+  const first = (await nextCandidates(1)).length > 0;
+  const fu = flagOn('CLAIM_FOLLOWUP');
+  const phase = first ? (fu ? 'first + followup' : 'first') : (fu ? 'followup' : 'none');
+  const why = (first && shouldPause(stats)) || (fu && shouldPauseFollowup(fstats, stats)) || ((stats.complained || 0) > 0 ? `complaint (${stats.complained})` : null);
+  return { phase, nextRunWouldPause: why || null };
+}
+
 async function summary(kv) {
-  const [paused, stats] = await Promise.all([kv.get('claimmail:paused'), kv.get('claimmail:stats')]);
+  const [paused, stats, fstats] = await Promise.all([kv.get('claimmail:paused'), kv.get('claimmail:stats'), kv.get('claimmail:fstats')]);
   return {
     on: flagOn('CLAIM_EMAIL'),
     start: process.env.CLAIM_EMAIL_START || null,
@@ -33,6 +50,8 @@ async function summary(kv) {
     followup: flagOn('CLAIM_FOLLOWUP'),
     paused: paused || null,
     stats: stats || { sent: 0, bounced: 0, complained: 0 },
+    fstats: fstats || { sent: 0, bounced: 0, complained: 0 },
+    replyTo: replyToKind(),
   };
 }
 
@@ -55,13 +74,16 @@ export async function GET(request) {
   if (await kv.get(`claimmail:run:${today}`)) return skip('already ran today');
   await kv.set(`claimmail:run:${today}`, { startedAt: new Date().toISOString(), count: 0 });
 
-  // 1. Stop rule first: look at earlier sends.
-  let stats = await checkHealth();
-  let why = shouldPause(stats);
+  // 1. Stop rules first: look at earlier sends. Each phase has its own count (claimmail:stats / claimmail:fstats).
+  let { stats, fstats } = await checkHealth();
+  const batch = await nextCandidates(DAILY_MAX * 3);
+  const complaints = (stats.complained || 0) + (fstats.complained || 0);
+  let why = complaints > 0 ? `complaint (${complaints})` : null;
+  if (!why && batch.length) why = shouldPause(stats); // first-email rule, only when new first emails would go out
+  if (!why && flagOn('CLAIM_FOLLOWUP')) why = shouldPauseFollowup(fstats, stats);
   if (why) { await pause(why); return skip('paused: ' + why); }
 
   // 2. Send today's batch.
-  const batch = await nextCandidates(DAILY_MAX * 3);
   let sent = 0;
   let skipped = 0;
   const errors = [];
@@ -100,6 +122,7 @@ export async function GET(request) {
 
   // 3. Short report to Ido.
   stats = (await kv.get('claimmail:stats')) || stats;
+  fstats = (await kv.get('claimmail:fstats')) || fstats;
   const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
   if (to) {
     await sendEmail({
@@ -107,7 +130,8 @@ export async function GET(request) {
       to,
       subject: `Claim emails ${today}: ${sent} sent${followups ? ` + ${followups} follow-ups` : ''}`,
       html: `<p>Sent today: <strong>${sent}</strong> (${esc(Object.entries(states).map(([s, n]) => `${s} ${n}`).join(', ') || 'none')}).</p>
-        <p>All time: sent ${stats.sent}, bounced ${stats.bounced}, complaints ${stats.complained}.</p>
+        <p>First emails, all time: sent ${stats.sent}, bounced ${stats.bounced}, complaints ${stats.complained}.</p>
+        <p>Follow-ups, all time: sent ${fstats.sent}, bounced ${fstats.bounced}, complaints ${fstats.complained}.</p>
         ${batch.length === 0 ? '<p>No stores left to email.</p>' : ''}
         ${errors.length ? `<p>Errors: ${esc(errors.join('; '))}</p>` : ''}`,
     });
@@ -129,7 +153,8 @@ export async function POST(request) {
     const states = {};
     next.forEach(p => { states[p.store.s] = (states[p.store.s] || 0) + 1; });
     const st = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
-    return NextResponse.json({ ...(await summary(kv)), bounceRule: process.env.CLAIM_BOUNCE_RULE || 'as built', nextRunWouldPause: shouldPause(st), inboundToday: await inboundToday().catch(() => null), ownerBox: await getOwnerTotals().catch(() => null), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
+    const fst = (await kv.get('claimmail:fstats')) || { sent: 0, bounced: 0, complained: 0 };
+    return NextResponse.json({ ...(await summary(kv)), bounceRule: process.env.CLAIM_BOUNCE_RULE || 'as built', ...(await nextPhase(st, fst)), firstRuleAlone: shouldPause(st), followupCandidates: (await followupCandidates(10000)).length, inboundToday: await inboundToday().catch(() => null), ownerBox: await getOwnerTotals().catch(() => null), nextBatch: next.length, nextStates: states, left: (await nextCandidates(10000)).length });
   }
   if (action === 'test') {
     const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
@@ -165,8 +190,8 @@ export async function POST(request) {
   if (action === 'pause') { await kv.set('claimmail:paused', { at: new Date().toISOString(), reason: 'manual' }); return NextResponse.json({ paused: true }); }
   if (action === 'resume') { await kv.del('claimmail:paused'); return NextResponse.json({ paused: false }); }
   if (action === 'check') {
-    const stats = await checkHealth();
-    return NextResponse.json({ stats, pauseReason: shouldPause(stats) });
+    const { stats, fstats } = await checkHealth();
+    return NextResponse.json({ stats, fstats, ...(await nextPhase(stats, fstats)) });
   }
   return NextResponse.json({ error: 'unknown action' }, { status: 400 });
 }

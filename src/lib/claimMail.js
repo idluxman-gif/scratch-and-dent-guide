@@ -19,7 +19,8 @@ import dns from 'dns';
  *
  * KV keys:
  *   claimmail:paused            {at, reason}  -> job does nothing until "resume"
- *   claimmail:stats             {sent, bounced, complained}
+ *   claimmail:stats             {sent, bounced, complained}  FIRST emails only (133/9/0 on 2026-12-15)
+ *   claimmail:fstats            {sent, bounced, complained}  FOLLOW-UPS only (from 2026-12-15)
  *   claimmail:pending           [{id, email, store, at}]  sends still being checked for bounces
  *   claimmail:sent:{email}      {id, store, at}  each address once
  *   claimmail:store:{storeId}   {email, at}      store was emailed (to count claims later)
@@ -160,6 +161,7 @@ export async function checkHealth({ maxChecks = 90 } = {}) {
   const kv = getKvClient();
   const key = process.env.RESEND_API_KEY;
   const stats = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
+  const fstats = (await kv.get('claimmail:fstats')) || { sent: 0, bounced: 0, complained: 0 };
   const pending = (await kv.get('claimmail:pending')) || [];
   const keep = [];
   let checks = 0;
@@ -172,17 +174,31 @@ export async function checkHealth({ maxChecks = 90 } = {}) {
       if (res.status === 429) { keep.push(p); checks = maxChecks; continue; }
       ev = (await res.json().catch(() => ({})))?.last_event || '';
     } catch { keep.push(p); continue; }
-    if (ev === 'bounced') { stats.bounced += 1; await addStop(p.email, 'bounce'); continue; }
-    if (ev === 'complained') { stats.complained += 1; await addStop(p.email, 'complaint'); continue; }
+    const st = p.kind === 'followup' ? fstats : stats; // each phase has its own count
+    if (ev === 'bounced') { st.bounced += 1; await addStop(p.email, 'bounce'); continue; }
+    if (ev === 'complained') { st.complained += 1; await addStop(p.email, 'complaint'); continue; }
     if (Date.now() - Date.parse(p.at) < FINAL_AGE_MS) keep.push(p);
     await sleep(600); // Resend rate limit is shared with other projects
   }
   await kv.set('claimmail:pending', keep);
   await kv.set('claimmail:stats', stats);
-  return stats;
+  await kv.set('claimmail:fstats', fstats);
+  return { stats, fstats };
 }
 
-/** The stop rule from G15. CLAIM_BOUNCE_RULE=literal = option B (OFF until Ido says yes). */
+/**
+ * Stop rule for the follow-up phase (2026-12-15, strict). Follow-ups go only to addresses that took the first email,
+ * so they have their own count. Pause on any complaint (first or follow-up), on 3 follow-up bounces before 50 sent,
+ * or on more than 5 in 100 after that.
+ */
+export function shouldPauseFollowup(fstats, stats = { complained: 0 }) {
+  const complaints = (fstats.complained || 0) + (stats.complained || 0);
+  if (complaints > 0) return `complaint (${complaints})`;
+  if (fstats.sent < 50) return fstats.bounced >= 3 ? `follow-up bounces ${fstats.bounced} of ${fstats.sent} (3 or more before 50 sent)` : null;
+  return fstats.bounced * 100 > 5 * fstats.sent ? `follow-up bounces ${fstats.bounced} of ${fstats.sent} (over 5 in 100)` : null;
+}
+
+/** The stop rule from G15 (FIRST emails). CLAIM_BOUNCE_RULE=literal = option B (OFF until Ido says yes). */
 export function shouldPause(stats) {
   if (stats.complained > 0) return `complaint (${stats.complained})`;
   if (String(process.env.CLAIM_BOUNCE_RULE || '').toLowerCase() === 'literal') {
@@ -402,9 +418,9 @@ export async function recordFollowup(p, id) {
   const at = new Date().toISOString();
   await kv.set(`claimmail:followup:${p.store.i}`, { id, email: p.email, at });
   const pending = (await kv.get('claimmail:pending')) || [];
-  pending.push({ id, email: p.email, store: p.store.i, at });
+  pending.push({ id, email: p.email, store: p.store.i, at, kind: 'followup' });
   await kv.set('claimmail:pending', pending);
-  const stats = (await kv.get('claimmail:stats')) || { sent: 0, bounced: 0, complained: 0 };
-  stats.sent += 1;
-  await kv.set('claimmail:stats', stats);
+  const fstats = (await kv.get('claimmail:fstats')) || { sent: 0, bounced: 0, complained: 0 };
+  fstats.sent += 1;
+  await kv.set('claimmail:fstats', fstats);
 }
