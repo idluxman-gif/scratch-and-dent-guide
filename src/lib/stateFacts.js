@@ -43,9 +43,9 @@ export function getStateQuestions(f, { forwardOn = false } = {}) {
   if (f.best) {
     q.push({
       q: `What is the highest-rated scratch and dent store in ${f.stateName}?`,
-      a: `${f.best.n} in ${f.best.c} has ${f.best.r} stars from ${f.best.v.toLocaleString('en-US')} Google reviews.`
+      a: `${f.best.n} in ${f.best.c} has ${f.best.r} stars from ${f.best.v.toLocaleString('en-US')} Google reviews (March 2026).`
         + (f.mostReviewed && f.mostReviewed.i !== f.best.i
-          ? ` The store with the most reviews is ${f.mostReviewed.n} in ${f.mostReviewed.c} (${f.mostReviewed.v.toLocaleString('en-US')} reviews).`
+          ? ` The store with the most reviews is ${f.mostReviewed.n} in ${f.mostReviewed.c} (${f.mostReviewed.v.toLocaleString('en-US')} Google reviews).`
           : ''),
     });
   }

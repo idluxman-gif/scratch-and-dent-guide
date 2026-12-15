@@ -26,7 +26,7 @@ const ApplianceIcon=()=>(
 );
 
 const Star=({f})=><svg width={13} height={13} viewBox="0 0 24 24" fill={f?"#F59E0B":"none"} stroke="#F59E0B" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
-const Stars=({r,n})=><div style={{display:"flex",alignItems:"center",gap:2}}>{[1,2,3,4,5].map(i=><Star key={i} f={i<=Math.round(r)}/>)}<span style={{fontSize:11,color:"#94A3B8",marginLeft:3}}>{r>0?r:"New"}{n>0?` (${n})`:""}</span></div>;
+const Stars=({r,n})=><div style={{display:"flex",alignItems:"center",gap:2}}>{[1,2,3,4,5].map(i=><Star key={i} f={i<=Math.round(r)}/>)}<span style={{fontSize:11,color:"#94A3B8",marginLeft:3}}>{r>0?r:"New"}{n>0?` (${n}) · Google, Mar 2026`:""}</span></div>;
 const PT=({p})=>{const m={"$":["Budget","#10B981"],"$$":["Mid-Range","#3B82F6"],"$$$":["Premium","#8B5CF6"]};const[l,c]=m[p]||m["$$"];return <span style={{padding:"2px 8px",borderRadius:5,fontSize:10,fontWeight:600,color:c,background:c+"15"}}>{p} {l}</span>;};
 
 const Card=({s,onClick})=>{

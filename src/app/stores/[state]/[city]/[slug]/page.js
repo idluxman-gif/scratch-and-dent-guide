@@ -35,11 +35,11 @@ export function generateMetadata({ params }) {
   const stateName = stateNames[store.s];
   return {
     title: `${store.n} - ${listing.categoryLabel} in ${store.c}, ${stateName}`,
-    description: `${listing.metaSavings} at ${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` Rated ${store.r}/5 from ${store.v.toLocaleString()} reviews.` : ` Address, phone and website.`}`,
+    description: `${listing.metaSavings} at ${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` Google rating ${store.r}/5 from ${store.v.toLocaleString()} reviews (March 2026).` : ` Address, phone and website.`}`,
     alternates: { canonical: `/${siteConfig.listingsRoute}/${params.state}/${params.city}/${params.slug}` },
     openGraph: {
       title: `${store.n} - ${listing.categoryLabel}`,
-      description: `${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` ${store.r}★ rating.` : ''}`,
+      description: `${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` ${store.r}★ Google rating.` : ''}`,
     },
   };
 }
@@ -73,13 +73,7 @@ export default async function StorePage({ params }) {
     },
     "telephone": store.p,
     "url": store.w || `${domain}${getStorePath(store)}`,
-    ...(store.v > 0 ? {
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": store.r,
-        "reviewCount": store.v,
-      },
-    } : {}),
+    // No aggregateRating: the rating is Google's (copied March 2026), not reviews collected on this site.
     "priceRange": store.pr,
     "image": "",
     "description": `${listing.categoryLabel} ${listing.singular} in ${store.c}, ${stateName}. ${listing.metaSavings}`,
@@ -147,7 +141,7 @@ export default async function StorePage({ params }) {
                     {store.v > 0 && (<>
                     <span style={{ color: '#f59e0b', fontSize: 16 }}>{'★'.repeat(Math.round(store.r))}</span>
                     <span style={{ fontWeight: 600 }}>{store.r}</span>
-                    <span style={{ opacity: 0.7 }}>({store.v.toLocaleString()} reviews)</span>
+                    <span style={{ opacity: 0.7 }}>({store.v.toLocaleString()} Google reviews, March 2026)</span>
                     </>)}
                     <span style={{ background: store.pr === '$' ? '#16a34a' : '#10B981', padding: '2px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600, marginLeft: 8 }}>
                       {store.pr === '$' ? '$ Budget' : '$$ Mid-Range'}
@@ -189,7 +183,7 @@ export default async function StorePage({ params }) {
                   <div style={{ fontSize: 14, color: '#0F172A' }}>{store.p || 'Not available'}</div>
                 </div>
                 <div style={{ background: '#f8f9fa', padding: 16, borderRadius: 8 }}>
-                  <div style={{ fontSize: 12, color: '#666', fontWeight: 600, textTransform: 'uppercase', marginBottom: 4 }}>Rating</div>
+                  <div style={{ fontSize: 12, color: '#666', fontWeight: 600, textTransform: 'uppercase', marginBottom: 4 }}>Google rating (March 2026)</div>
                   <div style={{ fontSize: 14, color: '#0F172A' }}>{store.v > 0 ? `${store.r}/5 (${store.v.toLocaleString()} reviews)` : 'No rating yet'}</div>
                 </div>
                 <div style={{ background: '#f8f9fa', padding: 16, borderRadius: 8 }}>
@@ -222,7 +216,7 @@ export default async function StorePage({ params }) {
                   {store.n} is a {listing.categoryLabel.toLowerCase()} {listing.singular} located in {store.c}, {stateName}.
                   {listing.metaSavings}{' '}
                   {store.v > 0
-                    ? <>With a {store.r}-star rating from {store.v.toLocaleString()} reviews,
+                    ? <>With a {store.r}-star Google rating from {store.v.toLocaleString()} reviews (March 2026),
                   this {listing.singular} is {store.r >= 4.5 ? 'one of the highest-rated' : 'a well-reviewed'}
                   {store.pr === '$' ? ' budget' : ''} {listing.singular} in the {store.c} area.</>
                     : <>Call the store to ask what is in stock today, and ask about the warranty and delivery.</>}

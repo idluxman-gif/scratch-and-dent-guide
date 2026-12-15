@@ -146,7 +146,7 @@ export default async function StatePage({ params }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, marginBottom: 6 }}>
                       {store.v > 0 ? (<>
                       <span style={{ color: '#F59E0B' }}>{'★'.repeat(Math.round(store.r))}</span>
-                      <span style={{ color: '#64748B' }}>{store.r} ({store.v.toLocaleString()})</span>
+                      <span style={{ color: '#64748B' }}>{store.r} ({store.v.toLocaleString()}) · Google, Mar 2026</span>
                       </>) : <span style={{ color: '#64748B' }}>No rating yet</span>}
                     </div>
                     {store.p && <p style={{ fontSize: 13, color: '#64748B', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}><Phone size={12} color="#64748B"/>{store.p}</p>}
@@ -180,7 +180,7 @@ export default async function StatePage({ params }) {
               <p style={{ fontSize: 15, color: '#374151', margin: 0, lineHeight: 1.6 }}>
                 <strong>Highest rated:</strong>{' '}
                 <Link href={getStorePath(facts.best)} style={{ color: '#047857', textDecoration: 'none', fontWeight: 600 }}>{facts.best.n}</Link>
-                {' '}in {facts.best.c}, {facts.best.r} stars from {facts.best.v.toLocaleString('en-US')} reviews.
+                {' '}in {facts.best.c}, {facts.best.r} stars from {facts.best.v.toLocaleString('en-US')} Google reviews (March 2026).
               </p>
             )}
           </div>
