@@ -4,6 +4,7 @@ import { getPremiumIds } from '@/lib/premium';
 import { esc, sendEmail, addStop, unsubscribeUrl, unsubscribeHeaders, SITE_DOMAIN } from '@/lib/mail';
 import { storeUrl } from '@/lib/storeLookup';
 import { siteHost } from '@/lib/claimFlow';
+import { getStats, previousMonthKey } from '@/lib/stats';
 import dns from 'dns';
 
 /**
@@ -268,52 +269,92 @@ export async function recordSend(p, id) {
 
 export const FOLLOWUP_DAYS = 7;
 
-export function followupEmail(store, toEmail, { test = false } = {}) {
+/** Shown in the follow-up only when the store page had this many opens last month (own counter, robots not counted). */
+export const FOLLOWUP_MIN_VIEWS = 5;
+
+function monthLabel(key) {
+  const d = new Date(Date.UTC(Number(key.slice(0, 4)), Number(key.slice(4)) - 1, 1));
+  return d.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+}
+
+/**
+ * Follow-up v2 (2026-12-15). One clear action: claim. Only true statements:
+ * the four free things are what the claim flow gives today (claim page + welcome email);
+ * the premium line is what the code does (first in the city list and on the state page).
+ * views = { n, month } from our own counter, or null. No other numbers.
+ */
+export function followupEmail(store, toEmail, { test = false, views = null } = {}) {
   const address = process.env.MAIL_POSTAL_ADDRESS || (test ? '[POSTAL ADDRESS: set MAIL_POSTAL_ADDRESS]' : '');
   if (!address) return null;
-  const listing = storeUrl(store);
-  const claim = claimUrl(store);
+  const state = stateNames[store.s] || store.s;
+  const listing = `${storeUrl(store)}?ref=claim-followup`;
+  const claim = `${claimUrl(store)}&ref=claim-followup`;
+  const upgrade = `${SITE_DOMAIN}/upgrade?shopId=${store.i}`;
   const stop = unsubscribeUrl(toEmail);
-  const subject = `${store.n}: your free listing on Scratch & Dent Guide`;
+  const showViews = views && views.n >= FOLLOWUP_MIN_VIEWS;
+  const viewsLine = showViews ? `Your listing was opened ${views.n} times in ${monthLabel(views.month)}.` : '';
+  const subject = `Claim ${store.n} for free (1 minute)`;
+  const gets = [
+    'Customer requests for your store, sent to your email',
+    '"Owner verified" on your listing',
+    'A free badge for your website',
+    'Fixes to your phone, website or address when you ask',
+  ];
   const text = [
     'Hi,',
     '',
-    `Last week we wrote to you about the free listing for ${store.n} in ${store.c} on Scratch & Dent Guide. This is our only follow-up.`,
+    `${store.n} has a free listing on Scratch & Dent Guide, where shoppers in ${state} look for scratch and dent stores. ${viewsLine}`.trim(),
     '',
-    'Claiming takes one minute and costs nothing. Then customer requests come straight to you, and your page shows "Owner verified".',
+    'Claim your listing. It is free and takes about one minute. You get:',
+    ...gets.map(g => `- ${g}`),
     '',
     `Claim it free: ${claim}`,
-    `Your listing: ${listing}`,
+    `See your listing: ${listing}`,
     '',
-    'If you do not want this, do nothing. We will not email you about it again.',
+    'No card. No contract. This is our last email about it. If you do not want it, do nothing.',
     '',
     'Thank you,',
     'Scratch & Dent Guide',
     '',
+    `P.S. Want more? Premium shows your store first in the ${store.c} list and on the ${state} page, for $29 a month: ${upgrade}`,
+    '',
     '--',
     'Scratch & Dent Guide',
     address,
-    `To get no more email from us, unsubscribe here: ${stop}`,
+    `Reply STOP to get no more email, or unsubscribe here: ${stop}`,
   ].join('\n');
   const html = `<div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;color:#0F172A;font-size:15px;line-height:1.6">
     <p>Hi,</p>
-    <p>Last week we wrote to you about the free listing for ${esc(store.n)} in ${esc(store.c)} on Scratch &amp; Dent Guide. This is our only follow-up.</p>
-    <p>Claiming takes one minute and costs nothing. Then customer requests come straight to you, and your page shows &ldquo;Owner verified&rdquo;.</p>
-    <p>Claim it free: <a href="${claim}">${esc(claim.replace('https://', ''))}</a><br>
-    Your listing: <a href="${listing}?ref=claim-followup">${esc(listing.replace('https://', ''))}</a></p>
-    <p>If you do not want this, do nothing. We will not email you about it again.</p>
+    <p><strong>${esc(store.n)}</strong> has a free listing on Scratch &amp; Dent Guide, where shoppers in ${esc(state)} look for scratch and dent stores.${showViews ? ` <strong>${esc(viewsLine)}</strong>` : ''}</p>
+    <p>Claim your listing. It is free and takes about one minute. You get:</p>
+    <ul style="padding-left:20px;margin:0 0 16px">${gets.map(g => `<li>${esc(g)}</li>`).join('')}</ul>
+    <p style="margin:0 0 16px"><a href="${claim}" style="display:inline-block;background:#065F46;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px">Claim ${esc(store.n)} free</a></p>
+    <p style="margin:0 0 16px"><a href="${listing}" style="color:#047857">See your listing</a></p>
+    <p>No card. No contract. This is our last email about it. If you do not want it, do nothing.</p>
     <p>Thank you,<br>Scratch &amp; Dent Guide</p>
+    <p style="font-size:13px;color:#64748b">P.S. Want more? Premium shows your store first in the ${esc(store.c)} list and on the ${esc(state)} page, for $29 a month. <a href="${upgrade}" style="color:#64748b">Details</a>.</p>
     <hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px">
     <p style="font-size:12px;color:#6b7280;line-height:1.5;margin:0">Scratch &amp; Dent Guide<br>${esc(address)}<br>
-    To get no more email from us, <a href="${stop}" style="color:#6b7280">click here to unsubscribe</a>.</p>
+    Reply STOP to get no more email, or <a href="${stop}" style="color:#6b7280">unsubscribe here</a>.</p>
   </div>`;
   return { subject, text, html };
+}
+
+/** Opens of the store page last month, from our own counter. null when the counter cannot be read. */
+export async function lastMonthViews(store) {
+  try {
+    const month = previousMonthKey();
+    const s = await getStats([store.i], [month]);
+    return { n: s?.[store.i]?.[month]?.view || 0, month };
+  } catch {
+    return null;
+  }
 }
 
 export async function sendFollowup(store, toEmail, { test = false, testTo = '' } = {}) {
   const from = claimSender();
   if (!from) return { ok: false, error: 'CLAIM_FROM not set (or uses leads@)' };
-  const mail = followupEmail(store, toEmail, { test });
+  const mail = followupEmail(store, toEmail, { test, views: await lastMonthViews(store) });
   if (!mail) return { ok: false, error: 'no MAIL_POSTAL_ADDRESS' };
   return sendEmail({
     from,

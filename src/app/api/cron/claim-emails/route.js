@@ -140,7 +140,8 @@ export async function POST(request) {
   }
   if (action === 'testfollowup') {
     const to = process.env.LEAD_NOTIFICATION_EMAIL_SAD;
-    const [p] = await nextCandidates(1);
+    // All first emails are sent, so take a real follow-up candidate (the test still goes to Ido only).
+    const [p] = (await followupCandidates(1)).concat(await nextCandidates(1));
     if (!p || !to) return NextResponse.json({ error: 'no candidate or no notify email' }, { status: 400 });
     const r = await sendFollowup(p.store, p.email, { test: true, testTo: to });
     return NextResponse.json({ test: r.ok ? 'sent to Ido only' : 'FAILED ' + r.error, store: p.store.i });
