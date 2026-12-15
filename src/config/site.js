@@ -19,17 +19,17 @@ export const siteConfig = {
   // ── SEO ────────────────────────────────────────────────────────────────────
   seo: {
     // Growth plan G18 (2026-11-29): aim the homepage at "scratch and dent appliances near me".
-    title: "Scratch and Dent Appliances Near You: 728 Stores in 51 States",
+    title: "Scratch and Dent Appliances Near You: 766 Stores in 51 States",
     description:
-      "Find scratch and dent appliances near you. 728 stores in 51 states, by state and city, with phone numbers and maps. Save 30-70% on refrigerators, washers, dryers and ranges.",
+      "Find scratch and dent appliances near you: 766 stores in 51 states, with phone numbers and maps. Plus what to check and how warranties work before you buy.",
     keywords:
       "scratch and dent appliances, discount appliances, appliance outlet, scratch dent refrigerator, cheap appliances near me, appliance warehouse, dented appliances",
     // Google Search Console verification token
     googleVerification: "MMCWOmMd6heImivTRL_XmCORuQTI8hTX-0vxIagrgJE",
     // OG/Twitter card defaults
-    ogTitle: "Scratch & Dent Appliance Stores | Save 30-70%",
+    ogTitle: "Scratch & Dent Appliance Stores Near You",
     ogDescription:
-      "The largest directory of scratch & dent appliance stores in the US. Find deals near you.",
+      "766 scratch and dent appliance stores in 51 states, by state and city.",
   },
 
   // ── Analytics / Ads ────────────────────────────────────────────────────────
@@ -76,7 +76,7 @@ export const siteConfig = {
   // ── Footer ─────────────────────────────────────────────────────────────────
   footer: {
     description:
-      "The largest directory of scratch & dent appliance stores in the US.",
+      "A directory of scratch & dent appliance stores in the US.",
     copyright: "ScratchAndDentGuide.com",
   },
 };
