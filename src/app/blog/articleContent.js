@@ -151,7 +151,7 @@ export const articleContent = {
 <p>Scratch and dent appliance stores operate on a completely different model. They sell brand-new appliances with minor cosmetic imperfections at <strong>30% to 70% off retail &mdash; every day of the year</strong>. No waiting for Presidents&rsquo; Day. No fighting Black Friday crowds. No checking your calendar.</p>
 <p>To put that in perspective: the best big-box holiday sale might save you 20% to 35%. A scratch and dent store offers that as a floor, with savings regularly hitting 50% to 70% on the exact same brands and models.</p>
 <p>The appliances are new, most carry the full manufacturer&rsquo;s warranty, and the only trade-off is a cosmetic blemish that&rsquo;s often invisible once the unit is installed in your kitchen or laundry room. If you haven&rsquo;t explored this option, our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide to scratch and dent appliances</a> breaks down everything you need to know.</p>
-<p>You can browse verified stores near you in our <a href="/">directory of 728+ scratch and dent stores across 51 states</a>.</p>
+<p>You can browse stores near you in our <a href="/">directory of 728+ scratch and dent stores across 51 states</a>.</p>
 
 <h2>Other Year-Round Strategies</h2>
 <p>Beyond scratch and dent, a few other strategies work regardless of the calendar.</p>
@@ -161,13 +161,13 @@ export const articleContent = {
 
 <h2>The Bottom Line</h2>
 <p>Strategic timing can save you 20% to 35% at traditional retailers. But if you want the deepest savings without watching the calendar, scratch and dent stores are the answer &mdash; 30% to 70% off, any day of the year.</p>
-<p>Find a verified store near you at <a href="/">ScratchAndDentGuide.com</a>.</p>`,
+<p>Find a store near you at <a href="/">ScratchAndDentGuide.com</a>.</p>`,
   "scratch-and-dent-appliances-near-me": `<p>You&rsquo;ve heard that scratch and dent appliances can save you 30% to 70% on brand-new refrigerators, washers, dryers, and more. Now you just need to find a store. The good news is there are more scratch and dent dealers across the country than most people realize &mdash; the challenge is finding the reputable ones and knowing what to look for before you drive across town.</p>
 <p>Here&rsquo;s how to find the best scratch and dent deals in your area, evaluate stores before you visit, and avoid the places that aren&rsquo;t worth your time.</p>
 
 <h2>How to Find Scratch and Dent Stores Near You</h2>
 <p>There are a few good ways to track down local dealers, and using more than one will give you the most complete picture of what&rsquo;s available.</p>
-<p><strong>Use our directory.</strong> We&rsquo;ve built a verified database of 728+ scratch and dent appliance stores across 51 states. Every listing includes the store&rsquo;s address, phone number, and the types of appliances they carry. You can search by state and city to find exactly what&rsquo;s near you. It&rsquo;s the fastest way to get a list of real, verified dealers without sifting through irrelevant results.</p>
+<p><strong>Use our directory.</strong> We&rsquo;ve built a database of 728+ scratch and dent appliance stores across 51 states. Every listing includes the store&rsquo;s address, phone number, and the types of appliances they carry. You can search by state and city to find exactly what&rsquo;s near you. It&rsquo;s the fastest way to get a list of real dealers without sifting through irrelevant results.</p>
 <p>Browse stores in your state: <a href="/stores/texas">Texas</a> &middot; <a href="/stores/california">California</a> &middot; <a href="/stores/florida">Florida</a> &middot; <a href="/stores/georgia">Georgia</a> &middot; <a href="/stores/ohio">Ohio</a> &middot; <a href="/stores/new-york">New York</a> &middot; <a href="/stores/arizona">Arizona</a> &middot; <a href="/stores/michigan">Michigan</a> &middot; <a href="/stores/massachusetts">Massachusetts</a> &middot; <a href="/stores/new-jersey">New Jersey</a> &mdash; or view all states at <a href="/">ScratchAndDentGuide.com</a>.</p>
 <p><strong>Search Google Maps.</strong> Try queries like &ldquo;scratch and dent appliances,&rdquo; &ldquo;discount appliance store,&rdquo; or &ldquo;appliance outlet&rdquo; followed by your city name. Google Maps is useful because you can immediately see ratings, reviews, photos, and hours. Look for stores with at least a 4.0 rating and a reasonable number of reviews.</p>
 <p><strong>Check Yelp and Facebook.</strong> Many independent appliance dealers are active on Yelp and Facebook, where customers leave detailed reviews that can tell you a lot about the shopping experience &mdash; inventory quality, pricing fairness, staff helpfulness, and delivery reliability. Facebook pages often show photos of current inventory, which gives you a preview before visiting.</p>
@@ -205,7 +205,7 @@ export const articleContent = {
 <p><strong>Bring measurements.</strong> Know the exact dimensions of the space where the appliance will go, including door clearances and hookup locations. Nothing kills a deal faster than buying a unit that doesn&rsquo;t fit. For a full walkthrough of what to check in-store, see our guide on <a href="/blog/how-to-save-on-refrigerators-washers-dryers">how to save 30-70% on appliances</a>.</p>
 
 <h2>Start Your Search</h2>
-<p>The easiest way to find verified scratch and dent stores in your area is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve done the legwork of identifying and verifying 728+ stores across 51 states so you don&rsquo;t have to guess which Google result is worth your time. Search by state, drill down to your city, and start saving.</p>
+<p>The easiest way to find scratch and dent stores in your area is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve done the legwork of identifying 728+ stores across 51 states so you don&rsquo;t have to guess which Google result is worth your time. Search by state, drill down to your city, and start saving.</p>
 
 <h2>Looking for Sears Outlet?</h2>
 <p>Sears Outlet stores are closed. They became American Freight stores in 2020, and American Freight closed all of its stores after its 2024 bankruptcy. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a> and where to shop now.</p>`,
@@ -257,7 +257,7 @@ export const articleContent = {
 
 <h2>Your Quick In-Store Checklist</h2>
 <p>To make this easy to reference while you&rsquo;re shopping, here&rsquo;s the condensed version: check all exterior surfaces and note damage locations, inspect the interior for any non-cosmetic damage, power the unit on and test all controls and functions, verify that all shelves, drawers, bins, and hardware are present, confirm warranty coverage and get terms in writing, look up the model number to verify specs and fair pricing, and ask about the return and exchange policy.</p>
-<p>If the unit passes all seven checks, you&rsquo;ve got yourself a smart buy. Ready to find a store? Browse our <a href="/">directory of 728+ verified scratch and dent stores across 51 states</a> and start saving.</p>`,
+<p>If the unit passes all seven checks, you&rsquo;ve got yourself a smart buy. Ready to find a store? Browse our <a href="/">directory of 728+ scratch and dent stores across 51 states</a> and start saving.</p>`,
   "samsung-scratch-and-dent-deals": `<p>Samsung makes some of the most popular appliances in America &mdash; and some of the most expensive. A Samsung Bespoke French door refrigerator can run $3,000 or more. Their front-load washer-dryer pairs routinely top $2,000. Even a mid-range Samsung dishwasher sits well above budget territory.</p>
 <p>But here&rsquo;s what most shoppers don&rsquo;t realize: scratch and dent stores are filled with these exact Samsung products at 30% to 70% off retail. Same smart features, same stainless finishes, same internal technology &mdash; just a minor cosmetic mark that Samsung couldn&rsquo;t sell at full price. If you&rsquo;ve been eyeing a Samsung upgrade but wincing at the cost, this guide is for you.</p>
 
@@ -278,7 +278,7 @@ export const articleContent = {
 
 <h2>Where to Find Samsung Scratch and Dent Deals</h2>
 <p>There are several channels worth checking, and using more than one gives you the best shot at finding the model you want.</p>
-<p><strong>Scratch and dent appliance stores</strong> are your best bet for the deepest discounts. Independent dealers receive shipments from Samsung&rsquo;s distribution pipeline &mdash; units that were damaged in transit, slightly imperfect from the factory, or returned from retail showrooms. Our <a href="/">directory of 728+ verified stores across 51 states</a> makes it easy to find dealers near you.</p>
+<p><strong>Scratch and dent appliance stores</strong> are your best bet for the deepest discounts. Independent dealers receive shipments from Samsung&rsquo;s distribution pipeline &mdash; units that were damaged in transit, slightly imperfect from the factory, or returned from retail showrooms. Our <a href="/">directory of 728+ stores across 51 states</a> makes it easy to find dealers near you.</p>
 <p>Popular states for Samsung inventory include <a href="/stores/texas">Texas</a>, <a href="/stores/california">California</a>, <a href="/stores/florida">Florida</a>, <a href="/stores/new-york">New York</a>, and <a href="/stores/georgia">Georgia</a> &mdash; though stores in all 44 listed states carry Samsung products regularly.</p>
 <p><strong>Samsung&rsquo;s own outlet channels</strong> occasionally offer discounts on cosmetically imperfect or discontinued models. These tend to be less aggressive than independent S&amp;D pricing (typically 20&ndash;40% off), but they come with guaranteed Samsung warranty coverage and customer support.</p>
 <p><strong>Big-box open-box sections</strong> at retailers like Home Depot, Lowe&rsquo;s, and Best Buy sometimes have Samsung returns at 15&ndash;30% off. The discounts are smaller than dedicated S&amp;D stores, but the units are often in near-perfect cosmetic condition. For a detailed comparison of these different discount categories, check our guide on <a href="/blog/scratch-and-dent-vs-open-box-vs-refurbished">scratch and dent vs. open box vs. refurbished</a>.</p>
@@ -315,7 +315,7 @@ export const articleContent = {
 <p><strong>Ranges and Wall Ovens.</strong> LG ranges appear less frequently in S&amp;D inventory than fridges and laundry pairs, but they&rsquo;re worth watching for. LG&rsquo;s ProBake convection ranges and InstaView wall ovens are premium products where scratch and dent pricing can save you $500 to $1,000 or more.</p>
 
 <h2>Where to Find Discounted LG Appliances</h2>
-<p><strong>Independent scratch and dent stores</strong> consistently offer the best prices on LG products. These dealers source from manufacturer overstock, shipping damage claims, and retail return channels. Discounts of 30% to 70% are standard. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers in your area.</p>
+<p><strong>Independent scratch and dent stores</strong> consistently offer the best prices on LG products. These dealers source from manufacturer overstock, shipping damage claims, and retail return channels. Discounts of 30% to 70% are standard. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find dealers in your area.</p>
 <p>States with especially strong LG inventory include <a href="/stores/california">California</a>, <a href="/stores/texas">Texas</a>, <a href="/stores/florida">Florida</a>, <a href="/stores/new-jersey">New Jersey</a>, and <a href="/stores/ohio">Ohio</a> &mdash; large population centers where LG&rsquo;s retail volume naturally produces more scratch and dent units.</p>
 <p><strong>LG outlet programs</strong> are another option. LG periodically sells cosmetically imperfect and discontinued models through authorized outlet channels. Discounts tend to be more modest (20&ndash;35% off) but come with straightforward warranty coverage. Check LG&rsquo;s website or call local authorized dealers to ask about outlet inventory.</p>
 <p><strong>Big-box open-box sections</strong> at Home Depot, Lowe&rsquo;s, and Best Buy carry LG returns at 15&ndash;30% off. These offer smaller discounts than dedicated S&amp;D stores but often feature units in near-perfect condition. See our <a href="/blog/scratch-and-dent-vs-open-box-vs-refurbished">comparison of scratch and dent, open box, and refurbished</a> for help deciding which channel is right for you.</p>
@@ -360,7 +360,7 @@ export const articleContent = {
 
 <h2>Where to Find Whirlpool Family Deals</h2>
 <p>The good news is that Whirlpool products are everywhere in the scratch and dent market. Here are the best places to look.</p>
-<p><strong>Independent scratch and dent stores</strong> are your primary destination. Because Whirlpool&rsquo;s production volume is so high, virtually every S&amp;D dealer in the country carries their products. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find options near you. States with especially large numbers of dealers include <a href="/stores/texas">Texas</a>, <a href="/stores/california">California</a>, <a href="/stores/florida">Florida</a>, <a href="/stores/ohio">Ohio</a>, <a href="/stores/michigan">Michigan</a>, and <a href="/stores/pennsylvania">Pennsylvania</a>.</p>
+<p><strong>Independent scratch and dent stores</strong> are your primary destination. Because Whirlpool&rsquo;s production volume is so high, virtually every S&amp;D dealer in the country carries their products. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find options near you. States with especially large numbers of dealers include <a href="/stores/texas">Texas</a>, <a href="/stores/california">California</a>, <a href="/stores/florida">Florida</a>, <a href="/stores/ohio">Ohio</a>, <a href="/stores/michigan">Michigan</a>, and <a href="/stores/pennsylvania">Pennsylvania</a>.</p>
 <p><strong>Whirlpool outlet stores and programs</strong> sell directly to consumers. Whirlpool operates outlet channels for cosmetically imperfect and discontinued models across all four brands. Discounts are typically 20% to 40% &mdash; less than independent dealers, but with the peace of mind of buying directly from the manufacturer.</p>
 <p><strong>Big-box clearance and open-box sections</strong> at Home Depot, Lowe&rsquo;s, and Best Buy frequently feature Whirlpool family returns. The discounts (15&ndash;30% off) are the smallest of the three channels, but the units are often in excellent cosmetic condition. Our <a href="/blog/scratch-and-dent-vs-open-box-vs-refurbished">guide to scratch and dent vs. open box vs. refurbished</a> helps you weigh these options.</p>
 
@@ -414,9 +414,9 @@ export const articleContent = {
 <p>Georgia doesn&rsquo;t have state-specific appliance warranty laws beyond the standard UCC implied warranty of merchantability, so your coverage depends primarily on the manufacturer&rsquo;s warranty and whatever the retailer offers.</p>
 <p>Most scratch and dent appliances carry the full manufacturer&rsquo;s warranty since they&rsquo;re new and unused. But always confirm this directly with the store, and get the terms in writing. Some stores offer their own 30-, 60-, or 90-day warranty on top of or instead of the factory warranty. Our guide on <a href="/blog/scratch-and-dent-appliances-near-me">finding scratch and dent stores near you</a> covers what to ask and what red flags to watch for.</p>
 
-<h2>Find Verified Stores in the Atlanta Area</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Georgia, including the greater Atlanta metro. You can browse the full list, with addresses, phone numbers, and store details, on our <a href="/stores/georgia">Georgia stores page</a>.</p>
-<p>Whether you&rsquo;re buying a single dishwasher for a Sandy Springs condo or outfitting an entire kitchen for a Marietta flip, the Atlanta market has the inventory and the competition to get you an excellent deal. Start with our <a href="/">directory of 728+ verified stores across 51 states</a> and find stores near you today.</p>`,
+<h2>Find Stores in the Atlanta Area</h2>
+<p>We list scratch and dent appliance stores throughout Georgia, including the greater Atlanta metro. You can browse the full list, with addresses, phone numbers, and store details, on our <a href="/stores/georgia">Georgia stores page</a>.</p>
+<p>Whether you&rsquo;re buying a single dishwasher for a Sandy Springs condo or outfitting an entire kitchen for a Marietta flip, the Atlanta market has the inventory and the competition to get you an excellent deal. Start with our <a href="/">directory of 728+ stores across 51 states</a> and find stores near you today.</p>`,
 
   "best-scratch-and-dent-stores-houston": `<p>Houston&rsquo;s sheer size works in your favor when you&rsquo;re shopping for appliances on a budget. The nation&rsquo;s fourth-largest city has a sprawling metro area with millions of households, relentless new construction, and a high rate of housing turnover &mdash; all of which feed a healthy supply of scratch and dent appliances into the local market.</p>
 <p>If you know where to look and how to shop, you can save 30% to 70% on brand-new refrigerators, washers, dryers, dishwashers, and ranges from top brands. Here&rsquo;s your guide to the Houston scratch and dent scene.</p>
@@ -522,9 +522,9 @@ export const articleContent = {
 <p>Since scratch and dent appliances are new and unused, most qualify for the full manufacturer&rsquo;s warranty &mdash; typically one year of general coverage with extended warranties on certain components like compressors and motors. Always ask the retailer to confirm warranty eligibility for the specific unit you&rsquo;re buying, and get the terms in writing before you pay.</p>
 <p>Reputable Phoenix-area dealers will either pass through the manufacturer warranty or offer their own store warranty (commonly 30 to 90 days). If a store offers no warranty at all, the discount should be steep enough to compensate for that risk. Our guide to <a href="/blog/scratch-and-dent-appliances-near-me">finding S&amp;D stores near you</a> covers what questions to ask and which red flags should make you walk away.</p>
 
-<h2>Find Verified Stores in Phoenix</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Arizona, including the greater Phoenix metro. Browse the full list on our <a href="/stores/arizona">Arizona stores page</a> &mdash; complete with addresses, phone numbers, and store details.</p>
-<p>Phoenix&rsquo;s explosive growth, strong construction pipeline, and competitive dealer market make it one of the best cities in the Southwest for scratch and dent shopping. Start with our <a href="/">directory of 728+ verified stores across 51 states</a> and find the deals in your corner of the Valley.</p>`,
+<h2>Find Stores in Phoenix</h2>
+<p>We list scratch and dent appliance stores throughout Arizona, including the greater Phoenix metro. Browse the full list on our <a href="/stores/arizona">Arizona stores page</a> &mdash; complete with addresses, phone numbers, and store details.</p>
+<p>Phoenix&rsquo;s explosive growth, strong construction pipeline, and competitive dealer market make it one of the best cities in the Southwest for scratch and dent shopping. Start with our <a href="/">directory of 728+ stores across 51 states</a> and find the deals in your corner of the Valley.</p>`,
   "what-are-scratch-and-dent-appliances": `<p>If you&rsquo;ve been shopping for a new refrigerator, washer, dryer, or dishwasher and felt stunned by the prices, you&rsquo;ve probably come across the term &ldquo;scratch and dent appliances.&rdquo; It sounds like damaged goods. It sounds risky. And for a lot of shoppers, that&rsquo;s where the research stops &mdash; which is a shame, because scratch and dent appliances are one of the best deals in the entire retail market.</p>
 <p>Here&rsquo;s what the term actually means, how the damage happens, and why millions of shoppers are saving thousands of dollars on brand-new appliances without sacrificing quality, performance, or warranty coverage.</p>
 
@@ -560,7 +560,7 @@ export const articleContent = {
 
 <h2>Where to Find Scratch and Dent Appliances</h2>
 <p>There are several places to shop, and each offers a slightly different experience.</p>
-<p><strong>Dedicated scratch and dent stores</strong> are independent dealers that specialize in cosmetically imperfect appliances. They offer the deepest discounts (30-70% off), carry multiple brands, and typically have new inventory arriving weekly. These are the go-to destination for serious savings. We&rsquo;ve verified more than 728 scratch and dent stores across all 50 states plus DC &mdash; browse them all in our <a href="/">store directory</a>.</p>
+<p><strong>Dedicated scratch and dent stores</strong> are independent dealers that specialize in cosmetically imperfect appliances. They offer the deepest discounts (30-70% off), carry multiple brands, and typically have new inventory arriving weekly. These are the go-to destination for serious savings. We list more than 728 scratch and dent stores across all 50 states plus DC &mdash; browse them all in our <a href="/">store directory</a>.</p>
 <p><strong>Manufacturer outlet stores</strong> are operated by brands like Samsung, LG, and Whirlpool to sell their own cosmetically imperfect and discontinued models. Discounts are more modest (20-40%) but warranty coverage is straightforward.</p>
 <p><strong>Big-box retailer clearance sections</strong> at Home Depot, Lowe&rsquo;s, and Best Buy sometimes include scratch and dent units alongside open-box returns and floor models. Selection is inconsistent but worth checking.</p>
 <p><strong>Online retailers</strong> occasionally list scratch and dent appliances, though buying sight-unseen means you can&rsquo;t inspect the damage before purchasing. In-person shopping is strongly recommended for scratch and dent.</p>
@@ -569,14 +569,14 @@ export const articleContent = {
 <h2>The Bottom Line</h2>
 <p>Scratch and dent appliances are brand-new, fully functional products from major manufacturers, sold at significant discounts because of minor cosmetic imperfections. The damage is surface-level, the performance is identical to full-price models, and the warranty usually comes with it.</p>
 <p>For budget-conscious shoppers, landlords, renovators, and anyone who&rsquo;d rather spend their money on something other than a flawless appliance exterior, scratch and dent is one of the smartest purchasing strategies available.</p>
-<p>Ready to find stores near you? Browse our <a href="/">directory of 728+ verified stores across all 50 states</a> and start saving.</p>`,
+<p>Ready to find stores near you? Browse our <a href="/">directory of 728+ stores across all 50 states</a> and start saving.</p>`,
   "find-scratch-and-dent-stores-near-me": `<p>You&rsquo;ve decided scratch and dent appliances are worth exploring &mdash; now you need to actually find a store. The problem is that most scratch and dent dealers are independent businesses that don&rsquo;t spend millions on advertising. They&rsquo;re not the first thing that pops up when you search online. They don&rsquo;t have big illuminated signs on every highway.</p>
 <p>But they are out there, and finding the right one is straightforward if you follow the right steps. This guide walks you through exactly how to find, evaluate, and contact scratch and dent stores in your area so you spend less time searching and more time saving.</p>
 
 <h2>Step 1: Start With Our Directory</h2>
-<p>The fastest way to find verified scratch and dent stores is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve cataloged 728+ stores across all 50 states plus DC, with each listing including the store&rsquo;s address, phone number, and the types of appliances they carry.</p>
+<p>The fastest way to find scratch and dent stores is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve cataloged 728+ stores across all 50 states plus DC, with each listing including the store&rsquo;s address, phone number, and the types of appliances they carry.</p>
 <p>You can browse by state and drill down to your city. Here are some of the most popular starting points: <a href="/stores/texas">Texas</a>, <a href="/stores/california">California</a>, <a href="/stores/florida">Florida</a>, <a href="/stores/new-york">New York</a>, and <a href="/stores/ohio">Ohio</a> &mdash; but we cover every state in the country.</p>
-<p>The advantage of starting here is that every store has been verified. You&rsquo;re not sorting through irrelevant Google results, closed businesses, or listings that turn out to be something else entirely.</p>
+<p>The advantage of starting here is that the list is only scratch and dent and discount appliance stores. You&rsquo;re not sorting through irrelevant Google results, closed businesses, or listings that turn out to be something else entirely.</p>
 
 <h2>Step 2: Expand Your Search With Google Maps</h2>
 <p>Our directory is comprehensive, but Google Maps can surface additional options &mdash; especially newer stores that opened recently or dealers that operate under names that don&rsquo;t include &ldquo;scratch and dent.&rdquo;</p>
@@ -614,7 +614,7 @@ export const articleContent = {
 <p>For broader tips on evaluating stores, spotting red flags, and getting the best possible deal, our <a href="/blog/scratch-and-dent-appliances-near-me">guide to finding scratch and dent stores near you</a> covers additional strategies.</p>
 
 <h2>Start Your Search</h2>
-<p>The best deal on your next appliance is probably closer than you think &mdash; you just need to know where to look. Start with our <a href="/">directory of 728+ verified stores across all 50 states</a>, expand with Google Maps, and use the evaluation steps above to narrow your list to the stores worth visiting. Five minutes of research can save you hundreds or thousands of dollars.</p>
+<p>The best deal on your next appliance is probably closer than you think &mdash; you just need to know where to look. Start with our <a href="/">directory of 728+ stores across all 50 states</a>, expand with Google Maps, and use the evaluation steps above to narrow your list to the stores worth visiting. Five minutes of research can save you hundreds or thousands of dollars.</p>
 
 <h2>Looking for Sears Outlet?</h2>
 <p>Sears Outlet stores are closed. They became American Freight stores in 2020, and American Freight closed all of its stores after its 2024 bankruptcy. Read <a href="/blog/sears-scratch-and-dent-outlet">what happened to Sears scratch and dent</a> and where to shop now.</p>`,
@@ -646,9 +646,9 @@ export const articleContent = {
 <h2>Texas Warranty Considerations</h2>
 <p>Texas follows standard UCC consumer protection law, so warranty coverage depends on the manufacturer and retailer rather than state-specific appliance regulations. Most scratch and dent appliances are new and qualify for the full manufacturer&rsquo;s warranty &mdash; Samsung, LG, Whirlpool, and GE all honor their standard coverage on cosmetically imperfect units sold through authorized channels. Always confirm warranty eligibility with the retailer before purchasing, and get the terms in writing.</p>
 
-<h2>Find Verified Stores in Dallas</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Texas, including the greater DFW metroplex. Browse the full list on our <a href="/stores/texas">Texas stores page</a> &mdash; complete with addresses, phone numbers, and store details.</p>
-<p>Dallas&rsquo;s massive population, constant construction, and freight infrastructure make it one of the best cities in the South for scratch and dent deals. Start with our <a href="/">directory of 728+ verified stores across 51 states</a> and find the savings waiting in your corner of DFW.</p>`,
+<h2>Find Stores in Dallas</h2>
+<p>We list scratch and dent appliance stores throughout Texas, including the greater DFW metroplex. Browse the full list on our <a href="/stores/texas">Texas stores page</a> &mdash; complete with addresses, phone numbers, and store details.</p>
+<p>Dallas&rsquo;s massive population, constant construction, and freight infrastructure make it one of the best cities in the South for scratch and dent deals. Start with our <a href="/">directory of 728+ stores across 51 states</a> and find the savings waiting in your corner of DFW.</p>`,
 
   "best-scratch-and-dent-stores-chicago": `<p>Chicago is one of the best cities in the Midwest for scratch and dent appliance shopping &mdash; and most residents have never thought to look. The city&rsquo;s role as a national freight crossroads, combined with a massive urban housing market and active renovation scene, creates a steady supply of discounted brand-new appliances flowing through local S&amp;D dealers. Whether you&rsquo;re outfitting a Wicker Park condo, upgrading a Pilsen two-flat, or furnishing a Naperville new build, scratch and dent stores in the Chicago area can save you 30% to 70% compared to full retail.</p>
 
@@ -675,9 +675,9 @@ export const articleContent = {
 <h2>Illinois Warranty Considerations</h2>
 <p>Illinois consumer protection law follows standard UCC provisions. Warranty coverage depends on the manufacturer and retailer. Since scratch and dent appliances are new and unused, most qualify for the full manufacturer&rsquo;s warranty. Always confirm coverage in writing before purchasing and register the product with the manufacturer immediately after delivery.</p>
 
-<h2>Find Verified Stores in Chicago</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Illinois, including the greater Chicago metro. Browse the full directory on our <a href="/stores/illinois">Illinois stores page</a>.</p>
-<p>Chicago&rsquo;s freight infrastructure, dense housing market, and active renovation scene make it one of the top scratch and dent markets in the country. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers near you today.</p>`,
+<h2>Find Stores in Chicago</h2>
+<p>We list scratch and dent appliance stores throughout Illinois, including the greater Chicago metro. Browse the full directory on our <a href="/stores/illinois">Illinois stores page</a>.</p>
+<p>Chicago&rsquo;s freight infrastructure, dense housing market, and active renovation scene make it one of the top scratch and dent markets in the country. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find dealers near you today.</p>`,
 
   "best-scratch-and-dent-stores-miami": `<p>Miami&rsquo;s real estate market never stops, and that constant churn of condos, renovations, and new construction creates one of the most active scratch and dent appliance markets in Florida. Whether you&rsquo;re outfitting a Brickell high-rise unit, renovating a Coral Gables home, or equipping a rental property in Hialeah, S&amp;D dealers in the Miami metro can save you 30% to 70% on brand-new appliances from top brands.</p>
 <p>Here&rsquo;s what to know before you start shopping.</p>
@@ -763,9 +763,9 @@ export const articleContent = {
 <h2>Washington Warranty Considerations</h2>
 <p>Washington State has strong consumer protection laws. Standard scratch and dent appliances are new and typically qualify for the full manufacturer&rsquo;s warranty. Always confirm warranty terms in writing with the retailer before purchasing and register the product with the manufacturer after delivery.</p>
 
-<h2>Find Verified Stores in Seattle</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Washington State, including the greater Seattle-Tacoma metro. Browse the full list on our <a href="/stores/washington">Washington stores page</a>.</p>
-<p>Seattle&rsquo;s premium housing demand, port infrastructure, and renovation-active culture make it one of the Pacific Northwest&rsquo;s best scratch and dent markets. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers near you.</p>`,
+<h2>Find Stores in Seattle</h2>
+<p>We list scratch and dent appliance stores throughout Washington State, including the greater Seattle-Tacoma metro. Browse the full list on our <a href="/stores/washington">Washington stores page</a>.</p>
+<p>Seattle&rsquo;s premium housing demand, port infrastructure, and renovation-active culture make it one of the Pacific Northwest&rsquo;s best scratch and dent markets. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find dealers near you.</p>`,
 
   "best-scratch-and-dent-stores-denver": `<p>Denver&rsquo;s Rocky Mountain growth story has made it one of the most dynamic housing markets in the Mountain West &mdash; and that has quietly created an excellent scratch and dent appliance market. The metro&rsquo;s rapid population growth, high rate of new construction, and strong home renovation culture all generate a steady supply of discounted brand-new appliances. If you&rsquo;re shopping for a refrigerator, washer, dryer, or range in the Denver metro, S&amp;D stores can save you 30% to 70% off retail prices.</p>
 
@@ -792,9 +792,9 @@ export const articleContent = {
 <h2>Colorado Warranty Considerations</h2>
 <p>Colorado follows standard UCC consumer protection provisions for appliance purchases. Warranty coverage comes from the manufacturer and retailer. Since scratch and dent appliances are new and unused, most qualify for the full manufacturer&rsquo;s warranty. Always confirm coverage in writing before buying and register the product with the manufacturer after delivery.</p>
 
-<h2>Find Verified Stores in Denver</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Colorado, including the greater Denver metro. Browse the full list on our <a href="/stores/colorado">Colorado stores page</a>.</p>
-<p>Denver&rsquo;s growth, renovation culture, and active housing market make it one of the Mountain West&rsquo;s best scratch and dent markets. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers near you.</p>`,
+<h2>Find Stores in Denver</h2>
+<p>We list scratch and dent appliance stores throughout Colorado, including the greater Denver metro. Browse the full list on our <a href="/stores/colorado">Colorado stores page</a>.</p>
+<p>Denver&rsquo;s growth, renovation culture, and active housing market make it one of the Mountain West&rsquo;s best scratch and dent markets. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find dealers near you.</p>`,
 
   "best-scratch-and-dent-stores-boston": `<p>Boston might not be the first city that comes to mind for bargain appliance shopping, but the Greater Boston area has a surprisingly competitive scratch and dent market. The region&rsquo;s dense housing stock, high turnover in student-heavy neighborhoods, active renovation culture, and status as a major Northeast freight corridor all contribute to a steady supply of discounted brand-new appliances. If you can save 30% to 70% on a refrigerator, washer, or dryer, the famously expensive Boston cost of living stings a little less.</p>
 
@@ -822,9 +822,9 @@ export const articleContent = {
 <h2>Massachusetts Warranty Considerations</h2>
 <p>Massachusetts has some of the strongest consumer protection laws in the country, including a robust implied warranty of merchantability. That said, your primary coverage for scratch and dent appliances still comes from the manufacturer warranty. Since these units are new and unused, most qualify for full factory coverage. Always confirm in writing and register your product after delivery.</p>
 
-<h2>Find Verified Stores in Boston</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Massachusetts, including the greater Boston metro. Browse the full list on our <a href="/stores/massachusetts">Massachusetts stores page</a>.</p>
-<p>Boston&rsquo;s dense housing market, high renovation activity, and Northeast distribution location make it a stronger S&amp;D market than most residents expect. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers near you.</p>`,
+<h2>Find Stores in Boston</h2>
+<p>We list scratch and dent appliance stores throughout Massachusetts, including the greater Boston metro. Browse the full list on our <a href="/stores/massachusetts">Massachusetts stores page</a>.</p>
+<p>Boston&rsquo;s dense housing market, high renovation activity, and Northeast distribution location make it a stronger S&amp;D market than most residents expect. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find dealers near you.</p>`,
 
   "best-scratch-and-dent-stores-portland": `<p>Portland has a reputation for sustainability and smart consumption &mdash; and buying scratch and dent appliances fits that ethic perfectly. You&rsquo;re getting a brand-new, fully functional appliance that would otherwise sit in a discount pile, at 30% to 70% less than retail. The Portland metro&rsquo;s active renovation culture, strong rental market, and Pacific Northwest distribution infrastructure all make it a worthwhile scratch and dent destination.</p>
 <p>Here&rsquo;s your guide to S&amp;D shopping in Portland.</p>
@@ -854,9 +854,9 @@ export const articleContent = {
 <h2>Oregon Warranty Considerations</h2>
 <p>Oregon has solid consumer protection statutes. Warranty coverage for scratch and dent appliances comes primarily from the manufacturer and retailer. Since these units are new and unused, most qualify for the full manufacturer&rsquo;s warranty. Always confirm coverage in writing and register your product with the manufacturer after delivery.</p>
 
-<h2>Find Verified Stores in Portland</h2>
-<p>We&rsquo;ve verified scratch and dent appliance stores throughout Oregon, including the greater Portland metro. Browse the full list on our <a href="/stores/oregon">Oregon stores page</a>.</p>
-<p>Portland&rsquo;s renovation culture, active rental market, and Pacific Northwest distribution position make it a genuinely strong scratch and dent market. Browse our <a href="/">directory of 728+ verified stores across 51 states</a> to find dealers near you.</p>`,
+<h2>Find Stores in Portland</h2>
+<p>We list scratch and dent appliance stores throughout Oregon, including the greater Portland metro. Browse the full list on our <a href="/stores/oregon">Oregon stores page</a>.</p>
+<p>Portland&rsquo;s renovation culture, active rental market, and Pacific Northwest distribution position make it a genuinely strong scratch and dent market. Browse our <a href="/">directory of 728+ stores across 51 states</a> to find dealers near you.</p>`,
 
   "floor-model-appliances-worth-buying": `<p>You&rsquo;re browsing the appliance section at a big-box store and you notice a tag on one of the display models: &ldquo;Floor Model &mdash; 25% Off.&rdquo; The refrigerator looks fine. The price is noticeably lower. But something makes you hesitate. Is a floor model appliance actually a good deal, or are you buying someone else&rsquo;s problem?</p>
 <p>The short answer is that floor models can be a smart purchase &mdash; but they&rsquo;re a different proposition than buying scratch and dent or new-in-box. Here&rsquo;s what you need to know to decide whether a floor model is right for you.</p>
@@ -905,7 +905,7 @@ export const articleContent = {
 
 <h2>Find Deals on Both</h2>
 <p>Whether you&rsquo;re shopping for floor models at your local big-box store or seeking deeper savings at a scratch and dent dealer, the inspection process matters. Our <a href="/blog/are-scratch-and-dent-appliances-worth-it">guide to whether scratch and dent is worth it</a> covers the fundamentals for any discount appliance purchase.</p>
-<p>And if you want the 30-70% savings that scratch and dent offers, browse our <a href="/">directory of 728+ verified stores across all 50 states</a> to find dealers in your area.</p>`,
+<p>And if you want the 30-70% savings that scratch and dent offers, browse our <a href="/">directory of 728+ stores across all 50 states</a> to find dealers in your area.</p>`,
 
   "best-scratch-and-dent-stores-san-jose": `<p>San Jose sits at the heart of Silicon Valley, where the combination of high incomes, premium housing stock, and a culture of smart spending creates a surprisingly active scratch and dent appliance market. Buyers throughout Santa Clara County &mdash; from downtown San Jose to Cupertino, Sunnyvale, Santa Clara, and Milpitas &mdash; can find savings of 30&ndash;70% on premium brands like Bosch, Miele, LG, Samsung, and Sub-Zero at local and regional S&amp;D dealers.</p>
 
@@ -920,7 +920,7 @@ export const articleContent = {
 
 <h2>Tips for Shopping S&amp;D in San Jose</h2>
 <p>San Jose&rsquo;s S&amp;D dealers range from standalone warehouses to regional chains serving multiple Bay Area counties. The best selection tends to be in commercial and industrial corridors off major routes like Highway 101, Highway 880, and Capitol Expressway. Call ahead to confirm inventory on the specific appliance type you need &mdash; Silicon Valley buyers tend to have precise preferences, and confirming availability saves the trip.</p>
-<p>The best shopping windows are January through March (post-holiday returns peak) and late summer when retailers clear prior-year inventory. For all verified scratch and dent stores throughout California, browse our <a href="/stores/california">California stores directory</a>.</p>`,
+<p>The best shopping windows are January through March (post-holiday returns peak) and late summer when retailers clear prior-year inventory. For all scratch and dent stores throughout California, browse our <a href="/stores/california">California stores directory</a>.</p>`,
 
   "best-scratch-and-dent-stores-jacksonville": `<p>Jacksonville is Florida&rsquo;s largest city by area and one of its fastest-growing by population, creating a robust scratch and dent appliance market that serves a wide geography from the urban core to suburban communities in St. Johns, Clay, Nassau, and Duval counties. Local and regional dealers throughout the Jacksonville metro offer savings of 30&ndash;65% on major brands including Samsung, LG, GE, Whirlpool, and Maytag on refrigerators, ranges, washers, dryers, and dishwashers.</p>
 
@@ -931,7 +931,7 @@ export const articleContent = {
 
 <h2>Shopping the Jacksonville Metro</h2>
 <p>Jacksonville&rsquo;s sprawl means dealers are spread across the metro rather than concentrated in one area. The I-95 corridor, I-295 beltway, and US-1 south toward St. Augustine all have dealer clusters worth exploring. Call ahead to confirm what&rsquo;s in stock, as inventory rotates quickly in active Florida markets.</p>
-<p>The best times to shop are January through March and late summer. Investors buying for the Jacksonville rental market &mdash; which has grown substantially as Florida in-migration continues &mdash; should ask about package pricing on multiple units. For all verified scratch and dent stores in Florida, visit our <a href="/stores/florida">Florida stores directory</a>.</p>`,
+<p>The best times to shop are January through March and late summer. Investors buying for the Jacksonville rental market &mdash; which has grown substantially as Florida in-migration continues &mdash; should ask about package pricing on multiple units. For all scratch and dent stores in Florida, visit our <a href="/stores/florida">Florida stores directory</a>.</p>`,
 
   "best-scratch-and-dent-stores-fort-worth": `<p>Fort Worth is the western anchor of the Dallas-Fort Worth Metroplex, one of the most active scratch and dent appliance markets in the entire country. Buyers throughout Tarrant County &mdash; from Fort Worth proper to Arlington, Grand Prairie, Mansfield, Keller, and Southlake &mdash; access the same deep DFW S&amp;D dealer network that makes this metro consistently one of the best places in America to buy discounted appliances. Savings of 30&ndash;70% on major brands like Samsung, LG, Whirlpool, Maytag, and GE are standard across the region.</p>
 
@@ -942,7 +942,7 @@ export const articleContent = {
 
 <h2>Tips for Fort Worth S&amp;D Shoppers</h2>
 <p>Shop mid-week to avoid weekend crowds. Bring measurements &mdash; Tarrant County homes range from 1920s craftsman bungalows near TCU to sprawling new-builds in Westover Hills and Alliance, and kitchen dimensions vary widely. Texas warranty law follows standard UCC rules; most new S&amp;D appliances carry their full manufacturer warranty, which you should always verify in writing.</p>
-<p>Investors in the Fort Worth rental market should ask dealers about package pricing on multiple units &mdash; the DFW investor market is one of the most active in Texas, and most dealers are accustomed to bulk purchases. Browse all verified DFW-area and Texas-wide stores at our <a href="/stores/texas">Texas stores directory</a>.</p>`,
+<p>Investors in the Fort Worth rental market should ask dealers about package pricing on multiple units &mdash; the DFW investor market is one of the most active in Texas, and most dealers are accustomed to bulk purchases. Browse all DFW-area and Texas-wide stores at our <a href="/stores/texas">Texas stores directory</a>.</p>`,
 
   "best-scratch-and-dent-stores-charlotte": `<p>Charlotte has emerged as one of the Southeast&rsquo;s fastest-growing cities, and its scratch and dent appliance market has grown with it. With a booming financial sector, steady migration from the Northeast and Midwest, and a sprawling ring of growing suburbs in Mecklenburg, Cabarrus, Union, and Gaston counties, Charlotte buyers consistently find savings of 30&ndash;65% on major brand appliances at local and regional S&amp;D dealers.</p>
 
@@ -953,7 +953,7 @@ export const articleContent = {
 
 <h2>Shopping the Charlotte Metro</h2>
 <p>Charlotte&rsquo;s dealers are distributed across the metro&rsquo;s major corridors &mdash; I-85, I-77, and South Boulevard are good axes to follow when researching locations. The South Charlotte suburbs (Ballantyne, Pineville, Matthews) and north Charlotte communities near Concord and Harrisburg both have dealer options worth exploring.</p>
-<p>North Carolina&rsquo;s consumer protection standards mean buyers have good standing on warranty and return policy disputes. Always verify that your scratch and dent unit carries its manufacturer warranty before purchasing. The best shopping windows are late winter (January&ndash;March) and late summer. For all verified stores in North Carolina, visit our <a href="/stores/north-carolina">North Carolina stores directory</a>.</p>`,
+<p>North Carolina&rsquo;s consumer protection standards mean buyers have good standing on warranty and return policy disputes. Always verify that your scratch and dent unit carries its manufacturer warranty before purchasing. The best shopping windows are late winter (January&ndash;March) and late summer. For all stores in North Carolina, visit our <a href="/stores/north-carolina">North Carolina stores directory</a>.</p>`,
 
   "best-scratch-and-dent-stores-indianapolis": `<p>Indianapolis is one of the Midwest&rsquo;s most underrated scratch and dent appliance markets &mdash; a large, affordable city with a strong homeownership culture, steady population growth, and excellent access to national appliance distribution networks. Buyers throughout Marion County and surrounding communities in Hamilton, Hendricks, Johnson, and Boone counties routinely find savings of 30&ndash;65% on major brands including Whirlpool, Maytag, Samsung, LG, and GE at local and regional S&amp;D dealers.</p>
 
@@ -964,7 +964,7 @@ export const articleContent = {
 
 <h2>Tips for Indianapolis S&amp;D Shoppers</h2>
 <p>Indianapolis S&amp;D dealers are concentrated along major commercial corridors, particularly on the east side near I-70 and on the north side near I-465. Call ahead to confirm inventory &mdash; a quick call on a specific appliance type saves time and trip. The best shopping windows are January through March (post-holiday returns) and late summer when retailers clear prior-year models.</p>
-<p>Indiana buyers should note that most new scratch and dent appliances carry their full manufacturer warranty. Always verify terms in writing before purchasing. Investors buying for Indianapolis&rsquo;s active rental market should ask about package pricing. Browse all verified Indiana stores at our <a href="/stores/indiana">Indiana stores directory</a>.</p>`,
+<p>Indiana buyers should note that most new scratch and dent appliances carry their full manufacturer warranty. Always verify terms in writing before purchasing. Investors buying for Indianapolis&rsquo;s active rental market should ask about package pricing. Browse all Indiana stores at our <a href="/stores/indiana">Indiana stores directory</a>.</p>`,
 
   "how-much-do-scratch-and-dent-appliances-cost": `<p>Scratch and dent appliances can save you hundreds &mdash; or even thousands &mdash; of dollars compared to buying new. But how much exactly should you expect to pay? The answer depends on the appliance type, the brand, the severity of the cosmetic damage, and where you&rsquo;re buying. Here&rsquo;s a realistic breakdown of what scratch and dent appliances cost in 2026.</p>
 
@@ -988,7 +988,7 @@ export const articleContent = {
 
 <h2>Is It Worth It?</h2>
 <p>For most buyers, yes &mdash; especially on refrigerators, washers, and dryers, where the savings are largest in absolute dollar terms. A $1,000 scratch and dent refrigerator that would cost $1,800 new is a strong deal if the damage is cosmetic only and the unit carries its manufacturer warranty.</p>
-<p>Read our full guide on <a href="/blog/are-scratch-and-dent-appliances-worth-it">whether scratch and dent appliances are worth buying</a> for a complete assessment. And to find verified dealers in your area, browse our <a href="/">directory of 728+ scratch and dent stores across all 50 states</a>.</p>`,
+<p>Read our full guide on <a href="/blog/are-scratch-and-dent-appliances-worth-it">whether scratch and dent appliances are worth buying</a> for a complete assessment. And to find dealers in your area, browse our <a href="/">directory of 728+ scratch and dent stores across all 50 states</a>.</p>`,
 
   "best-scratch-and-dent-appliances-to-buy": `<p>Not all scratch and dent appliances offer the same value. Some categories are almost always worth buying used or discounted; others carry more risk. Here&rsquo;s a practical guide to which scratch and dent appliances are the best investments &mdash; and which ones to approach with more caution.</p>
 
@@ -1017,7 +1017,7 @@ export const articleContent = {
 
 <h2>The Universal Rule</h2>
 <p>Always confirm that the unit carries its full manufacturer warranty before purchasing. Most new scratch and dent appliances do &mdash; Samsung, LG, Whirlpool, Bosch, and GE all honor their standard warranties on cosmetically imperfect units sold through authorized channels. Getting this confirmed in writing protects you regardless of what category you&rsquo;re buying.</p>
-<p>To find verified scratch and dent dealers near you, browse our <a href="/">directory of 728+ stores across all 50 states</a>.</p>`,
+<p>To find scratch and dent dealers near you, browse our <a href="/">directory of 728+ stores across all 50 states</a>.</p>`,
 
   "scratch-and-dent-appliance-warranty-guide": `<p>One of the biggest questions buyers have about scratch and dent appliances is whether they come with a warranty. The short answer is: yes, most do &mdash; and understanding exactly how the warranty works can make the difference between a great deal and an expensive mistake.</p>
 
@@ -1043,7 +1043,7 @@ export const articleContent = {
 
 <h2>Getting It in Writing</h2>
 <p>Whatever warranty terms apply, get them documented on your receipt or a separate warranty card. This makes any future warranty service claim straightforward. If a dealer can&rsquo;t or won&rsquo;t specify the warranty terms in writing, that&rsquo;s a reason for caution.</p>
-<p>For help finding authorized scratch and dent dealers with clear warranty practices, browse our <a href="/">directory of 728+ verified stores</a>. For more on what to look for before you buy, read our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">appliance inspection checklist</a>.</p>`,
+<p>For help finding authorized scratch and dent dealers with clear warranty practices, browse our <a href="/">directory of 728+ stores</a>. For more on what to look for before you buy, read our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">appliance inspection checklist</a>.</p>`,
 
   "scratch-and-dent-refrigerator-buying-guide": `<p>Scratch and dent refrigerators are one of the best appliance deals available to consumers today &mdash; and refrigerators are the single best category to shop in the scratch and dent market. This guide covers everything you need to know about buying a scratch and dent refrigerator in 2026: typical savings, what to inspect, which brands to prioritize, and how to find the best deals near you.</p>
 
@@ -1066,7 +1066,7 @@ export const articleContent = {
 <p><strong>Bosch</strong> counter-depth refrigerators are among the best available at any price and appear regularly in S&amp;D inventory at significant discounts from their $2,500&ndash;$4,000 retail prices.</p>
 
 <h2>Where to Find S&amp;D Refrigerators</h2>
-<p>Browse our <a href="/">directory of 728+ verified scratch and dent stores across all 50 states</a> to find dealers near you. For more on buying scratch and dent appliances in general, see our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide to whether S&amp;D is worth it</a>.</p>
+<p>Browse our <a href="/">directory of 728+ scratch and dent stores across all 50 states</a> to find dealers near you. For more on buying scratch and dent appliances in general, see our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide to whether S&amp;D is worth it</a>.</p>
 <h2>Where to buy scratch and dent refrigerators near you</h2>
 <p>Our directory lists 728 scratch and dent and discount appliance stores in 51 states. Most of them sell refrigerators. Stock changes every day, so call the store before you drive there. These are the 10 states with the most stores in our directory:</p>
 <ul>
@@ -1131,7 +1131,7 @@ export const articleContent = {
 <p><strong>Speed Queen</strong> is worth specifically seeking out if you encounter it at S&amp;D prices. Legendary commercial-grade durability, typically retails high, and at S&amp;D discount represents exceptional value for buyers who want appliances that last 20+ years.</p>
 
 <h2>Find S&amp;D Washers and Dryers Near You</h2>
-<p>Browse our <a href="/">directory of 728+ verified scratch and dent stores</a> to find dealers in your area. For full inspection guidance on any appliance purchase, see our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a>.</p>
+<p>Browse our <a href="/">directory of 728+ scratch and dent stores</a> to find dealers in your area. For full inspection guidance on any appliance purchase, see our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a>.</p>
 <h2>Where to buy scratch and dent washers and dryers near you</h2>
 <p>Our directory lists 728 scratch and dent and discount appliance stores in 51 states. Most of them sell washers and dryers. Stock changes every day, so call the store before you drive there. These are the 10 states with the most stores in our directory:</p>
 <ul>

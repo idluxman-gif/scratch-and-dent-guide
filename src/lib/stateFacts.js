@@ -50,8 +50,8 @@ export function getStateQuestions(f, { forwardOn = false } = {}) {
     });
   }
   q.push({
-    q: `Are scratch and dent stores in ${f.stateName} budget or mid-range?`,
-    a: `${f.budget} of ${f.total} are listed as budget ($) and ${f.mid} as mid-range ($$). Scratch and dent prices are usually 30-70% below retail, and the size of the dent sets the discount.`,
+    q: `How much can I save at scratch and dent stores in ${f.stateName}?`,
+    a: `Scratch and dent prices are usually 30-70% below retail, and the size of the dent sets the discount. Prices differ by store and by unit, so ask the store for the price of the unit you want.`,
   });
   q.push({
     q: `How do I check what a ${f.stateName} store has in stock?`,

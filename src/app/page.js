@@ -27,7 +27,6 @@ const ApplianceIcon=()=>(
 
 const Star=({f})=><svg width={13} height={13} viewBox="0 0 24 24" fill={f?"#F59E0B":"none"} stroke="#F59E0B" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
 const Stars=({r,n})=><div style={{display:"flex",alignItems:"center",gap:2}}>{[1,2,3,4,5].map(i=><Star key={i} f={i<=Math.round(r)}/>)}<span style={{fontSize:11,color:"#94A3B8",marginLeft:3}}>{r>0?r:"New"}{n>0?` (${n}) · Google, Mar 2026`:""}</span></div>;
-const PT=({p})=>{const m={"$":["Budget","#10B981"],"$$":["Mid-Range","#3B82F6"],"$$$":["Premium","#8B5CF6"]};const[l,c]=m[p]||m["$$"];return <span style={{padding:"2px 8px",borderRadius:5,fontSize:10,fontWeight:600,color:c,background:c+"15"}}>{p} {l}</span>;};
 
 const Card=({s,onClick})=>{
 const isTop=topRatedIds.has(s.id);
@@ -37,7 +36,6 @@ onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTa
 onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}>
 <div style={{height:100,background:"#F0FDF4",display:"flex",alignItems:"center",justifyContent:"center",position:"relative"}}>
 <ApplianceIcon/>
-<div style={{position:"absolute",top:8,right:8}}><PT p={s.price}/></div>
 {isTop&&<div style={{position:"absolute",top:8,left:8,background:"#10B981",color:"#fff",padding:"2px 7px",borderRadius:10,fontSize:10,fontWeight:700}}>★ Top Rated</div>}
 </div>
 <div style={{padding:"14px 16px 18px"}}>
@@ -57,7 +55,6 @@ return(<div style={{position:"fixed",inset:0,zIndex:9999,display:"flex",alignIte
 <div><h2 style={{margin:0,color:"#fff",fontSize:20,fontWeight:800}}>{s.name}</h2>
 <p style={{color:"rgba(255,255,255,.6)",fontSize:12,margin:"3px 0 0"}}>📍 {s.address||s.city+", "+s.state}</p></div></div>
 <div style={{padding:18}}>
-<div style={{display:"flex",gap:6,marginBottom:12}}><PT p={s.price}/></div>
 <Stars r={s.rating} n={s.reviews}/>
 {s.phone&&<div style={{marginTop:10,padding:10,background:"#F8FAFC",borderRadius:8}}><span style={{fontSize:10,color:"#94A3B8",fontWeight:600}}>PHONE</span><div style={{fontSize:13,color:"#334155",fontWeight:600}}>{s.phone}</div></div>}
 {s.website&&<a href={s.website} target="_blank" rel="noopener noreferrer" onClick={()=>{trackEvent("outbound_click",{store_id:String(s.id),city:s.city,state:s.state,source:"home"});countStat(s.id,"web");}} style={{display:"inline-block",marginTop:8,fontSize:12,color:"#3B82F6",textDecoration:"none"}}>🔗 Visit Website</a>}
@@ -88,7 +85,7 @@ return(<div style={{minHeight:"100vh",background:"#F9FAFB",fontFamily:"'DM Sans'
 <div style={{position:"relative",maxWidth:580,margin:"0 auto"}}>
 <div style={{display:"inline-block",padding:"4px 12px",background:"rgba(16,185,129,.12)",borderRadius:18,marginBottom:12}}><span style={{fontSize:12,fontWeight:600,color:"#10B981"}}>💰 Save 30-70% on Major Appliances</span></div>
 <h1 style={{margin:"0 0 10px",fontSize:"clamp(24px,5vw,40px)",fontWeight:900,color:"#fff",lineHeight:1.1}}>Find Scratch & Dent<br/><span style={{background:"linear-gradient(135deg,#10B981,#34D399)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>Appliance Stores</span> Near You</h1>
-<p style={{fontSize:14,color:"rgba(255,255,255,.45)",maxWidth:400,margin:"0 auto 20px",lineHeight:1.6}}>{S.length}+ verified stores across {AS.length} states.</p>
+<p style={{fontSize:14,color:"rgba(255,255,255,.45)",maxWidth:400,margin:"0 auto 20px",lineHeight:1.6}}>{S.length}+ stores across {AS.length} states.</p>
 <div style={{display:"flex",maxWidth:440,margin:"0 auto",background:"#fff",borderRadius:12,padding:3,boxShadow:"0 12px 40px rgba(0,0,0,.25)"}}>
 <input value={q} onChange={e=>{setQ(e.target.value);setPg(1);}} onKeyDown={e=>{if(e.key==="Enter")rr.current?.scrollIntoView({behavior:"smooth"});}} placeholder="Zip code, city, state, or store..." style={{flex:1,border:"none",outline:"none",fontSize:14,padding:"10px 12px",color:"#0F172A",borderRadius:9}}/>
 <button onClick={()=>rr.current?.scrollIntoView({behavior:"smooth"})} style={{padding:"10px 18px",background:"#0F172A",color:"#fff",border:"none",borderRadius:9,fontSize:13,fontWeight:700,cursor:"pointer",display:"flex",alignItems:"center",gap:6}}><Search size={14} color="#fff"/>Search</button>
@@ -116,7 +113,6 @@ return(<div style={{minHeight:"100vh",background:"#F9FAFB",fontFamily:"'DM Sans'
 <span style={{fontSize:12,fontWeight:700,color:"#0F172A"}}>Filter:</span>
 <select value={fS} onChange={e=>{setFS(e.target.value);setFC("");setPg(1);}} style={ss}><option value="">All States</option>{AS.map(s=><option key={s} value={s}>{s}</option>)}</select>
 <select value={fC} onChange={e=>{setFC(e.target.value);setPg(1);}} style={ss}><option value="">All Cities</option>{ciInSt.map(c=><option key={c} value={c}>{c}</option>)}</select>
-<select value={fP} onChange={e=>{setFP(e.target.value);setPg(1);}} style={ss}><option value="">Any Price</option><option value="$">$ Budget</option><option value="$$">$$ Mid-Range</option><option value="$$$">$$$ Premium</option></select>
 {(fS||fC||fP||q)&&<button onClick={clr} style={{fontSize:11,color:"#EF4444",background:"none",border:"none",cursor:"pointer",fontWeight:600}}>✕ Clear</button>}
 <span style={{marginLeft:"auto",fontSize:12,color:"#94A3B8"}}>{filtered.length}</span>
 </div>
@@ -130,7 +126,7 @@ return(<div style={{minHeight:"100vh",background:"#F9FAFB",fontFamily:"'DM Sans'
 <div style={{maxWidth:780,margin:"0 auto",textAlign:"center"}}>
 <h2 style={{fontSize:20,fontWeight:800,color:"#0F172A",margin:"0 0 20px"}}>How It Works</h2>
 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:14}}>
-{[["🔍","Search","Find stores near you"],["📊","Compare","Filter by price & rating"],["💰","Save","30-70% off retail prices"]].map(([e,t,d],i)=><div key={i} style={{padding:18,background:"#F9FAFB",borderRadius:12}}><div style={{fontSize:24,marginBottom:6}}>{e}</div><h3 style={{fontSize:13,fontWeight:700,color:"#0F172A",margin:"0 0 3px"}}>{t}</h3><p style={{fontSize:11,color:"#64748B",margin:0}}>{d}</p></div>)}
+{[["🔍","Search","Find stores near you"],["📊","Compare","Filter by state & city"],["💰","Save","30-70% off retail prices"]].map(([e,t,d],i)=><div key={i} style={{padding:18,background:"#F9FAFB",borderRadius:12}}><div style={{fontSize:24,marginBottom:6}}>{e}</div><h3 style={{fontSize:13,fontWeight:700,color:"#0F172A",margin:"0 0 3px"}}>{t}</h3><p style={{fontSize:11,color:"#64748B",margin:0}}>{d}</p></div>)}
 </div></div></div>
 
 <AdUnit client={siteConfig.analytics.adsenseClient} slot={siteConfig.analytics.adSlots?.homepageBelowListings} style={{maxWidth:780,margin:"0 auto",padding:"8px 20px"}}/>

@@ -101,7 +101,7 @@ export default async function CityPage({ params }) {
             {listing.categoryLabel} {listing.plural} in {cityName}, {stateName}
           </h1>
           <p style={{ color: '#666', fontSize: 16, margin: '0 0 32px' }}>
-            {cityStores.length} verified {cityStores.length === 1 ? listing.singular : listing.plural}. {listing.metaSavings}
+            {cityStores.length} {cityStores.length === 1 ? listing.singular : listing.plural}. {listing.metaSavings}
           </p>
 
           {cityGuides(stateCode, cityName).map(g => (
@@ -143,9 +143,6 @@ export default async function CityPage({ params }) {
                       <rect x="9" y="11" width="9" height="2.5" rx="1.25" fill="#10B981"/>
                       <rect x="9" y="33" width="9" height="2.5" rx="1.25" fill="#10B981"/>
                     </svg>
-                    <span style={{ position: 'absolute', top: 8, right: 8, background: store.pr === '$' ? '#10B981' : '#3B82F6', color: '#fff', padding: '2px 8px', borderRadius: 12, fontSize: 11, fontWeight: 600 }}>
-                      {store.pr === '$' ? '$ Budget' : '$$ Mid-Range'}
-                    </span>
                     {isPrem && (
                       <span style={{ position: 'absolute', top: 8, left: 8, background: '#10B981', color: '#fff', padding: '2px 8px', borderRadius: 10, fontSize: 10, fontWeight: 700 }}>
                         ★ FEATURED LISTING

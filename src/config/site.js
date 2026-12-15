@@ -52,7 +52,7 @@ export const siteConfig = {
     savingsRange: "30-70%",
     avgRating: "4.6",
     // Used in hero subtext and stat bar
-    heroSubtext: "verified stores across",
+    heroSubtext: "stores across",
     // Schema.org @type for individual listings
     schemaBusinessType: "LocalBusiness",
     // Human-readable category name used in page titles

@@ -74,7 +74,6 @@ export default async function StorePage({ params }) {
     "telephone": store.p,
     "url": store.w || `${domain}${getStorePath(store)}`,
     // No aggregateRating: the rating is Google's (copied March 2026), not reviews collected on this site.
-    "priceRange": store.pr,
     "image": "",
     "description": `${listing.categoryLabel} ${listing.singular} in ${store.c}, ${stateName}. ${listing.metaSavings}`,
   };
@@ -121,9 +120,6 @@ export default async function StorePage({ params }) {
                   <span style={{ background: '#10B981', color: '#fff', padding: '3px 12px', borderRadius: 20, fontSize: 12, fontWeight: 800, letterSpacing: 0.5 }}>
                     ★ FEATURED LISTING — Premium Partner
                   </span>
-                  <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', padding: '3px 12px', borderRadius: 20, fontSize: 12, fontWeight: 700 }}>
-                    ✓ Verified Business
-                  </span>
                 </div>
               )}
               {ownerVerified && !premium && (
@@ -143,9 +139,6 @@ export default async function StorePage({ params }) {
                     <span style={{ fontWeight: 600 }}>{store.r}</span>
                     <span style={{ opacity: 0.7 }}>({store.v.toLocaleString()} Google reviews, March 2026)</span>
                     </>)}
-                    <span style={{ background: store.pr === '$' ? '#16a34a' : '#10B981', padding: '2px 10px', borderRadius: 12, fontSize: 12, fontWeight: 600, marginLeft: 8 }}>
-                      {store.pr === '$' ? '$ Budget' : '$$ Mid-Range'}
-                    </span>
                   </div>
                 </div>
               </div>
@@ -186,10 +179,6 @@ export default async function StorePage({ params }) {
                   <div style={{ fontSize: 12, color: '#666', fontWeight: 600, textTransform: 'uppercase', marginBottom: 4 }}>Google rating (March 2026)</div>
                   <div style={{ fontSize: 14, color: '#0F172A' }}>{store.v > 0 ? `${store.r}/5 (${store.v.toLocaleString()} reviews)` : 'No rating yet'}</div>
                 </div>
-                <div style={{ background: '#f8f9fa', padding: 16, borderRadius: 8 }}>
-                  <div style={{ fontSize: 12, color: '#666', fontWeight: 600, textTransform: 'uppercase', marginBottom: 4 }}>Price Range</div>
-                  <div style={{ fontSize: 14, color: '#0F172A' }}>{store.pr === '$' ? 'Budget-Friendly' : 'Mid-Range'}</div>
-                </div>
               </div>
 
               {/* Google Maps Embed */}
@@ -218,7 +207,7 @@ export default async function StorePage({ params }) {
                   {store.v > 0
                     ? <>With a {store.r}-star Google rating from {store.v.toLocaleString()} reviews (March 2026),
                   this {listing.singular} is {store.r >= 4.5 ? 'one of the highest-rated' : 'a well-reviewed'}
-                  {store.pr === '$' ? ' budget' : ''} {listing.singular} in the {store.c} area.</>
+                  {listing.singular} in the {store.c} area.</>
                     : <>Call the store to ask what is in stock today, and ask about the warranty and delivery.</>}
                 </p>
               </div>
