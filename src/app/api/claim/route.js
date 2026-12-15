@@ -14,7 +14,11 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(request) {
   try {
     const data = await request.json();
-    if (data.website) return NextResponse.json({ success: true });
+    // Bot trap (hidden field). hp_x7 is the current name; website is the old one (cached pages).
+    if (data.hp_x7 || data.website) {
+      console.log('[claim] sad bot trap filled, not saved');
+      return NextResponse.json({ success: true });
+    }
     const store = findStoreById(data.shopId);
     const name = String(data.name || '').trim().slice(0, 120);
     const email = String(data.email || '').trim().toLowerCase().slice(0, 200);

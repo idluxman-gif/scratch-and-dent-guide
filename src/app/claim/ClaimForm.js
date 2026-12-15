@@ -7,7 +7,7 @@ import { trackEvent, PageEvent } from '@/components/TrackingLinks';
 const field = { display: 'block', width: '100%', boxSizing: 'border-box', padding: '10px 12px', margin: '4px 0 14px', border: '1px solid #CBD5E1', borderRadius: 8, fontSize: 15 };
 
 export default function ClaimForm({ storeId, storeName, city, state, upgradeHref }) {
-  const [f, setF] = useState({ name: '', role: '', email: '', phone: '', owner: false, website: '' });
+  const [f, setF] = useState({ name: '', role: '', email: '', phone: '', owner: false, hp_x7: '' });
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [badge, setBadge] = useState('');
@@ -75,14 +75,15 @@ export default function ClaimForm({ storeId, storeName, city, state, upgradeHref
   return (
     <form onSubmit={submit} style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: 20, position: 'relative' }}>
       <PageEvent name="claim_start" storeId={storeId} city={city} state={state} />
-      <label style={{ fontSize: 14, fontWeight: 600 }}>Your name<input name="name" required maxLength={120} value={f.name} onChange={set} style={field} /></label>
-      <label style={{ fontSize: 14, fontWeight: 600 }}>Your role<input name="role" maxLength={80} placeholder="Owner, manager..." value={f.role} onChange={set} style={field} /></label>
-      <label style={{ fontSize: 14, fontWeight: 600 }}>Work email<input name="email" type="email" required maxLength={200} value={f.email} onChange={set} style={field} /></label>
-      <label style={{ fontSize: 14, fontWeight: 600 }}>Phone<input name="phone" type="tel" maxLength={40} value={f.phone} onChange={set} style={field} /></label>
-      <div style={{ position: 'absolute', left: -9999, top: 0 }} aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={set} /></div>
+      <label style={{ fontSize: 14, fontWeight: 600 }}>Your name<input name="name" required maxLength={120} autoComplete="name" value={f.name} onChange={set} style={field} /></label>
+      <label style={{ fontSize: 14, fontWeight: 600 }}>Work email<input name="email" type="email" required maxLength={200} autoComplete="email" value={f.email} onChange={set} style={field} /></label>
+      {/* Bot trap. Not named "website": browser autofill can fill that name, and a filled trap silently drops a real claim. */}
+      <div style={{ position: 'absolute', left: -9999, top: 0 }} aria-hidden="true"><input name="hp_x7" tabIndex={-1} autoComplete="off" value={f.hp_x7} onChange={set} /></div>
       <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 14, margin: '0 0 16px' }}>
         <input type="checkbox" name="owner" checked={f.owner} onChange={set} required /> I am the owner or a manager of {storeName}.
       </label>
+      <label style={{ fontSize: 14, fontWeight: 600 }}>Your role <span style={{ fontWeight: 400, color: '#64748B' }}>(optional)</span><input name="role" maxLength={80} placeholder="Owner, manager..." value={f.role} onChange={set} style={field} /></label>
+      <label style={{ fontSize: 14, fontWeight: 600 }}>Phone <span style={{ fontWeight: 400, color: '#64748B' }}>(optional)</span><input name="phone" type="tel" maxLength={40} autoComplete="tel" value={f.phone} onChange={set} style={field} /></label>
       {error && <p style={{ color: '#DC2626', fontSize: 14, margin: '0 0 12px' }}>{error}</p>}
       <button type="submit" disabled={status === 'sending'}
         style={{ width: '100%', background: status === 'sending' ? '#6b7280' : '#10B981', color: '#fff', border: 'none', borderRadius: 8, padding: 13, fontSize: 16, fontWeight: 700, cursor: 'pointer' }}>
