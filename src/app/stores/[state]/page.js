@@ -15,9 +15,6 @@ export const dynamic = 'force-dynamic';
 
 const { listing, domain, displayName, icon } = siteConfig;
 
-// G16 title test half: state names starting with A-M.
-const TITLE_TEST_START = /^[A-M]/;
-
 export function generateStaticParams() {
   const states = [...new Set(stores.map(s => s.s))];
   return states.map(s => ({ state: getStateSlug(s) }));
@@ -29,21 +26,10 @@ export function generateMetadata({ params }) {
   const stateName = stateNames[stateCode];
   const stateStores = stores.filter(s => s.s === stateCode);
   const n = stateStores.length;
-  // Growth plan G16: title test. States A-M get the new title (started 2026-11-29);
-  // states N-Z keep the old one. Compare click rates in Search Console after 14 days.
-  const inTest = TITLE_TEST_START.test(stateName);
-  const cityList = getStoresByCity(stateCode);
-  const topCities = [...cityList]
-    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
-    .slice(0, 3)
-    .map(([c, list]) => `${c} (${list.length})`);
+  // Growth plan G16 title test (A-M new titles, 2026-11-29 to 2026-12-15) lost: all states use this format.
   return {
-    title: inTest
-      ? { absolute: `Scratch and Dent Appliances in ${stateName}: ${n} ${n === 1 ? 'Store' : 'Stores'}, Save 30-70% (2026 List)` }
-      : `${listing.categoryLabel} ${listing.plural} in ${stateName} (${n} ${listing.plural}) | ${displayName}`,
-    description: inTest
-      ? `${topCities.join(', ')}${cityList.length > 3 ? ' and more' : ''}: ${n} scratch and dent appliance ${n === 1 ? 'store' : 'stores'} in ${stateName} with phone numbers and maps. ${listing.metaSavings}`
-      : `Find ${n} verified ${listing.niche || listing.categoryLabel.toLowerCase()} ${listing.plural} in ${stateName}. ${listing.metaSavings}`,
+    title: `${listing.categoryLabel} ${listing.plural} in ${stateName} (${n} ${listing.plural}) | ${displayName}`,
+    description: `Find ${n} verified ${listing.niche || listing.categoryLabel.toLowerCase()} ${listing.plural} in ${stateName}. ${listing.metaSavings}`,
     alternates: {
       canonical: `/${siteConfig.listingsRoute}/${params.state}`,
     },
