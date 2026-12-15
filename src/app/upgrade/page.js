@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { stores, stateNames, getStorePath } from '@/data/stores';
 import { getStats, getStateViews, monthKey, previousMonthKey } from '@/lib/stats';
 import CheckoutButton from './CheckoutButton';
+import StoreCard from '@/components/StoreCard';
 
 /**
  * Upgrade page (growth plan G14): numbers first, then the offer, then what
@@ -16,6 +17,41 @@ export const metadata = {
 };
 
 const MIN_STATE_VIEWS = 50;
+
+// Invented store for the preview only. Never show a real shop as premium here.
+const EXAMPLE = { i: 0, n: 'Example Appliance Outlet', c: 'Anytown', s: '', a: '123 Main St, Anytown', p: '(555) 010-0123', r: 4.7, v: 120 };
+
+const label = { fontSize: 12, fontWeight: 800, color: '#64748B', textTransform: 'uppercase', letterSpacing: 0.5, margin: '0 0 6px' };
+
+function PremiumPreview() {
+  const row = (name, prem) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#fff', border: prem ? '2px solid #10B981' : '1px solid #E2E8F0', borderRadius: 8, padding: '8px 12px', marginBottom: 6, fontSize: 14, color: prem ? '#0F172A' : '#94A3B8', fontWeight: prem ? 700 : 500 }}>
+      {name}
+      {prem && <span style={{ marginLeft: 'auto', background: '#10B981', color: '#fff', padding: '2px 8px', borderRadius: 10, fontSize: 10, fontWeight: 700 }}>★ FEATURED LISTING</span>}
+    </div>
+  );
+  return (
+    <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '18px 20px', marginBottom: 22 }}>
+      <h2 style={{ fontSize: 18, fontWeight: 800, color: '#0F172A', margin: '0 0 4px' }}>See the difference</h2>
+      <p style={{ fontSize: 13, color: '#64748B', margin: '0 0 14px' }}>This is an invented example store, not a real shop. The cards are the same ones the city pages use.</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16, marginBottom: 18 }}>
+        <div><p style={label}>Free listing</p><StoreCard store={EXAMPLE} href={null} ratingSource="example rating" /></div>
+        <div><p style={label}>Premium listing</p><StoreCard store={EXAMPLE} href={null} premium ratingSource="example rating" /></div>
+      </div>
+      <p style={label}>Order in the city list</p>
+      {row('1. Example Appliance Outlet', true)}
+      {row('2. Another store in Anytown', false)}
+      {row('3. Another store in Anytown', false)}
+      <p style={{ fontSize: 13, color: '#64748B', margin: '6px 0 16px' }}>Premium stores are shown before the free listings, in the city list and on the state page. The free listings follow, sorted by number of Google reviews.</p>
+      <p style={label}>On your store page</p>
+      <ul style={{ fontSize: 14, color: '#334155', lineHeight: 1.7, margin: 0, paddingLeft: 20 }}>
+        <li>A dark green header with &ldquo;★ FEATURED LISTING &mdash; Premium Partner&rdquo;.</li>
+        <li>A green border around your listing.</li>
+        <li>A highlighted request form, &ldquo;Get Availability &amp; Pricing&rdquo;. Requests go to your email.</li>
+      </ul>
+    </div>
+  );
+}
 
 function monthName(key) {
   const d = new Date(Date.UTC(Number(key.slice(0, 4)), Number(key.slice(4)) - 1, 1));
@@ -92,6 +128,8 @@ export default async function UpgradePage({ searchParams }) {
             )}
           </div>
         )}
+
+        <PremiumPreview />
 
         <div style={{ background: '#fff', border: '2px solid #10B981', borderRadius: 14, padding: 24, marginBottom: 26 }}>
           <div style={{ fontSize: 32, fontWeight: 800, color: '#0F172A' }}>$29<span style={{ fontSize: 15, fontWeight: 500, color: '#64748B' }}> a month</span></div>
