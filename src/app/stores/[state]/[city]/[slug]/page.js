@@ -36,7 +36,7 @@ export function generateMetadata({ params }) {
   const stateName = stateNames[store.s];
   return {
     title: `${store.n} - ${listing.categoryLabel} in ${store.c}, ${stateName}`,
-    description: `${listing.metaSavings} at ${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` Google rating ${store.r}/5 from ${store.v.toLocaleString()} reviews (March 2026).` : ` Address, phone and website.`}`,
+    description: `${listing.metaSavings.replace(/\.$/, '')} at ${store.n} in ${store.c}, ${stateName}.${store.v > 0 ? ` Google rating ${store.r}/5 from ${store.v.toLocaleString()} reviews (March 2026).` : ` Address, phone and website.`}`,
     alternates: { canonical: `/${siteConfig.listingsRoute}/${params.state}/${params.city}/${params.slug}` },
     openGraph: {
       title: `${store.n} - ${listing.categoryLabel}`,
