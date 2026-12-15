@@ -144,3 +144,41 @@ export async function sendRaw(body) {
 export async function forgetDelivery(svixId) {
   await getKvClient().del(`inbound:seen:${svixId}`);
 }
+
+/* ---------- "Reply STOP" (2026-12-15) ---------- */
+
+const STOP_WORD = /^(stop|unsubscribe|remove)( me)?( please)?[\s.!]*$/i;
+const STOP_MAX_CHARS = 300; // only short messages count as a STOP reply
+
+/** The text the sender wrote, without the quoted mail below it. */
+export function newText(mail) {
+  let t = String(mail?.text || '');
+  if (!t.trim() && mail?.html) {
+    t = String(mail.html)
+      .replace(/<blockquote[\s\S]*$/i, '')
+      .replace(/<(br|\/p|\/div)[^>]*>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ');
+  }
+  const lines = [];
+  for (const line of t.split(/\r?\n/)) {
+    if (/^\s*>/.test(line)) break;                               // quoted text
+    if (/^\s*On .{3,200}wrote:\s*$/i.test(line)) break;          // "On <date>, <name> wrote:"
+    if (/^\s*-{2,}\s*(Original Message|Forwarded)/i.test(line)) break;
+    if (/^\s*From:\s/i.test(line) && lines.some(l => l.trim())) break; // Outlook header block
+    lines.push(line);
+  }
+  return lines.join('\n').trim();
+}
+
+/**
+ * true when the mail is a STOP reply: the subject (without Re:/Fwd:) or the first line the sender wrote
+ * is "stop", "unsubscribe" or "remove" (any case), and the message is short.
+ */
+export function isStopReply(mail) {
+  const body = newText(mail);
+  if (body.length > STOP_MAX_CHARS) return false;
+  const subject = String(mail?.subject || '').replace(/^\s*((re|fw|fwd|aw)\s*:\s*)+/i, '').trim();
+  const first = (body.split(/\n/).find(l => l.trim()) || '').trim();
+  return STOP_WORD.test(subject) || STOP_WORD.test(first);
+}

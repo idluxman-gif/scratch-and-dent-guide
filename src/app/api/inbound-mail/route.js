@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { esc, sendEmail, ALERTS_FROM } from '@/lib/mail';
+import { esc, sendEmail, addStop, ALERTS_FROM } from '@/lib/mail';
 import {
   verifySignature, firstDelivery, forgetDelivery, countReceived, alertDue, takeForwardSlot,
-  allowedTarget, senderBlock, bareAddress, fetchReceived, sendRaw, INBOX_FROM, ALERT_AFTER,
+  allowedTarget, senderBlock, bareAddress, fetchReceived, sendRaw, isStopReply, INBOX_FROM, ALERT_AFTER,
 } from '@/lib/inboundMail';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +15,8 @@ export const dynamic = 'force-dynamic';
  *   reply-to = the original sender. Everything else is dropped without a send.
  * - Never forwards mail from our own domains or the lead mailbox (no loops), and at most
  *   FORWARD_MAX forwards a day, so spam cannot use up the Resend quota the claim emails need.
+ * - "Reply STOP": a short reply whose subject or first line is stop / unsubscribe / remove puts the sender
+ *   on the stop list (stop:{email}) at once, even past the forward cap. No auto-reply. The forward says [STOP applied].
  * The Vercel log gets only the result (never addresses or text).
  */
 export async function POST(request) {
@@ -50,7 +52,6 @@ export async function POST(request) {
   const block = senderBlock(data.from);
   if (block) { console.log(`inbound: dropped (${block})`); return NextResponse.json({ dropped: block }); }
   if (!lead) { console.log('inbound: dropped (no lead mailbox set)'); return NextResponse.json({ dropped: 'no lead mailbox' }); }
-  if (!(await takeForwardSlot())) { console.log('inbound: dropped (daily forward cap)'); return NextResponse.json({ dropped: 'cap' }); }
 
   let mail, attachments;
   try {
@@ -62,11 +63,17 @@ export async function POST(request) {
   }
 
   const sender = bareAddress(mail.from || data.from);
+  // "Reply STOP": apply before the forward cap, so a STOP always counts.
+  const stop = isStopReply(mail);
+  if (stop) { await addStop(sender, 'reply STOP'); console.log('inbound: STOP applied'); }
+
+  if (!(await takeForwardSlot())) { console.log('inbound: dropped (daily forward cap)'); return NextResponse.json({ dropped: 'cap', stop }); }
+
   const senderLabel = mail.headers?.from || sender;
   const subject = String(mail.subject || data.subject || '(no subject)').slice(0, 200);
   const auth = mail.authentication || {};
   const head = `<div style="font-family:system-ui,sans-serif;font-size:13px;color:#334155;border:1px solid #E2E8F0;border-radius:8px;padding:10px 14px;margin-bottom:16px">
-    <strong>Forwarded from ${esc(target)}</strong><br>
+    <strong>Forwarded from ${esc(target)}</strong>${stop ? ' &middot; <strong style="color:#B91C1C">STOP applied: this sender gets no more claim emails.</strong>' : ''}<br>
     From: ${esc(senderLabel)}<br>
     Date: ${esc(mail.created_at || data.created_at || '')}<br>
     SPF ${esc(auth.spf || '?')}, DKIM ${esc(auth.dkim || '?')}, DMARC ${esc(auth.dmarc || '?')}<br>
@@ -77,7 +84,7 @@ export async function POST(request) {
     from: INBOX_FROM,
     to: [lead],
     reply_to: sender,
-    subject: `[${target.split('@')[0]}@] ${subject}`,
+    subject: `${stop ? '[STOP applied] ' : ''}[${target.split('@')[0]}@] ${subject}`,
     html: head + bodyHtml,
     text: `Forwarded from ${target}\nFrom: ${senderLabel}\n\n${mail.text || ''}`,
   };
@@ -86,5 +93,5 @@ export async function POST(request) {
   if (!r.ok && files.length) r = await sendRaw(base); // attachments failed: send the text anyway
   console.log(`inbound: forward ${r.ok ? 'ok' : 'failed'}`);
   if (!r.ok) await forgetDelivery(request.headers.get('svix-id'));
-  return NextResponse.json(r.ok ? { forwarded: true } : { error: 'send failed' }, { status: r.ok ? 200 : 502 });
+  return NextResponse.json(r.ok ? { forwarded: true, stop } : { error: 'send failed', stop }, { status: r.ok ? 200 : 502 });
 }

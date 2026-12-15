@@ -47,6 +47,17 @@ export function claimSender() {
   return from;
 }
 
+/**
+ * Reply-To for claim emails and follow-ups. When the inbound webhook runs (RESEND_INBOUND_SECRET set),
+ * replies go to hello@scratchanddentguide.com: the webhook applies "Reply STOP" and forwards the rest
+ * to the lead mailbox with reply-to = the shop. Without the webhook: CLAIM_REPLY_TO / lead mailbox as before.
+ */
+export const INBOUND_REPLY_TO = 'hello@scratchanddentguide.com';
+export function claimReplyTo() {
+  if (process.env.RESEND_INBOUND_SECRET) return INBOUND_REPLY_TO;
+  return process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || undefined;
+}
+
 export function claimUrl(store) {
   return `${SITE_DOMAIN}/claim?shopId=${store.i}`;
 }
@@ -100,7 +111,7 @@ export async function sendClaimEmail(store, toEmail, { test = false, testTo = ''
   return sendEmail({
     from,
     to: test ? testTo : toEmail,
-    replyTo: process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || undefined,
+    replyTo: claimReplyTo(),
     subject: `${test ? '[TEST] ' : ''}${mail.subject}`,
     html: mail.html,
     text: mail.text,
@@ -375,7 +386,7 @@ export async function sendFollowup(store, toEmail, { test = false, testTo = '' }
   return sendEmail({
     from,
     to: test ? testTo : toEmail,
-    replyTo: process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || undefined,
+    replyTo: claimReplyTo(),
     subject: `${test ? '[TEST] ' : ''}${mail.subject}`,
     html: mail.html,
     text: mail.text,

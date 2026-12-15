@@ -4,7 +4,7 @@ import { esc, flagOn, sendEmail, addStop } from '@/lib/mail';
 import {
   DAILY_MAX, nyDate, nyWeekday, claimSender, nextCandidates, sendClaimEmail,
   checkHealth, shouldPause, shouldPauseFollowup, pause, recordSend,
-  followupCandidates, sendFollowup, recordFollowup, checkAddress, markBad,
+  followupCandidates, sendFollowup, recordFollowup, checkAddress, markBad, claimReplyTo,
 } from '@/lib/claimMail';
 import { inboundToday } from '@/lib/inboundMail';
 import { getOwnerTotals } from '@/lib/stats';
@@ -25,7 +25,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /** Where shop replies go: only the kind of address, never the address itself. */
 function replyToKind() {
-  const r = String(process.env.CLAIM_REPLY_TO || process.env.LEAD_NOTIFICATION_EMAIL_SAD || '').toLowerCase();
+  const r = String(claimReplyTo() || '').toLowerCase();
   const m = r.match(/@([^\s>]+)/);
   if (!m) return 'not set';
   return m[1] === 'scratchanddentguide.com' ? `${r.match(/([^\s<]+)@/)?.[1]}@scratchanddentguide.com (inbound webhook sees STOP)` : 'outside mailbox (inbound webhook does NOT see STOP)';
