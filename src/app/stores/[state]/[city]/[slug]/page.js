@@ -10,6 +10,7 @@ import PartnerOffer from '@/components/PartnerOffer';
 import OwnerClaimBox from '@/components/OwnerClaimBox';
 import { isPremium, getClaim } from '@/lib/premium';
 import { PhoneLink, OutboundLink, TrackedLink, StoreViewBeacon } from '@/components/TrackingLinks';
+import { DAYS, extrasFor, nearestStores, milesTo, formatMiles } from '@/lib/storeData';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,7 +58,14 @@ export default async function StorePage({ params }) {
 
   const stateName = stateNames[store.s];
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.n + ' ' + store.a)}`;
-  const otherStores = stores.filter(s => s.c === store.c && s.s === store.s && s.i !== store.i).slice(0, 4);
+  const extras = extrasFor(store.i);
+  // Same city: all of them (up to 8), nearest first when we have coordinates, else by review count.
+  const otherStores = stores
+    .filter(s => s.c === store.c && s.s === store.s && s.i !== store.i)
+    .map(s => ({ s, miles: milesTo(store, s) }))
+    .sort((a, b) => (a.miles ?? 1e9) - (b.miles ?? 1e9) || b.s.v - a.s.v)
+    .slice(0, 8);
+  const nearby = nearestStores(store, { limit: 5, maxMiles: 100 });
   const phoneHref = store.p ? `tel:${store.p.replace(/[^+\d]/g, '')}` : null;
 
   const jsonLd = {
@@ -74,6 +82,7 @@ export default async function StorePage({ params }) {
     "telephone": store.p,
     "url": store.w || `${domain}${getStorePath(store)}`,
     // No aggregateRating: the rating is Google's (copied March 2026), not reviews collected on this site.
+    ...(extras.g ? { "geo": { "@type": "GeoCoordinates", "latitude": extras.g[0], "longitude": extras.g[1] } } : {}),
     "image": "",
     "description": `${listing.categoryLabel} ${listing.singular} in ${store.c}, ${stateName}. ${listing.metaSavings}`,
   };
@@ -181,6 +190,30 @@ export default async function StorePage({ params }) {
                 </div>
               </div>
 
+              {extras.tc && (
+                <div style={{ background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 8, padding: '10px 14px', marginBottom: 16, fontSize: 14, color: '#92400E' }}>
+                  In March 2026 Google showed this store as temporarily closed. Call before you go.
+                </div>
+              )}
+
+              {/* Opening hours: Google, March 2026 (src/data/storeExtras.js) */}
+              {extras.h && (
+                <div style={{ marginBottom: 24 }}>
+                  <h2 style={{ fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 8 }}>Opening hours</h2>
+                  <table style={{ borderCollapse: 'collapse', fontSize: 14, color: '#0F172A', minWidth: 260 }}>
+                    <tbody>
+                      {DAYS.map((d, k) => (
+                        <tr key={d} style={{ borderBottom: '1px solid #F1F5F9' }}>
+                          <td style={{ padding: '5px 24px 5px 0', color: '#475569' }}>{d}</td>
+                          <td style={{ padding: '5px 0', fontWeight: 600 }}>{extras.h[k]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p style={{ fontSize: 12, color: '#64748B', margin: '8px 0 0' }}>Hours as Google showed them in March 2026. Hours change, so call to check before you go.</p>
+                </div>
+              )}
+
               {/* Google Maps Embed */}
               <div style={{ marginBottom: 24 }}>
                 <h2 style={{ fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 12 }}>Location</h2>
@@ -196,20 +229,6 @@ export default async function StorePage({ params }) {
                     title={`Map showing ${store.n} location`}
                   />
                 </div>
-              </div>
-
-              {/* About */}
-              <div style={{ marginBottom: 24 }}>
-                <h2 style={{ fontSize: 18, fontWeight: 700, color: '#0F172A', marginBottom: 12 }}>About {store.n}</h2>
-                <p style={{ fontSize: 15, color: '#444', lineHeight: 1.6 }}>
-                  {store.n} is a {listing.categoryLabel.toLowerCase()} {listing.singular} located in {store.c}, {stateName}.
-                  {listing.metaSavings}{' '}
-                  {store.v > 0
-                    ? <>With a {store.r}-star Google rating from {store.v.toLocaleString()} reviews (March 2026),
-                  this {listing.singular} is {store.r >= 4.5 ? 'one of the highest-rated' : 'a well-reviewed'}
-                  {listing.singular} in the {store.c} area.</>
-                    : <>Call the store to ask what is in stock today, and ask about the warranty and delivery.</>}
-                </p>
               </div>
 
               {/* Lead form: PremiumLeadForm for premium stores, QuoteForm for all others */}
@@ -246,7 +265,7 @@ export default async function StorePage({ params }) {
                 Other {listing.plural} in {store.c}
               </h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 16 }}>
-                {otherStores.map(other => (
+                {otherStores.map(({ s: other, miles }) => (
                   <Link key={other.i} href={getStorePath(other)}
                     style={{ background: '#fff', borderRadius: 12, overflow: 'hidden', textDecoration: 'none', color: 'inherit', border: '1px solid #e5e7eb' }}>
                     <div style={{ padding: 16 }}>
@@ -258,7 +277,27 @@ export default async function StorePage({ params }) {
                         </>) : <span style={{ color: '#666' }}>{other.c}</span>}
                       </div>
                       {other.p && <p style={{ fontSize: 13, color: '#64748B', margin: 0, display: 'flex', alignItems: 'center', gap: 4 }}><Phone size={12} color="#64748B"/>{other.p}</p>}
+                      {miles != null && <p style={{ fontSize: 12, color: '#047857', margin: '4px 0 0', fontWeight: 600 }}>{formatMiles(miles)} away</p>}
                     </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Nearest stores in other towns (straight-line distance from Google coordinates) */}
+          {nearby.length > 0 && (
+            <div style={{ marginBottom: 40 }}>
+              <h2 style={{ fontSize: 20, fontWeight: 700, color: '#0F172A', marginBottom: 6 }}>
+                Nearest {listing.plural} outside {store.c}
+              </h2>
+              <p style={{ fontSize: 13, color: '#64748B', margin: '0 0 14px' }}>Straight-line distance from {store.n}. Driving distance is longer.</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 12 }}>
+                {nearby.map(({ store: o, miles }) => (
+                  <Link key={o.i} href={getStorePath(o)}
+                    style={{ background: '#fff', borderRadius: 12, textDecoration: 'none', color: 'inherit', border: '1px solid #e5e7eb', padding: 14, display: 'block' }}>
+                    <h3 style={{ fontSize: 15, fontWeight: 700, margin: '0 0 4px', color: '#0F172A' }}>{o.n}</h3>
+                    <div style={{ fontSize: 13, color: '#64748B' }}>{o.c}, {o.s} &middot; <span style={{ color: '#047857', fontWeight: 600 }}>{formatMiles(miles)}</span></div>
                   </Link>
                 ))}
               </div>

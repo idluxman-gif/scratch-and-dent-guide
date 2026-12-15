@@ -2,6 +2,7 @@ import { stores, stateNames, getStateSlug, getCitySlug, getStoreSlug } from '@/d
 import { blogArticles } from './blog/blogData';
 import { siteConfig } from '@/config/site';
 import { TEMPLATE_DATES, storeDataDate, latest } from '@/data/pageDates';
+import { meetsSitemapBar } from '@/lib/storeData';
 
 // lastmod = the real last change of the page (src/data/pageDates.js), never "today".
 const d = (date) => new Date(`${date}T00:00:00Z`);
@@ -78,8 +79,9 @@ export default function sitemap() {
     }
   }
 
-  // Individual store pages
-  for (const store of stores) {
+  // Individual store pages: only those that pass the real-data bar (src/lib/storeData.js meetsSitemapBar).
+  // The others stay live and linked from city and state pages, with no noindex.
+  for (const store of stores.filter(meetsSitemapBar)) {
     routes.push({
       url: `${baseUrl}/stores/${getStateSlug(store.s)}/${getCitySlug(store.c)}/${getStoreSlug(store)}`,
       lastModified: d(latest(TEMPLATE_DATES.store, storeDataDate(store.i))),
