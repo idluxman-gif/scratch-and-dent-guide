@@ -1,6 +1,10 @@
 import { stores, stateNames, getStateSlug, getCitySlug, getStoreSlug } from '@/data/stores';
 import { blogArticles } from './blog/blogData';
 import { siteConfig } from '@/config/site';
+import { TEMPLATE_DATES, storeDataDate, latest } from '@/data/pageDates';
+
+// lastmod = the real last change of the page (src/data/pageDates.js), never "today".
+const d = (date) => new Date(`${date}T00:00:00Z`);
 
 export default function sitemap() {
   const baseUrl = siteConfig.domain;
@@ -9,7 +13,7 @@ export default function sitemap() {
   const routes = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: d(TEMPLATE_DATES.home),
       changeFrequency: 'weekly',
       priority: 1.0,
     },
@@ -18,7 +22,7 @@ export default function sitemap() {
   // Blog listing page
   routes.push({
     url: `${baseUrl}/blog`,
-    lastModified: new Date(),
+    lastModified: d(latest(TEMPLATE_DATES.blogIndex, ...blogArticles.map(a => a.updatedDate || a.publishDate))),
     changeFrequency: 'weekly',
     priority: 0.8,
   });
@@ -27,7 +31,7 @@ export default function sitemap() {
   for (const article of blogArticles) {
     routes.push({
       url: `${baseUrl}/blog/${article.slug}`,
-      lastModified: new Date(article.publishDate),
+      lastModified: d(latest(TEMPLATE_DATES.blogPost, article.updatedDate, article.publishDate)),
       changeFrequency: 'monthly',
       priority: 0.7,
     });
@@ -37,7 +41,7 @@ export default function sitemap() {
   for (const page of ['about', 'contact', 'privacy-policy', 'terms']) {
     routes.push({
       url: `${baseUrl}/${page}`,
-      lastModified: new Date(),
+      lastModified: d(TEMPLATE_DATES[page]),
       changeFrequency: 'monthly',
       priority: 0.4,
     });
@@ -48,7 +52,7 @@ export default function sitemap() {
   for (const stateCode of states) {
     routes.push({
       url: `${baseUrl}/stores/${getStateSlug(stateCode)}`,
-      lastModified: new Date(),
+      lastModified: d(latest(TEMPLATE_DATES.state, ...stores.filter(s => s.s === stateCode).map(s => storeDataDate(s.i)))),
       changeFrequency: 'weekly',
       priority: 0.8,
     });
@@ -67,7 +71,7 @@ export default function sitemap() {
       cityCombos.add(key);
       routes.push({
         url: `${baseUrl}/stores/${getStateSlug(store.s)}/${getCitySlug(store.c)}`,
-        lastModified: new Date(),
+        lastModified: d(latest(TEMPLATE_DATES.city, ...stores.filter(s => s.s === store.s && s.c === store.c).map(s => storeDataDate(s.i)))),
         changeFrequency: 'weekly',
         priority: 0.7,
       });
@@ -78,7 +82,7 @@ export default function sitemap() {
   for (const store of stores) {
     routes.push({
       url: `${baseUrl}/stores/${getStateSlug(store.s)}/${getCitySlug(store.c)}/${getStoreSlug(store)}`,
-      lastModified: new Date(),
+      lastModified: d(latest(TEMPLATE_DATES.store, storeDataDate(store.i))),
       changeFrequency: 'monthly',
       priority: 0.6,
     });
