@@ -48,8 +48,8 @@ export const siteConfig = {
     singular: "store",
     plural: "stores",
     // Used in hero badge and stat bar
-    savingsBadge: "💰 Save 30-70% on Major Appliances",
-    savingsRange: "30-70%",
+    savingsBadge: "New appliances with small dents, for less",
+    savingsRange: "often 20-50%",
     avgRating: "4.6",
     // Used in hero subtext and stat bar
     heroSubtext: "stores across",
@@ -58,7 +58,7 @@ export const siteConfig = {
     // Human-readable category name used in page titles
     categoryLabel: "Scratch & Dent Appliance",
     // Short phrase appended to city/state meta descriptions
-    metaSavings: "Save 30-70% on refrigerators, washers, dryers and more.",
+    metaSavings: "Discounted refrigerators, washers, dryers and more.",
     // Quote form items
     quoteFormItems: [
       "Refrigerator",

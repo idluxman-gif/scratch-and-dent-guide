@@ -54,8 +54,9 @@ export default function HomeGuide() {
           <h2 style={h2}>How much can you save?</h2>
           <p style={p}>
             There is no fixed discount. It depends on how big the damage is and where it is, how old the model is, and
-            the store. A typical range is about 20% to 50% below the regular price. Small marks get smaller discounts.
-            Big dents, older models and clearance units can go lower.
+            the store. Discounts are often around 20% to 50% below the regular price. That range is our own rough estimate
+            from shopping guides, not a promise. Small marks get smaller discounts. Big dents, older models
+            and clearance units can go lower.
           </p>
           <p style={{ ...p, margin: 0 }}>
             To see your real saving, look up the regular price of the same model number before you go. Then add delivery,

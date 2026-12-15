@@ -8,7 +8,7 @@ export const metadata = {
   alternates: { canonical: "/blog" },
   openGraph: {
     title: "Blog | Scratch & Dent Appliance Tips & Guides",
-    description: "Expert guides on buying discount appliances and saving 30-70% on major brands.",
+    description: "Guides on buying discount appliances and saving on major brands.",
     type: "website",
     url: "https://www.scratchanddentguide.com/blog",
   },

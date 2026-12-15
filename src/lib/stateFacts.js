@@ -51,7 +51,7 @@ export function getStateQuestions(f, { forwardOn = false } = {}) {
   }
   q.push({
     q: `How much can I save at scratch and dent stores in ${f.stateName}?`,
-    a: `A typical range is about 20% to 50% below the regular price. The size and place of the damage set the discount. Prices differ by store and by unit, so ask the store for the price of the unit you want.`,
+    a: `Discounts are often around 20% to 50% below the regular price (our rough estimate, not a promise). The size and place of the damage set the discount. Prices differ by store and by unit, so ask the store for the price of the unit you want.`,
   });
   q.push({
     q: `How do I check what a ${f.stateName} store has in stock?`,

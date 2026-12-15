@@ -27,7 +27,7 @@ export const articleContent = {
 <p><strong>Confirm the model number.</strong> Write it down and look up specs on your phone. Make sure the unit has the features you actually need &mdash; capacity, energy rating, dimensions, and so on.</p>
 
 <h2>The Pros and Cons</h2>
-<p>On the plus side, you&rsquo;re looking at significant savings of 30-70% on brand-new appliances, the same performance as their full-price counterparts, full manufacturer warranties in most cases, and the environmental benefit of keeping functional products out of landfills.</p>
+<p>On the plus side, you&rsquo;re looking at real savings on brand-new appliances (often around 20-50% below the regular price), the same performance as their full-price counterparts, full manufacturer warranties in most cases, and the environmental benefit of keeping functional products out of landfills.</p>
 <p>On the other hand, selection can be limited &mdash; you can&rsquo;t always find the exact model, color, or configuration you want. Many stores sell on a final-sale basis with no returns. Some cosmetic damage is noticeable on front-facing panels. And buying scratch and dent takes more legwork than clicking &ldquo;add to cart&rdquo; online.</p>
 
 <h2>When Should You Buy Scratch and Dent?</h2>
@@ -100,7 +100,7 @@ export const articleContent = {
 
 <h2>The Comparison at a Glance</h2>
 <p><strong>Condition:</strong> Scratch and dent units are new and unused with only cosmetic blemishes. Open-box units range from unused to lightly used. Refurbished units have been previously used or defective, then repaired.</p>
-<p><strong>Savings off retail:</strong> Scratch and dent delivers the deepest discounts at 30-70% off. Refurbished comes next at 40-60% off. Open box offers the smallest discount, typically 15-30% off.</p>
+<p><strong>Savings off retail:</strong> Scratch and dent can give the deepest discounts, often around 20-50% off. Refurbished comes next at 40-60% off. Open box offers the smallest discount, typically 15-30% off.</p>
 <p><strong>Warranty coverage:</strong> Scratch and dent typically includes the full manufacturer warranty. Open-box warranties vary widely by retailer. Refurbished units usually carry a limited warranty of 90 days to one year.</p>
 <p><strong>Risk level:</strong> Scratch and dent carries the lowest risk since the units are mechanically new. Open box is low to moderate. Refurbished carries the highest risk because the unit was previously faulty.</p>
 
@@ -157,7 +157,7 @@ export const articleContent = {
 <p>Beyond scratch and dent, a few other strategies work regardless of the calendar.</p>
 <p><strong>Floor models</strong> become available whenever stores update their showrooms, not just during sales events. Ask any time you visit &mdash; the worst they can say is no.</p>
 <p><strong>Open-box returns</strong> trickle into inventory constantly. Check the open-box or clearance sections at big-box stores every time you visit. For a deeper look at how these compare, see our guide on <a href="/blog/scratch-and-dent-vs-open-box-vs-refurbished">scratch and dent vs. open box vs. refurbished</a>.</p>
-<p><strong>Bundling</strong> works year-round at independent dealers. If you&rsquo;re buying two or more appliances, ask for a package discount. This strategy is especially effective at scratch and dent stores, where margins are already thin and sellers appreciate larger orders. Our guide on <a href="/blog/how-to-save-on-refrigerators-washers-dryers">how to save 30-70% on appliances</a> covers bundling and negotiation tactics in detail.</p>
+<p><strong>Bundling</strong> works year-round at independent dealers. If you&rsquo;re buying two or more appliances, ask for a package discount. This strategy is especially effective at scratch and dent stores, where margins are already thin and sellers appreciate larger orders. Our guide on <a href="/blog/how-to-save-on-refrigerators-washers-dryers">how to save on appliances</a> covers bundling and negotiation tactics in detail.</p>
 
 <h2>The Bottom Line</h2>
 <p>Strategic timing can save you 20% to 35% at traditional retailers. But if you want the deepest savings without watching the calendar, scratch and dent stores are the answer &mdash; 30% to 70% off, any day of the year.</p>
@@ -202,7 +202,7 @@ export const articleContent = {
 <p><strong>Be flexible on brands and colors.</strong> The shopper who insists on a specific model in a specific finish will have a harder time than the one who says, &ldquo;I need a French door fridge between 22 and 26 cubic feet, and I&rsquo;m open on brand.&rdquo; Flexibility is your leverage.</p>
 <p><strong>Visit on weekdays.</strong> Inventory often arrives mid-week, and weekday shoppers face less competition than weekend crowds. Some stores even offer slightly better deals during slow periods.</p>
 <p><strong>Buy multiple appliances together.</strong> If you need a fridge, range, and dishwasher, buying all three from the same store gives you negotiating power. Ask for a bundle discount &mdash; most independent dealers will work with you.</p>
-<p><strong>Bring measurements.</strong> Know the exact dimensions of the space where the appliance will go, including door clearances and hookup locations. Nothing kills a deal faster than buying a unit that doesn&rsquo;t fit. For a full walkthrough of what to check in-store, see our guide on <a href="/blog/how-to-save-on-refrigerators-washers-dryers">how to save 30-70% on appliances</a>.</p>
+<p><strong>Bring measurements.</strong> Know the exact dimensions of the space where the appliance will go, including door clearances and hookup locations. Nothing kills a deal faster than buying a unit that doesn&rsquo;t fit. For a full walkthrough of what to check in-store, see our guide on <a href="/blog/how-to-save-on-refrigerators-washers-dryers">how to save on appliances</a>.</p>
 
 <h2>Start Your Search</h2>
 <p>The easiest way to find scratch and dent stores in your area is our <a href="/">directory at ScratchAndDentGuide.com</a>. We&rsquo;ve done the legwork of identifying 728+ stores across 51 states so you don&rsquo;t have to guess which Google result is worth your time. Search by state, drill down to your city, and start saving.</p>
@@ -393,7 +393,7 @@ export const articleContent = {
 <h2>What to Expect From the Atlanta S&amp;D Scene</h2>
 <p>Atlanta&rsquo;s scratch and dent market is mature and competitive, which works in your favor as a shopper. Here&rsquo;s what you&rsquo;ll find.</p>
 <p><strong>Wide brand selection.</strong> Atlanta-area S&amp;D stores regularly stock Samsung, LG, Whirlpool, Maytag, KitchenAid, GE, Frigidaire, and Bosch. GE is particularly well-represented given that GE Appliances has deep historical ties to the region. Expect to find French door refrigerators, front-load washers and dryers, dishwashers, ranges, and occasionally specialty items like wine coolers and chest freezers.</p>
-<p><strong>Competitive pricing.</strong> Because multiple S&amp;D dealers serve the Atlanta metro, pricing tends to be aggressive. Stores compete for the same pool of customers, which pushes discounts toward the higher end of the 30-70% range. Don&rsquo;t hesitate to compare prices between two or three stores before committing &mdash; that competition benefits you.</p>
+<p><strong>Competitive pricing.</strong> Because multiple S&amp;D dealers serve the Atlanta metro, pricing tends to be aggressive. Stores compete for the same pool of customers, which can push discounts higher. Don&rsquo;t hesitate to compare prices between two or three stores before committing &mdash; that competition benefits you.</p>
 <p><strong>Mix of store types.</strong> The Atlanta market includes everything from polished showrooms with delivery service and store warranties to no-frills warehouse operations where you load your own truck. Both can offer great deals, but the shopping experience and support after the sale differ significantly. Decide what matters to you before you go.</p>
 
 <h2>Shopping Inside the Perimeter vs. Outside</h2>
@@ -455,7 +455,7 @@ export const articleContent = {
 <p><strong>Massive metro, massive demand.</strong> Greater Houston is home to over seven million people, making it one of the largest consumer markets in the country. That population drives enormous appliance retail volume, which in turn generates a steady stream of overstock, shipping damage, and returns flowing into discount channels. More volume in means more selection at S&amp;D stores.</p>
 <p><strong>Constant construction and turnover.</strong> Houston has led the nation in new home starts for years. Every new home needs appliances, and the construction pipeline &mdash; from master-planned communities in Katy and Pearland to urban infill projects inside the Loop &mdash; creates demand that keeps both retail and discount channels well-stocked. Add in the turnover from Houston&rsquo;s large renter population and you have a market that never runs dry.</p>
 <p><strong>Distribution infrastructure.</strong> Houston&rsquo;s port and highway network make it a logistics hub. Major appliance manufacturers route product through Texas distribution centers, and any unit that picks up cosmetic damage in transit is rerouted to local discount dealers rather than shipped further. Houston-area S&amp;D stores benefit from being close to the source.</p>
-<p><strong>No state income tax.</strong> This doesn&rsquo;t directly affect appliance pricing, but it means Houston residents keep more of their paychecks &mdash; and the savings from buying scratch and dent go even further. Texas does charge sales tax on appliances (6.25% state plus local), so the 30-70% discount from S&amp;D purchasing is a meaningful way to offset that cost.</p>
+<p><strong>No state income tax.</strong> This doesn&rsquo;t directly affect appliance pricing, but it means Houston residents keep more of their paychecks &mdash; and the savings from buying scratch and dent go even further. Texas does charge sales tax on appliances (6.25% state plus local), so the discount from S&amp;D buying is a meaningful way to offset that cost.</p>
 <p>New to scratch and dent shopping? Our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide</a> explains how it works, what the damage typically looks like, and why most units still carry the full manufacturer&rsquo;s warranty.</p>
 
 <h2>Navigating Houston&rsquo;s Spread-Out Market</h2>
@@ -560,7 +560,7 @@ export const articleContent = {
 
 <h2>Where to Find Scratch and Dent Appliances</h2>
 <p>There are several places to shop, and each offers a slightly different experience.</p>
-<p><strong>Dedicated scratch and dent stores</strong> are independent dealers that specialize in cosmetically imperfect appliances. They offer the deepest discounts (30-70% off), carry multiple brands, and typically have new inventory arriving weekly. These are the go-to destination for serious savings. We list more than 728 scratch and dent stores across all 50 states plus DC &mdash; browse them all in our <a href="/">store directory</a>.</p>
+<p><strong>Dedicated scratch and dent stores</strong> are independent dealers that specialize in cosmetically imperfect appliances. They often offer the deepest discounts, carry multiple brands, and typically have new inventory arriving weekly. These are the go-to destination for serious savings. We list more than 728 scratch and dent stores across all 50 states plus DC &mdash; browse them all in our <a href="/">store directory</a>.</p>
 <p><strong>Manufacturer outlet stores</strong> are operated by brands like Samsung, LG, and Whirlpool to sell their own cosmetically imperfect and discontinued models. Discounts are more modest (20-40%) but warranty coverage is straightforward.</p>
 <p><strong>Big-box retailer clearance sections</strong> at Home Depot, Lowe&rsquo;s, and Best Buy sometimes include scratch and dent units alongside open-box returns and floor models. Selection is inconsistent but worth checking.</p>
 <p><strong>Online retailers</strong> occasionally list scratch and dent appliances, though buying sight-unseen means you can&rsquo;t inspect the damage before purchasing. In-person shopping is strongly recommended for scratch and dent.</p>
@@ -905,7 +905,7 @@ export const articleContent = {
 
 <h2>Find Deals on Both</h2>
 <p>Whether you&rsquo;re shopping for floor models at your local big-box store or seeking deeper savings at a scratch and dent dealer, the inspection process matters. Our <a href="/blog/are-scratch-and-dent-appliances-worth-it">guide to whether scratch and dent is worth it</a> covers the fundamentals for any discount appliance purchase.</p>
-<p>And if you want the 30-70% savings that scratch and dent offers, browse our <a href="/">directory of 728+ stores across all 50 states</a> to find dealers in your area.</p>`,
+<p>And if you want the savings that scratch and dent offers, browse our <a href="/">directory of 728+ stores across all 50 states</a> to find dealers in your area.</p>`,
 
   "best-scratch-and-dent-stores-san-jose": `<p>San Jose sits at the heart of Silicon Valley, where the combination of high incomes, premium housing stock, and a culture of smart spending creates a surprisingly active scratch and dent appliance market. Buyers throughout Santa Clara County &mdash; from downtown San Jose to Cupertino, Sunnyvale, Santa Clara, and Milpitas &mdash; can find savings of 30&ndash;70% on premium brands like Bosch, Miele, LG, Samsung, and Sub-Zero at local and regional S&amp;D dealers.</p>
 
