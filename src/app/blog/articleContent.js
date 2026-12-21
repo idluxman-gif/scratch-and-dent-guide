@@ -419,9 +419,10 @@ export const articleContent = {
 <p>Whether you&rsquo;re buying a single dishwasher for a Sandy Springs condo or outfitting an entire kitchen for a Marietta flip, the Atlanta market has the inventory and the competition to get you an excellent deal. Start with our <a href="/">directory of 728+ stores across 51 states</a> and find stores near you today.</p>`,
 
   "best-scratch-and-dent-stores-houston": `<p>Houston&rsquo;s sheer size works in your favor when you&rsquo;re shopping for appliances on a budget. The nation&rsquo;s fourth-largest city has a sprawling metro area with millions of households, relentless new construction, and a high rate of housing turnover &mdash; all of which feed a healthy supply of scratch and dent appliances into the local market.</p>
-<p>If you know where to look and how to shop, you can often save around 20% to 50% on brand-new refrigerators, washers, dryers, dishwashers, and ranges from top brands. Here&rsquo;s your guide to the Houston scratch and dent scene.</p>
+<p>Discounts on scratch and dent appliances are often around 20% to 50% below the regular price. That range is our own rough estimate, not a promise. Below are all 13 Houston-area stores in our directory, where they are, and what to check before you buy.</p>
+<p>Want the store pages with opening hours and maps? See the <a href="/stores/texas/houston">Houston city page</a> (7 stores inside Houston) and the <a href="/stores/texas">Texas page</a> (all Texas stores).</p>
 <h2>Houston appliance outlets in our directory (13 stores)</h2>
-<p>Each store below is a real listing in our directory. The ratings and review counts come from Google. Each group is sorted with the most reviewed store first.</p>
+<p>Each store below is a real listing in our directory. The ratings and review counts come from Google (March 2026). Each group is sorted with the most reviewed store first. Stock changes every day, so call before you drive there.</p>
 
 <h3>Inside Houston (7 stores)</h3>
 <ul>
@@ -450,35 +451,36 @@ export const articleContent = {
 </ul>
 <p>Appliance Outlet Texas has 4 stores in this list: Houston (Hempstead Rd), Pasadena, Spring and Conroe. If one store does not have the model you need, call another one.</p>
 
-<h2>Why Houston Is Great for S&amp;D Shopping</h2>
-<p>Houston&rsquo;s appliance discount market benefits from several factors that most shoppers don&rsquo;t think about.</p>
-<p><strong>Massive metro, massive demand.</strong> Greater Houston is home to over seven million people, making it one of the largest consumer markets in the country. That population drives enormous appliance retail volume, which in turn generates a steady stream of overstock, shipping damage, and returns flowing into discount channels. More volume in means more selection at S&amp;D stores.</p>
-<p><strong>Constant construction and turnover.</strong> Houston has led the nation in new home starts for years. Every new home needs appliances, and the construction pipeline &mdash; from master-planned communities in Katy and Pearland to urban infill projects inside the Loop &mdash; creates demand that keeps both retail and discount channels well-stocked. Add in the turnover from Houston&rsquo;s large renter population and you have a market that never runs dry.</p>
-<p><strong>Distribution infrastructure.</strong> Houston&rsquo;s port and highway network make it a logistics hub. Major appliance manufacturers route product through Texas distribution centers, and any unit that picks up cosmetic damage in transit is rerouted to local discount dealers rather than shipped further. Houston-area S&amp;D stores benefit from being close to the source.</p>
-<p><strong>No state income tax.</strong> This doesn&rsquo;t directly affect appliance pricing, but it means Houston residents keep more of their paychecks &mdash; and the savings from buying scratch and dent go even further. Texas does charge sales tax on appliances (6.25% state plus local), so the discount from S&amp;D buying is a meaningful way to offset that cost.</p>
-<p>New to scratch and dent shopping? Our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide</a> explains how it works, what the damage typically looks like, and why most units still carry the full manufacturer&rsquo;s warranty.</p>
+<h2>Why Houston has many scratch and dent stores</h2>
+<p><strong>A large market.</strong> Houston is the fourth-largest city in the US, and the metro area has more than seven million people. Many homes and apartments means many appliance sales, and some units get marked in shipping or on the showroom floor.</p>
+<p><strong>A freight hub.</strong> The Port of Houston and the highway network move a lot of goods through the area.</p>
+<p><strong>Sales tax.</strong> Texas charges 6.25% state sales tax, and cities, counties and other local bodies can add up to 2% more (<a href="https://comptroller.texas.gov/taxes/sales/" target="_blank" rel="noopener noreferrer">Texas Comptroller</a>). Count it in the price when you compare.</p>
+<p>New to scratch and dent shopping? Our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide</a> explains how it works, what the damage looks like, and what to ask about the warranty.</p>
 
-<h2>Navigating Houston&rsquo;s Spread-Out Market</h2>
-<p>Houston is famously sprawling, and its scratch and dent stores are spread across the metro accordingly. Planning your shopping trip strategically saves time and gas.</p>
-<p><strong>The I-45 corridor</strong> running north-south through the metro is home to several established appliance dealers, particularly in the Greenspoint area heading north and along the south side toward Pasadena and League City.</p>
-<p><strong>West Houston and the Energy Corridor</strong> serve the Katy, Sugar Land, and Memorial-area markets. Stores in this zone tend to cater to newer suburban homes with more contemporary inventory &mdash; stainless steel finishes, French door fridges, smart-enabled washers.</p>
-<p><strong>Northeast Houston and Humble/Kingwood</strong> have dealers that serve the growing communities along the Highway 59 corridor. Inventory here often includes a good mix of mid-range and premium brands.</p>
-<p><strong>Southeast Houston and Clear Lake</strong> dealers serve the Pasadena, Deer Park, and NASA-area communities.</p>
-<p>The key lesson is that Houston is too big to limit yourself to one part of town. Stores twenty miles apart can have completely different inventory and pricing. A few phone calls before you leave the house will help you narrow down which stores are worth the drive.</p>
+<h2>Plan your trip: where the stores are</h2>
+<p>Houston is big, so group your visits by area. This is where the 13 stores in our list are:</p>
+<ul>
+<li><strong>North Freeway (I-45 North, inside the Beltway):</strong> Scratch N Dent Appliances and Appliance Barn - North Houston are both on the North Freeway. You can visit both in one trip.</li>
+<li><strong>Northwest (US-290 and the Beltway):</strong> Appliance Outlet Texas (Hempstead Rd), Scratch and Dent Appliances New &amp; Refurbished (Hoover St), Appliance Houston Discount Center (Pinemont Dr) and Acceptance Appliance Centers (North Sam Houston Pkwy W).</li>
+<li><strong>West, near Katy:</strong> Katy Discounted Appliances (Saums Rd).</li>
+<li><strong>Further north on I-45:</strong> Appliance Outlet Texas Spring, and two stores in Conroe.</li>
+<li><strong>Northeast:</strong> Appliances Factory CENTER in Humble (FM 1960).</li>
+<li><strong>Southeast:</strong> Appliance Outlet Texas and Appliances Center Texas in Pasadena.</li>
+</ul>
+<p>Stores far apart can have very different stock and prices. A few phone calls before you leave the house tell you which stores are worth the drive.</p>
 
-<h2>Tips for Shopping S&amp;D in Houston</h2>
-<p><strong>Call ahead &mdash; always.</strong> This matters in every city but especially in Houston, where driving across town can eat an hour or more. Call the store, ask if they have the type of appliance you need, ask about brands and approximate pricing, and confirm their hours. Scratch and dent inventory changes daily, so what you saw online last week may be gone today.</p>
-<p><strong>Plan a multi-store route.</strong> If you&rsquo;re buying a major appliance, it&rsquo;s worth visiting two or three stores in one trip. Map out stores along a single highway corridor so you can compare inventory and pricing without crisscrossing the metro. The competition between Houston dealers is fierce, and visiting multiple stores gives you pricing leverage.</p>
-<p><strong>Shop early in the week.</strong> New shipments often arrive Monday through Wednesday, and weekend crowds thin out the best inventory by Saturday afternoon. If you can shop Tuesday or Wednesday, you&rsquo;ll have more options and more elbow room.</p>
-<p><strong>Ask about delivery range.</strong> Houston&rsquo;s sprawl means delivery zones vary by store. Some dealers deliver across the entire metro for a flat fee. Others limit delivery to a certain radius or charge based on distance. A few are pickup-only. Confirm delivery terms before buying, especially if the store is far from your home.</p>
-<p><strong>Inspect carefully.</strong> Houston&rsquo;s humidity is worth considering when you&rsquo;re inspecting appliances. Check door gaskets and seals for any signs of moisture damage, especially on units that may have been stored in non-climate-controlled warehouses. Our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a> covers everything you should look at before paying.</p>
-<p><strong>Bring your measurements.</strong> Houston homes range from compact 1950s ranch houses to sprawling new-construction kitchens. Standard appliance dimensions don&rsquo;t fit every space. Measure your cutout before you leave home &mdash; width, height, depth, and clearance for door swing.</p>
-<p><strong>Negotiate on bundles.</strong> Houston&rsquo;s independent S&amp;D dealers are accustomed to negotiating, especially on multi-appliance purchases. If you&rsquo;re buying a full kitchen suite or a washer-dryer pair, ask for a package price. The worst they can say is no, and most won&rsquo;t.</p>
+<h2>Tips for shopping in Houston</h2>
+<p><strong>Call ahead.</strong> Ask if the store has the type of appliance you need, which brands, the price range, and the opening hours. Stock changes every day.</p>
+<p><strong>Compare two or three stores.</strong> Pick stores on one highway so you do not cross the whole metro. Comparing gives you a better idea of a fair price.</p>
+<p><strong>Go on a weekday if you can.</strong> This is our own advice: stores are often quieter, and you have more time to look at a unit closely.</p>
+<p><strong>Ask about delivery.</strong> Delivery zones and prices differ by store. Some stores are pickup only. Ask before you buy, especially if the store is far from your home.</p>
+<p><strong>Inspect carefully.</strong> Check door gaskets and seals, and look for rust or moisture marks on units that were stored in a warehouse. Our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">inspection checklist</a> lists what to look at before you pay. For appliance-specific checks, read our <a href="/blog/scratch-and-dent-refrigerator-buying-guide">refrigerator and freezer guide</a> and our <a href="/blog/scratch-and-dent-washer-dryer-guide">washer and dryer guide</a>.</p>
+<p><strong>Bring your measurements.</strong> Measure width, height and depth of the space, and the room the doors need to open.</p>
+<p><strong>Ask for a package price.</strong> If you buy two or more appliances, such as a washer and dryer pair, ask for one price for all of them.</p>
 
-<h2>What to Know About Warranties in Texas</h2>
-<p>Texas doesn&rsquo;t have specific state laws governing appliance warranties beyond standard consumer protection statutes, so your coverage comes from either the manufacturer or the retailer.</p>
-<p>The good news is that most scratch and dent appliances are new and qualify for the full manufacturer&rsquo;s warranty. Samsung, LG, Whirlpool, and GE all honor their standard warranties on cosmetically imperfect units sold through authorized channels. The key is confirming with the retailer that the warranty applies to the specific unit you&rsquo;re buying, and getting that in writing.</p>
-<p>If the manufacturer warranty doesn&rsquo;t apply, look for stores that offer their own warranty &mdash; 30, 60, or 90 days is common among reputable Houston dealers. Our guide to <a href="/blog/scratch-and-dent-appliances-near-me">finding S&amp;D stores near you</a> walks through the questions to ask and the red flags to watch for.</p>
+<h2>Warranties</h2>
+<p>Your cover comes from the manufacturer, from the store, or from both. Some scratch and dent units keep the full manufacturer warranty, and others do not. Ask the store which warranty applies to the unit you buy, for how long, and get it in writing on the receipt.</p>
+<p>A unit sold &ldquo;as is&rdquo; may come with no warranty at all. The <a href="https://consumer.ftc.gov/articles/warranties" target="_blank" rel="noopener noreferrer">FTC page on warranties</a> explains the basics. Our guide to <a href="/blog/scratch-and-dent-appliances-near-me">finding stores near you</a> lists more questions to ask.</p>
 
 <h2>Short answers</h2>
 <p><strong>Where are the scratch and dent appliance outlets in Houston?</strong> Most are on the north and northwest side, along I-45 and US-290. There are more in Spring, Conroe, Humble and Pasadena. The list above has all 13 stores in our directory.</p>
