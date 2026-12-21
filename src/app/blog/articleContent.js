@@ -1045,132 +1045,155 @@ export const articleContent = {
 <p>Whatever warranty terms apply, get them documented on your receipt or a separate warranty card. This makes any future warranty service claim straightforward. If a dealer can&rsquo;t or won&rsquo;t specify the warranty terms in writing, that&rsquo;s a reason for caution.</p>
 <p>For help finding authorized scratch and dent dealers with clear warranty practices, browse our <a href="/">directory of 728+ stores</a>. For more on what to look for before you buy, read our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">appliance inspection checklist</a>.</p>`,
 
-  "scratch-and-dent-refrigerator-buying-guide": `<p>Scratch and dent refrigerators are one of the best appliance deals available to consumers today &mdash; and refrigerators are the single best category to shop in the scratch and dent market. This guide covers everything you need to know about buying a scratch and dent refrigerator in 2026: typical savings, what to inspect, which brands to prioritize, and how to find the best deals near you.</p>
+  "scratch-and-dent-refrigerator-buying-guide": `<p>A scratch and dent refrigerator is a new fridge with a mark on the outside: a dent, a scratch or a scuff from shipping, the warehouse or the showroom floor. The parts that keep your food cold are new. This guide shows which damage you can ignore, which damage is a real risk, what to test in the store, and what to ask about delivery and the warranty. It also covers freezers. At the end you find stores in every state.</p>
 
-<h2>Why Refrigerators Are the Top S&amp;D Category</h2>
-<p><strong>High retail price creates big absolute savings.</strong> Mid-range refrigerators retail for $1,200&ndash;$2,500. Premium French door and counter-depth models run $2,500&ndash;$5,000. A 40&ndash;60% S&amp;D discount on those price points means $500&ndash;$2,000 in savings &mdash; more than almost any other appliance category.</p>
-<p><strong>Cosmetic damage rarely matters.</strong> A dent on the back, side, or even front panel of a refrigerator has zero effect on how it functions. Most refrigerators are against walls or in kitchen layouts where a side dent is never visible. The damage that earns the S&amp;D label rarely affects the appliance&rsquo;s actual performance.</p>
-<p><strong>Warranties are typically intact.</strong> Most S&amp;D refrigerators are new units with manufacturer warranties, including LG&rsquo;s 10-year inverter compressor warranty and Samsung&rsquo;s extended coverage on key components.</p>
+<p><strong>How much can you save?</strong> There is no fixed discount. Discounts are often around 20% to 50% below the regular price. That range is our own rough estimate, not a promise. The size and place of the damage, the age of the model and the store set the price. Look up the regular price of the same model number before you go, so you know your real saving.</p>
 
-<h2>What to Inspect Before Buying</h2>
-<p><strong>Door seals.</strong> Close the door on a piece of paper; if you can pull it out easily, the seal is compromised. A weak refrigerator seal causes constant compressor cycling, higher energy bills, and food spoilage.</p>
-<p><strong>Compressor.</strong> Listen for consistent, quiet operation. Irregular cycling, loud grinding, or intermittent sounds can indicate compressor issues. Ask the dealer to demonstrate the unit running for at least 10&ndash;15 minutes.</p>
-<p><strong>Interior dimensions.</strong> Measure your kitchen opening before shopping and bring those measurements. Standard vs. counter-depth vs. built-in configurations vary significantly, and the best deal in the world doesn&rsquo;t help if the unit doesn&rsquo;t fit.</p>
-<p><strong>Ice maker and water dispenser.</strong> If the unit has these, test them. Ice maker mechanisms are a common failure point, and if they&rsquo;re not working at the S&amp;D store, you should factor in repair costs or negotiate accordingly.</p>
-<p><strong>Cosmetic damage location.</strong> Where is the dent or scratch? If it&rsquo;s on the back panel, invisible once installed &mdash; pay less than they&rsquo;re asking. If it&rsquo;s on the front French door, decide whether it bothers you. The location of the damage should affect the price you&rsquo;re willing to pay.</p>
-
-<h2>Best Brands for S&amp;D Refrigerators</h2>
-<p><strong>LG</strong> is widely considered the best value in mid-to-premium refrigerators and has excellent S&amp;D availability. Their InstaView Door-in-Door and French door models are particularly popular. LG&rsquo;s 10-year compressor warranty offers meaningful protection.</p>
-<p><strong>Samsung</strong> is excellent on features (Family Hub, FlexZone, convertible crisper drawers) and reliable on quality. Strong S&amp;D availability across the country.</p>
-<p><strong>Whirlpool and Maytag</strong> are the most widely available brands in S&amp;D stores nationwide. Solid reliability, good parts availability, reasonable price points for the category.</p>
-<p><strong>Bosch</strong> counter-depth refrigerators are among the best available at any price and appear regularly in S&amp;D inventory at significant discounts from their $2,500&ndash;$4,000 retail prices.</p>
-
-<h2>Where to Find S&amp;D Refrigerators</h2>
-<p>Browse our <a href="/">directory of 728+ scratch and dent stores across all 50 states</a> to find dealers near you. For more on buying scratch and dent appliances in general, see our <a href="/blog/are-scratch-and-dent-appliances-worth-it">complete guide to whether S&amp;D is worth it</a>.</p>
-<h2>Where to buy scratch and dent refrigerators near you</h2>
-<p>Our directory lists 728 scratch and dent and discount appliance stores in 51 states. Most of them sell refrigerators. Stock changes every day, so call the store before you drive there. These are the 10 states with the most stores in our directory:</p>
+<h2>Damage you can usually ignore</h2>
 <ul>
-<li><a href="/stores/georgia"><strong>Georgia</strong></a>: 53 stores. Most reviewed: <a href="/stores/georgia/savannah/livingood-s-appliance-and-bedding">Livingood&rsquo;s - Appliance and Bedding</a> (Savannah, 4.7 stars, 807 Google reviews); <a href="/stores/georgia/conyers/appliances-4-less-conyers">Appliances 4 Less Conyers</a> (Conyers, 5 stars, 683 Google reviews).</li>
-<li><a href="/stores/florida"><strong>Florida</strong></a>: 48 stores. Most reviewed: <a href="/stores/florida/fort-myers/good-deals-appliances">Good Deals Appliances</a> (Fort Myers, 4.9 stars, 2,827 Google reviews); <a href="/stores/florida/st-petersburg/american-appliance-inc">American Appliance Inc</a> (St. Petersburg, 4.6 stars, 1,202 Google reviews).</li>
-<li><a href="/stores/new-york"><strong>New York</strong></a>: 44 stores. Most reviewed: <a href="/stores/new-york/brooklyn/aj-madison-home-kitchen-appliances-showroom">AJ Madison Home &amp; Kitchen Appliances Showroom</a> (Brooklyn, 4.4 stars, 6,906 Google reviews); <a href="/stores/new-york/new-york/p-c-richard-son">P.C. Richard &amp; Son</a> (New York, 4.9 stars, 4,822 Google reviews).</li>
-<li><a href="/stores/alabama"><strong>Alabama</strong></a>: 42 stores. Most reviewed: <a href="/stores/alabama/birmingham/lewie-s-appliance-sales-service">Lewie&rsquo;s Appliance Sales &amp; Service</a> (Birmingham, 4.9 stars, 2,331 Google reviews); <a href="/stores/alabama/birmingham/mr-appliance-over-the-mountain">Mr. Appliance Over the Mountain</a> (Birmingham, 4.8 stars, 1,934 Google reviews).</li>
-<li><a href="/stores/california"><strong>California</strong></a>: 42 stores. Most reviewed: <a href="/stores/california/sacramento/appliance-warehouse">Appliance Warehouse</a> (Sacramento, 4.6 stars, 1,627 Google reviews); <a href="/stores/california/los-angeles/kim-s-home-center">Kim&rsquo;s Home Center</a> (Los Angeles, 4.2 stars, 1,620 Google reviews).</li>
-<li><a href="/stores/new-jersey"><strong>New Jersey</strong></a>: 38 stores. Most reviewed: <a href="/stores/new-jersey/paramus/p-c-richard-son">P.C. Richard &amp; Son</a> (Paramus, 4.8 stars, 3,766 Google reviews); <a href="/stores/new-jersey/wayne/handler-appliance-inc">Handler Appliance Inc</a> (Wayne, 4.9 stars, 1,292 Google reviews).</li>
-<li><a href="/stores/missouri"><strong>Missouri</strong></a>: 34 stores. Most reviewed: <a href="/stores/missouri/st-charles/happys-appliances-mattresses-outlet">Happys Appliances &amp; Mattresses Outlet</a> (St Charles, 4.8 stars, 2,632 Google reviews); <a href="/stores/missouri/st-louis/st-louis-appliance-outlet">St. Louis Appliance Outlet</a> (St. Louis, 4.2 stars, 1,879 Google reviews).</li>
-<li><a href="/stores/louisiana"><strong>Louisiana</strong></a>: 30 stores. Most reviewed: <a href="/stores/louisiana/lafayette/appliances-4-less">Appliances 4 Less</a> (Lafayette, 5 stars, 1,001 Google reviews); <a href="/stores/louisiana/baton-rouge/appliances-4-less-baton-rouge-discount-appliances-scratch-and-dent-appliances">Appliances 4 Less Baton Rouge - Discount Appliances &amp; Scratch and Dent Appliances</a> (Baton Rouge, 4.9 stars, 871 Google reviews).</li>
-<li><a href="/stores/texas"><strong>Texas</strong></a>: 29 stores. Most reviewed: <a href="/stores/texas/arlington/texas-appliance">Texas Appliance</a> (Arlington, 4.8 stars, 1,306 Google reviews); <a href="/stores/texas/houston/scratch-n-dent-appliances">Scratch N Dent Appliances</a> (Houston, 4.6 stars, 1,031 Google reviews).</li>
-<li><a href="/stores/arizona"><strong>Arizona</strong></a>: 26 stores. Most reviewed: <a href="/stores/arizona/mesa/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Mesa, 4.8 stars, 7,525 Google reviews); <a href="/stores/arizona/glendale/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Glendale, 4.8 stars, 5,491 Google reviews).</li>
+<li><strong>A dent or scratch on a side panel that will sit against a wall or a cabinet.</strong> Nobody sees it after you install the fridge.</li>
+<li><strong>Marks on the back cover</strong>, if the cover is not pushed in onto the parts behind it.</li>
+<li><strong>Light scratches on the doors</strong>, if you can live with the look. They do not change how the fridge works.</li>
+<li><strong>A missing toe grille (the vent cover at the bottom front)</strong>, if the store can order the part. Ask the price first.</li>
 </ul>
-<p>Not in this list? Pick your state on the <a href="/">home page</a>, or read <a href="/blog/find-scratch-and-dent-stores-near-me">how to find stores near you</a>.</p>
+
+<h2>Damage that can be a real problem</h2>
+<p>This list is our own advice. A fridge works with a sealed system: the compressor at the bottom back, and thin tubes that carry the cooling liquid. Damage near those parts is the damage that matters.</p>
+<ul>
+<li><strong>A deep crease or a sharp dent on the back or near the bottom back.</strong> The compressor and its tubes sit there. A hit hard enough to crease the metal could have bent a tube. Ask to see the unit running and cold, and pass if it is not.</li>
+<li><strong>A door that does not close by itself or does not line up.</strong> A bent hinge or a twisted door lets warm air in. The fridge then runs all the time.</li>
+<li><strong>A torn, flat or loose door seal (the rubber gasket).</strong> A common test: close the door on a sheet of paper or a dollar bill, half in and half out. If it slides out with no pull, the seal is weak at that spot. Try a few spots around each door.</li>
+<li><strong>A cracked inner liner, broken shelves or a cracked drawer.</strong> These are not dangerous, but parts cost money. Add the price of the parts to the deal.</li>
+<li><strong>Damage to the water dispenser or the ice maker.</strong> These are the parts that fail most often on any fridge. If the unit has them, ask to see them work.</li>
+</ul>
+
+<h2>What to test in the store</h2>
+<ol>
+<li>Ask if the unit is plugged in and cold. A unit that has run for some hours should feel cold inside.</li>
+<li>Listen. A quiet hum and a fan are normal. Loud knocking or grinding is not.</li>
+<li>Open and close every door and drawer. Each door should close and seal on its own.</li>
+<li>Do the paper test on the door seals.</li>
+<li>Check that all shelves, bins, the manual and the parts for the water line are in the box or the fridge.</li>
+<li>Find the model number (a label inside the fridge) and search it on the <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener noreferrer">U.S. Consumer Product Safety Commission recall list</a>.</li>
+<li>Look for the yellow EnergyGuide label. The Federal Trade Commission requires it on new refrigerators and freezers. It shows the estimated yearly energy cost, so you can compare models (<a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/energy-water-use-labeling-consumer" target="_blank" rel="noopener noreferrer">FTC Energy Labeling Rule</a>). If the label is gone, ask for the model number and look it up.</li>
+<li>Check for the ENERGY STAR mark. ENERGY STAR says certified refrigerators are about 9% more energy efficient than models that only meet the federal minimum (<a href="https://www.energystar.gov/products/refrigerators" target="_blank" rel="noopener noreferrer">ENERGY STAR</a>).</li>
+</ol>
+
 <h2>Measure before you go</h2>
 <ul>
-<li><strong>The space.</strong> Measure width, height and depth of the opening. Leave about 1 inch above and behind the fridge for air, or the space that the manual asks for.</li>
-<li><strong>Standard or counter-depth.</strong> A standard-depth fridge sticks out past the counter. A counter-depth model is about 24 to 25 inches deep without the doors, so it sits almost flush with the cabinets.</li>
-<li><strong>Doors.</strong> Check that the doors can open fully next to a wall or island, so you can pull out the drawers.</li>
-<li><strong>The way in.</strong> Measure your front door, halls and the kitchen door. Some doors and handles come off for the move.</li>
-<li><strong>Water line.</strong> An ice maker or water dispenser needs a water line behind the fridge. Without one, the ice maker will not work.</li>
+<li><strong>The space.</strong> Measure width, height and depth of the opening. The install manual for the model tells you how much air space it needs above, behind and at the sides.</li>
+<li><strong>Standard or counter-depth.</strong> A standard-depth fridge sticks out past the counter. A counter-depth model sits almost flush with the cabinets.</li>
+<li><strong>Door swing.</strong> Check that the doors can open wide enough next to a wall or an island to pull out the drawers.</li>
+<li><strong>The way in.</strong> Measure the front door, the halls and the kitchen door. Ask the store if the doors and handles come off for the move.</li>
+<li><strong>Water line.</strong> An ice maker or a water dispenser needs a water line behind the fridge.</li>
 </ul>
 
-<h2>Questions to ask the store</h2>
+<h2>Delivery and install</h2>
 <ul>
-<li>Is this unit new (cosmetic damage only), or is it used or refurbished?</li>
-<li>Does the manufacturer warranty apply, including the sealed system (compressor)?</li>
-<li>Can I see it running and cold? Does the ice maker work?</li>
-<li>Where exactly is the damage? Will it show in my kitchen?</li>
-<li>What does delivery cost? Do you take the old fridge away?</li>
-</ul>
-<p><strong>After delivery:</strong> if the fridge was moved on its side, let it stand upright before you plug it in. The manual says how long. Then wait until it is cold before you put food in.</p>
-
-<h2>Short answers</h2>
-<p><strong>Is a scratch and dent fridge a good buy?</strong> Yes, when the damage is only on the outside and the warranty applies. A dent on the side often goes between cabinets, where nobody sees it.</p>
-<p><strong>How much do I save?</strong> Stores often price scratch and dent refrigerators 10 to 50 percent below the normal price. Big dents on the front doors get the biggest discounts.</p>
-<p><strong>Can I return it?</strong> Many scratch and dent sales are final. Ask before you pay, and get the answer on the receipt.</p>`,
-
-  "scratch-and-dent-washer-dryer-guide": `<p>Scratch and dent washers and dryers are among the most cost-effective appliances you can buy in the discount market. Front-load washer-dryer sets can run $2,000&ndash;$3,500 new for quality models; at S&amp;D prices, that same equipment regularly sells for $900&ndash;$1,800. Here&rsquo;s what you need to know before buying a scratch and dent washer or dryer.</p>
-
-<h2>Why Washers and Dryers Are Excellent S&amp;D Buys</h2>
-<p><strong>High retail prices, significant absolute savings.</strong> Quality front-load washers retail for $800&ndash;$1,500 individually. A set at 40% off saves $650&ndash;$1,200 compared to buying new &mdash; meaningful money in any household budget.</p>
-<p><strong>Cosmetic damage is almost always irrelevant.</strong> A dent on the side or back panel of a washer or dryer is hidden by cabinetry, the adjacent appliance, or simply by placement in a laundry room. Most scratch and dent washers and dryers have damage that is never visible once installed.</p>
-<p><strong>Matching pairs.</strong> Buying a matching washer and dryer set creates negotiating leverage. Most S&amp;D dealers will offer better combined pricing on a pair than on two separate units, and buying a matched set saves you from mismatched aesthetics.</p>
-
-<h2>Washers: What to Inspect</h2>
-<p><strong>Drum seal.</strong> Open the door and inspect the rubber gasket ring around the drum opening. Tears, cracks, or deformation in the gasket lead to water leaks &mdash; a serious problem in a laundry room. This is the most important thing to check on any front-load washer.</p>
-<p><strong>Spin cycle.</strong> Ask the dealer to run the machine through at least a short wash-and-spin cycle. Vibration during spin is normal; severe shaking or loud grinding is not. Confirm the machine levels properly in the store.</p>
-<p><strong>Control panel and dispensers.</strong> Test all cycle selections and confirm the detergent, fabric softener, and bleach dispensers are intact. Cracked or missing dispenser trays are a minor but annoying repair.</p>
-<p><strong>Drain pump filter.</strong> Ask whether the drain pump filter has been cleaned. Clogged filters are a common source of odor and drainage problems in S&amp;D units that have been warehoused for a period.</p>
-
-<h2>Dryers: What to Inspect</h2>
-<p><strong>Drum and seal.</strong> Inspect the drum for any dents that could catch fabric, and check the door seal for integrity. A compromised dryer door seal reduces efficiency significantly.</p>
-<p><strong>Heat.</strong> Ask the dealer to run the dryer and confirm it&rsquo;s heating properly. Gas dryers should ignite consistently; electric dryers should heat evenly. Check that the vent connection point is intact and the right size for your installation.</p>
-<p><strong>Control panel.</strong> Test all cycle selections. Dryers are mechanically simpler than washers, so the control panel is the most likely failure point on any electronic model.</p>
-
-<h2>Best Brands for S&amp;D Washers and Dryers</h2>
-<p><strong>LG</strong> TurboWash front-load washers and dryers are among the most popular S&amp;D items in the country. Excellent reliability, consistent warranty coverage, and strong availability at S&amp;D dealers nationwide.</p>
-<p><strong>Samsung</strong> AddWash and front-load models appear regularly in S&amp;D inventory. Solid feature set and good reliability record.</p>
-<p><strong>Whirlpool and Maytag</strong> are the most widely available and easiest to service. Good value at the mid-range price point with consistent S&amp;D availability.</p>
-<p><strong>Speed Queen</strong> is worth specifically seeking out if you encounter it at S&amp;D prices. Legendary commercial-grade durability, typically retails high, and at S&amp;D discount represents exceptional value for buyers who want appliances that last 20+ years.</p>
-
-<h2>Find S&amp;D Washers and Dryers Near You</h2>
-<p>Browse our <a href="/">directory of 728+ scratch and dent stores</a> to find dealers in your area. For full inspection guidance on any appliance purchase, see our <a href="/blog/how-to-inspect-scratch-and-dent-appliances">step-by-step inspection checklist</a>.</p>
-<h2>Where to buy scratch and dent washers and dryers near you</h2>
-<p>Our directory lists 728 scratch and dent and discount appliance stores in 51 states. Most of them sell washers and dryers. Stock changes every day, so call the store before you drive there. These are the 10 states with the most stores in our directory:</p>
-<ul>
-<li><a href="/stores/georgia"><strong>Georgia</strong></a>: 53 stores. Most reviewed: <a href="/stores/georgia/savannah/livingood-s-appliance-and-bedding">Livingood&rsquo;s - Appliance and Bedding</a> (Savannah, 4.7 stars, 807 Google reviews); <a href="/stores/georgia/conyers/appliances-4-less-conyers">Appliances 4 Less Conyers</a> (Conyers, 5 stars, 683 Google reviews).</li>
-<li><a href="/stores/florida"><strong>Florida</strong></a>: 48 stores. Most reviewed: <a href="/stores/florida/fort-myers/good-deals-appliances">Good Deals Appliances</a> (Fort Myers, 4.9 stars, 2,827 Google reviews); <a href="/stores/florida/st-petersburg/american-appliance-inc">American Appliance Inc</a> (St. Petersburg, 4.6 stars, 1,202 Google reviews).</li>
-<li><a href="/stores/new-york"><strong>New York</strong></a>: 44 stores. Most reviewed: <a href="/stores/new-york/brooklyn/aj-madison-home-kitchen-appliances-showroom">AJ Madison Home &amp; Kitchen Appliances Showroom</a> (Brooklyn, 4.4 stars, 6,906 Google reviews); <a href="/stores/new-york/new-york/p-c-richard-son">P.C. Richard &amp; Son</a> (New York, 4.9 stars, 4,822 Google reviews).</li>
-<li><a href="/stores/alabama"><strong>Alabama</strong></a>: 42 stores. Most reviewed: <a href="/stores/alabama/birmingham/lewie-s-appliance-sales-service">Lewie&rsquo;s Appliance Sales &amp; Service</a> (Birmingham, 4.9 stars, 2,331 Google reviews); <a href="/stores/alabama/birmingham/mr-appliance-over-the-mountain">Mr. Appliance Over the Mountain</a> (Birmingham, 4.8 stars, 1,934 Google reviews).</li>
-<li><a href="/stores/california"><strong>California</strong></a>: 42 stores. Most reviewed: <a href="/stores/california/sacramento/appliance-warehouse">Appliance Warehouse</a> (Sacramento, 4.6 stars, 1,627 Google reviews); <a href="/stores/california/los-angeles/kim-s-home-center">Kim&rsquo;s Home Center</a> (Los Angeles, 4.2 stars, 1,620 Google reviews).</li>
-<li><a href="/stores/new-jersey"><strong>New Jersey</strong></a>: 38 stores. Most reviewed: <a href="/stores/new-jersey/paramus/p-c-richard-son">P.C. Richard &amp; Son</a> (Paramus, 4.8 stars, 3,766 Google reviews); <a href="/stores/new-jersey/wayne/handler-appliance-inc">Handler Appliance Inc</a> (Wayne, 4.9 stars, 1,292 Google reviews).</li>
-<li><a href="/stores/missouri"><strong>Missouri</strong></a>: 34 stores. Most reviewed: <a href="/stores/missouri/st-charles/happys-appliances-mattresses-outlet">Happys Appliances &amp; Mattresses Outlet</a> (St Charles, 4.8 stars, 2,632 Google reviews); <a href="/stores/missouri/st-louis/st-louis-appliance-outlet">St. Louis Appliance Outlet</a> (St. Louis, 4.2 stars, 1,879 Google reviews).</li>
-<li><a href="/stores/louisiana"><strong>Louisiana</strong></a>: 30 stores. Most reviewed: <a href="/stores/louisiana/lafayette/appliances-4-less">Appliances 4 Less</a> (Lafayette, 5 stars, 1,001 Google reviews); <a href="/stores/louisiana/baton-rouge/appliances-4-less-baton-rouge-discount-appliances-scratch-and-dent-appliances">Appliances 4 Less Baton Rouge - Discount Appliances &amp; Scratch and Dent Appliances</a> (Baton Rouge, 4.9 stars, 871 Google reviews).</li>
-<li><a href="/stores/texas"><strong>Texas</strong></a>: 29 stores. Most reviewed: <a href="/stores/texas/arlington/texas-appliance">Texas Appliance</a> (Arlington, 4.8 stars, 1,306 Google reviews); <a href="/stores/texas/houston/scratch-n-dent-appliances">Scratch N Dent Appliances</a> (Houston, 4.6 stars, 1,031 Google reviews).</li>
-<li><a href="/stores/arizona"><strong>Arizona</strong></a>: 26 stores. Most reviewed: <a href="/stores/arizona/mesa/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Mesa, 4.8 stars, 7,525 Google reviews); <a href="/stores/arizona/glendale/spencer-s-tv-appliance">Spencer&rsquo;s TV &amp; Appliance</a> (Glendale, 4.8 stars, 5,491 Google reviews).</li>
-</ul>
-<p>Not in this list? Pick your state on the <a href="/">home page</a>, or read <a href="/blog/find-scratch-and-dent-stores-near-me">how to find stores near you</a>.</p>
-<h2>Measure before you go</h2>
-<ul>
-<li><strong>Width.</strong> Most full-size washers and dryers are about 27 inches wide. Compact models are about 24 inches wide. Measure your space and add about 1 inch on each side.</li>
-<li><strong>Depth.</strong> Measure the depth with the door open. Front-load doors need space to swing. Leave about 4 to 6 inches behind the dryer for the vent and hoses.</li>
-<li><strong>Power and gas.</strong> An electric dryer in the US needs a 240-volt outlet. A gas dryer needs a gas line and a standard 120-volt outlet. Check which one your laundry room has before you buy.</li>
-<li><strong>Venting.</strong> Most dryers use a 4-inch vent duct to the outside. A ventless (heat pump) dryer needs no duct, but it costs more.</li>
-<li><strong>Stacking.</strong> You can stack many front-load pairs, but only with the stacking kit that the maker lists for that model. Ask if the store has the kit.</li>
-<li><strong>Doors and stairs.</strong> Measure the doors and halls on the way to the laundry room.</li>
+<li>Ask what delivery, install and haul-away of your old fridge cost. Add it to the price.</li>
+<li>Ask how the store moves the fridge. If it travelled on its side, let it stand upright before you plug it in. The manual says how long.</li>
+<li>After you plug it in, wait until it is cold before you put food in. The manual says how long that takes.</li>
+<li>Check the fridge when it arrives, before the driver leaves. New damage from delivery is easier to fix at that moment.</li>
 </ul>
 
-<h2>Questions to ask the store</h2>
+<h2>Warranty points</h2>
 <ul>
-<li>Is this unit new (cosmetic damage only), or is it used or refurbished?</li>
-<li>Does the manufacturer warranty apply? If not, what store warranty do I get?</li>
-<li>Can you run a short cycle for me? (For a dryer: does it heat?)</li>
-<li>Do you sell the matching washer or dryer, and do you give a price for the pair?</li>
-<li>What does delivery and hookup cost? Do you take the old unit away?</li>
-<li>Are the hoses, power cord and shipping bolts included or removed? (A new front-load washer has shipping bolts in the back. They must come out before you use it.)</li>
+<li><strong>Ask if the manufacturer warranty applies</strong> to this unit, and get the answer on the receipt. Some scratch and dent units keep it, others do not.</li>
+<li><strong>Ask about the sealed system.</strong> Many brands cover the compressor and the cooling tubes for longer than the rest of the fridge. Read the warranty sheet for this model.</li>
+<li><strong>The dent is not covered.</strong> A warranty covers parts and repairs, not the damage you saw when you bought it.</li>
+<li><strong>&ldquo;As is&rdquo; sales.</strong> A unit sold &ldquo;as is&rdquo; may come with no warranty at all. Some states do not allow &ldquo;as is&rdquo; sales of consumer products. See the <a href="https://consumer.ftc.gov/articles/warranties" target="_blank" rel="noopener noreferrer">FTC page on warranties</a>.</li>
+<li><strong>Returns.</strong> Many scratch and dent sales are final. Ask before you pay.</li>
+</ul>
+
+<h2>Scratch and dent freezers</h2>
+<p>Chest and upright freezers often show up in scratch and dent stores. The same checks apply, plus these (our own advice):</p>
+<ul>
+<li><strong>Chest freezers:</strong> on many models the cooling tubes run just inside the outer walls. A deep crease in a side wall can pinch a tube. Small dents are usually fine; sharp creases are a reason to pass.</li>
+<li><strong>The lid or door seal</strong> must close all the way round. Do the paper test.</li>
+<li><strong>Hinges and the lid balance:</strong> a chest freezer lid should stay open on its own and close flat.</li>
+<li><strong>Garage use:</strong> if the freezer goes in a garage, check that the manual allows it. Some models are not made for very cold or very hot rooms.</li>
 </ul>
 
 <h2>Short answers</h2>
-<p><strong>Is a scratch and dent washer a good buy?</strong> Yes, when the damage is only on the outside and the warranty applies. The sides of a washer are usually hidden next to the dryer or a wall.</p>
-<p><strong>How much do I save?</strong> Stores often price scratch and dent laundry units 10 to 50 percent below the normal price. The discount depends on where the damage is and how big it is. Compare with the normal price of the same model number online.</p>
-<p><strong>Can I return it?</strong> Many scratch and dent sales are final. Ask before you pay, and get the answer on the receipt.</p>`,
+<p><strong>Is a scratch and dent fridge a good buy?</strong> It can be, when the damage is only on the outside, the unit runs cold, and you know what warranty you get.</p>
+<p><strong>Which damage should I walk away from?</strong> Deep creases near the back or bottom back, a door that does not close and seal, and a unit the store cannot show running.</p>
+<p><strong>Are &ldquo;near me&rdquo; stores listed?</strong> Yes. Pick your state or city below. Each store page has the address, phone, opening hours (when Google listed them) and a map.</p>
+<p>Buying a washer or dryer too? Read our <a href="/blog/scratch-and-dent-washer-dryer-guide">scratch and dent washer and dryer guide</a>. For checks that apply to every appliance, see <a href="/blog/how-to-inspect-scratch-and-dent-appliances">how to inspect a scratch and dent appliance</a>.</p>`,
+
+  "scratch-and-dent-washer-dryer-guide": `<p>A scratch and dent washer or dryer is a new machine with a mark on the outside: a dent, a scratch or a scuff from shipping, the warehouse or the showroom floor. This guide shows which damage you can ignore, which damage is a real risk for a washer or a dryer, what to test in the store, and what to check at delivery: shipping bolts, hoses, power, gas and the dryer vent. At the end you find stores in every state.</p>
+
+<p><strong>How much can you save?</strong> There is no fixed discount. Discounts are often around 20% to 50% below the regular price. That range is our own rough estimate, not a promise. The size and place of the damage, the age of the model and the store set the price. A matching washer and dryer pair is a good moment to ask for a better price on both.</p>
+
+<h2>Damage you can usually ignore</h2>
+<ul>
+<li><strong>A dent on a side panel.</strong> The sides of a washer and a dryer usually sit next to each other or against a wall.</li>
+<li><strong>Scratches on the top</strong> of a front-load pair that will be stacked or put under a counter.</li>
+<li><strong>Marks on the back cover</strong>, if nothing behind it is pushed in.</li>
+</ul>
+
+<h2>Damage that can be a real problem</h2>
+<p>This list is our own advice.</p>
+<p><strong>Washers</strong></p>
+<ul>
+<li><strong>A dent deep enough to touch the tub inside.</strong> Turn the drum by hand. It should turn freely, with no rubbing or scraping sound.</li>
+<li><strong>A torn or cut door seal (the rubber boot) on a front-load washer.</strong> A damaged boot leaks water on the floor.</li>
+<li><strong>A bent door or hinge.</strong> If the door does not close and lock, the washer will not start.</li>
+<li><strong>Damage at the back where the hoses connect</strong>, or a cracked drain pipe or drain pump cover.</li>
+<li><strong>A cracked detergent drawer or a broken control panel.</strong> These are parts you will have to buy.</li>
+</ul>
+<p><strong>Dryers</strong></p>
+<ul>
+<li><strong>A dent inside the drum.</strong> It can catch and tear clothes.</li>
+<li><strong>A crushed or bent vent outlet</strong> at the back. Air must flow out freely.</li>
+<li><strong>On a gas dryer: any damage near the gas inlet</strong> at the back. Do not accept a gas dryer with a bent gas inlet.</li>
+<li><strong>A door that does not latch.</strong> Most dryers do not start with the door open.</li>
+</ul>
+
+<h2>What to test in the store</h2>
+<ol>
+<li>Ask the store to plug in the washer and run a short cycle, or at least a spin. Shaking is normal in a spin. Loud banging or grinding is not.</li>
+<li>Ask the store to run the dryer for a few minutes and feel if it heats.</li>
+<li>Turn each drum by hand and listen for rubbing.</li>
+<li>Open and close each door. Look at the full door seal of a front-load washer.</li>
+<li>Try every button and knob on the control panel.</li>
+<li>Find the model number (on a label inside the door or at the back) and search it on the <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener noreferrer">U.S. Consumer Product Safety Commission recall list</a>.</li>
+<li>Look for the yellow EnergyGuide label on the washer. The Federal Trade Commission requires it on new clothes washers. It shows the estimated yearly energy cost (<a href="https://www.ftc.gov/enforcement/rules/rulemaking-regulatory-reform-proceedings/energy-water-use-labeling-consumer" target="_blank" rel="noopener noreferrer">FTC Energy Labeling Rule</a>).</li>
+<li>Check for the ENERGY STAR mark. ENERGY STAR says certified washers use about 20% less energy and about 30% less water than regular washers (<a href="https://www.energystar.gov/products/clothes_washers" target="_blank" rel="noopener noreferrer">ENERGY STAR</a>).</li>
+</ol>
+
+<h2>Measure and check your laundry room</h2>
+<ul>
+<li><strong>Width and depth.</strong> Measure the space, and the depth with a front-load door open. The install manual tells you the space the model needs at the sides and the back.</li>
+<li><strong>Electric or gas dryer.</strong> In the US an electric dryer needs a 240-volt outlet. A gas dryer needs a gas line and a normal outlet. Buy the type your room has.</li>
+<li><strong>Vent.</strong> Most dryers need a vent duct to the outside. A ventless (heat pump or condenser) dryer needs no duct.</li>
+<li><strong>Stacking.</strong> Many front-load pairs can be stacked, but only with the stacking kit the maker lists for that model. Ask if the store has the kit.</li>
+<li><strong>The way in.</strong> Measure doors, halls and stairs on the way to the laundry room.</li>
+</ul>
+
+<h2>Delivery and install</h2>
+<ul>
+<li><strong>Shipping bolts.</strong> A new front-load washer has shipping bolts in the back that hold the tub still in transport. They must come out before the first use. Whirlpool says that without removing them the washer will not work correctly and will shake and make noise (<a href="https://producthelp.whirlpool.com/Laundry/Washers/Product_Info/Washer_Installation_Support/Removing_Shipping_Bolts_for_Front_Load_Washer" target="_blank" rel="noopener noreferrer">Whirlpool</a>). Ask the store if the bolts are still in, and keep them in case you move.</li>
+<li><strong>New fill hoses.</strong> Washer makers tell you to use new inlet hoses and not to reuse old ones. LG&rsquo;s manual also says to check hoses for cracks and wear and to replace them every 5 years. Ask if hoses come with the washer.</li>
+<li><strong>The dryer vent.</strong> Use a metal vent duct, keep it short, and clean the lint filter after every load. Failure to clean is the leading cause of home dryer fires (<a href="https://www.energy.gov/sites/default/files/2016/06/f32/NFPA_DryerFactSheet.pdf" target="_blank" rel="noopener noreferrer">NFPA dryer fire fact sheet</a>).</li>
+<li><strong>Gas dryers:</strong> have the gas line connected by someone qualified, as the install manual says, and check for leaks.</li>
+<li>Ask what delivery, hookup and haul-away of your old machines cost. Add it to the price.</li>
+<li>Check both machines when they arrive, before the driver leaves.</li>
+</ul>
+
+<h2>Warranty points</h2>
+<ul>
+<li><strong>Ask if the manufacturer warranty applies</strong> to this unit, and get the answer on the receipt. Some scratch and dent units keep it, others do not.</li>
+<li><strong>Read the parts list.</strong> Some brands cover the washer motor longer than the rest of the machine. Check the warranty sheet for this model.</li>
+<li><strong>The dent is not covered.</strong> A warranty covers parts and repairs, not the damage you saw when you bought it.</li>
+<li><strong>&ldquo;As is&rdquo; sales.</strong> A unit sold &ldquo;as is&rdquo; may come with no warranty at all. Some states do not allow &ldquo;as is&rdquo; sales of consumer products. See the <a href="https://consumer.ftc.gov/articles/warranties" target="_blank" rel="noopener noreferrer">FTC page on warranties</a>.</li>
+<li><strong>Returns.</strong> Many scratch and dent sales are final. Ask before you pay.</li>
+</ul>
+
+<h2>Short answers</h2>
+<p><strong>Is a scratch and dent washer a good buy?</strong> It can be, when the damage is only on the outside, the drum turns freely, and the machine runs in the store.</p>
+<p><strong>Which damage should I walk away from?</strong> A torn door seal, a dent that rubs the tub or drum, damage at the hose or gas connections, and a machine the store cannot run.</p>
+<p><strong>Can I buy just one machine?</strong> Yes. If you want a matching pair, ask the store if it has the other machine in the same model line.</p>
+<p>Buying a fridge or freezer too? Read our <a href="/blog/scratch-and-dent-refrigerator-buying-guide">scratch and dent refrigerator and freezer guide</a>. For checks that apply to every appliance, see <a href="/blog/how-to-inspect-scratch-and-dent-appliances">how to inspect a scratch and dent appliance</a>.</p>`,
   "scratch-and-dent-appliances-kansas-city": `<p>Kansas City sits on the line between Missouri and Kansas. Our directory lists stores by state, so the Kansas City stores are split over two state pages and four towns. This page puts all 6 of them in one list.</p>
 <p>Each store below is a real listing in our directory. The ratings and review counts come from Google.</p>
 

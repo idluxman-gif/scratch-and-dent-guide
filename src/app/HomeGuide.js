@@ -89,6 +89,14 @@ export default function HomeGuide() {
         </div>
 
         <div style={box}>
+          <h2 style={h2}>Guides by appliance</h2>
+          <ul style={{ paddingLeft: 20, margin: 0 }}>
+            <li style={li}><Link href="/blog/scratch-and-dent-refrigerator-buying-guide" style={{ color: '#047857', fontWeight: 700 }}>Scratch and dent refrigerators and freezers</Link>: which dents are a risk, door seals, what to test, delivery.</li>
+            <li style={li}><Link href="/blog/scratch-and-dent-washer-dryer-guide" style={{ color: '#047857', fontWeight: 700 }}>Scratch and dent washers and dryers</Link>: door seals, shipping bolts, hoses, dryer vents, gas dryers.</li>
+          </ul>
+        </div>
+
+        <div style={box}>
           <h2 style={h2}>Find scratch and dent stores near you</h2>
           <p style={p}>
             Pick your state in the <a href="#states" style={{ color: '#047857', fontWeight: 700 }}>list of all states</a> above,

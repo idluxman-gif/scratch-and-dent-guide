@@ -8,7 +8,7 @@
  * in the same commit. Dates are YYYY-MM-DD.
  */
 export const TEMPLATE_DATES = {
-  home: '2026-12-15',      // ratings label, no "verified", no price filter; national guide; savings worded as estimate
+  home: '2026-12-21',      // 2026-12-21: links to the fridge and washer guides; ratings label, no "verified", no price filter; national guide; savings worded as estimate
   blogIndex: '2026-12-15', // article descriptions without "verified" or "30-70%"
   blogPost: '2026-12-21',  // 2026-12-21: missed 30%-to-70% forms fixed; shared CTA text without "verified"; no "30-70%" in text or meta description (titles unchanged)
   about: '2026-12-15',     // 766 stores, Google rating note

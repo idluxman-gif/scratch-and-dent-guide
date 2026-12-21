@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageNav from "@/components/PageNav";
+import StoreFinder from "@/components/StoreFinder";
 import { blogArticles } from "../blogData";
 import { articleContent } from "../articleContent";
 
@@ -74,6 +75,11 @@ export default function BlogArticlePage({ params }) {
         </nav>
 
         <time style={{ fontSize: 12, color: "#94A3B8", fontWeight: 600 }}>{publishFormatted}</time>
+        {article.updatedDate && article.updatedDate > article.publishDate && (
+          <span style={{ fontSize: 12, color: "#94A3B8", fontWeight: 600 }}>
+            {" · Updated "}{new Date(article.updatedDate).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+          </span>
+        )}
         <h1 style={{ margin: "8px 0 24px", fontSize: "clamp(24px,4vw,32px)", fontWeight: 900, color: "#0F172A", lineHeight: 1.2 }}>
           {article.title}
         </h1>
@@ -82,6 +88,9 @@ export default function BlogArticlePage({ params }) {
           style={{ fontSize: 15, color: "#374151", lineHeight: 1.8 }}
           dangerouslySetInnerHTML={{ __html: content }}
         />
+
+        {/* Appliance guides: live list of all state pages and the biggest city pages */}
+        {article.storeFinder && <StoreFinder what={article.storeFinder} />}
 
         {/* Author Byline */}
         {article.author && (
@@ -119,7 +128,7 @@ export default function BlogArticlePage({ params }) {
             Find Scratch & Dent Stores Near You
           </h3>
           <p style={{ fontSize: 13, color: "rgba(255,255,255,.5)", margin: "0 0 16px" }}>
-            Browse our directory of 728+ stores across 51 states.
+            Browse our directory of stores in every state.
           </p>
           <Link href="/" style={{
             display: "inline-block", padding: "12px 28px", background: "#10B981",
