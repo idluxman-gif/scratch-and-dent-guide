@@ -10,13 +10,13 @@
 export const TEMPLATE_DATES = {
   home: '2026-12-15',      // ratings label, no "verified", no price filter; national guide; savings worded as estimate
   blogIndex: '2026-12-15', // article descriptions without "verified" or "30-70%"
-  blogPost: '2026-12-15',  // shared CTA text without "verified"; no "30-70%" in text or meta description (titles unchanged)
+  blogPost: '2026-12-21',  // 2026-12-21: missed 30%-to-70% forms fixed; shared CTA text without "verified"; no "30-70%" in text or meta description (titles unchanged)
   about: '2026-12-15',     // 766 stores, Google rating note
   contact: '2026-03-29',
   'privacy-policy': '2026-11-29',
   terms: '2026-03-29',
-  state: '2026-12-15',     // store list first, rating label, no price label; no "30-70%"
-  city: '2026-12-15',      // rating label, no price label, no "verified"; no "30-70%"
+  state: '2026-12-21',     // 2026-12-21: editorial 30-65% fixed; store list first, rating label, no price label; no "30-70%"
+  city: '2026-12-21',      // 2026-12-21: editorial 30-65% fixed; rating label, no price label, no "verified"; no "30-70%"
   store: '2026-12-15',     // no copied AggregateRating, rating label, no price label; hours, distances; no "30-70%"
 };
 
